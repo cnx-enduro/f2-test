@@ -272,7 +272,7 @@ function setupRide(h) {  // h: { map, current(), startNav(), navOn(), count(trac
     const listHtml = `<div class="rs-list">${meRow}${rows.map(row).join("")}</div>`;
     const sosBtn = `<button type="button" class="rs-b r sm rs-sos" data-go="sos" data-words="${sosMine ? "✓ I'm OK now" : "Hold 2 s for help"}">${sosMine ? "✓ I'm OK now" : "🆘 Hold 2 s for help"}${!sosMine && lead && document.documentElement.classList.contains("paper") && !document.documentElement.classList.contains("night") ? `<span class="rs-sosw"><b>Emergency. A rider needs help.</b><i>Hold 2 seconds</i></span>` : ""}</button>`;
     const waitBtn = `<button type="button" class="rs-b w sm" data-go="wait">${waitMine ? "✓ Found you" : `${ic("😕")} I lost you guys`}</button>`;
-    const f1 = document.documentElement.classList.contains("paper") && !document.documentElement.classList.contains("night");
+    const f1 = document.documentElement.classList.contains("paper") && (document.documentElement.classList.contains("f1lay") || !document.documentElement.classList.contains("night"));  // F2: F1 look at night too
     open(`<h2><span data-ic="group">👥</span> Ride ${g.code} · ${rows.length + 1} rider${rows.length ? "s" : ""}</h2>${f1 ? "" : listHtml}
       ${lead ? `<p class="rs-l tell" style="margin:10px 0 -4px">Tell the group</p><div class="rs-seg stat">${STAT.map(([k, i, t]) =>
         `<button type="button" data-stat="${k}" class="${status && status.s === k ? "on" : ""}">${ic(i)}${t}</button>`).join("")}${f1 ? sosBtn : ""}</div>` : ""}
