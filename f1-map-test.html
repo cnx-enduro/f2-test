@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Paper hills map (test)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/leaflet.min.css">
+<style>
+  @font-face { font-family: "Nunito F1"; src: url("fonts/nunito-800.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Barlow Cond F1"; src: url("fonts/barlow-condensed-900.woff2") format("woff2"); font-weight: 900; }
+  html, body { margin: 0; height: 100%; background: #62C037; font-family: "Nunito F1", ui-rounded, sans-serif; }
+  #map { position: absolute; inset: 0; background: #91D94B; }
+  .bar { position: absolute; z-index: 1000; top: 10px; left: 10px; right: 10px; display: flex; gap: 8px; align-items: center;
+    background: #FFF2CB; border: 2px solid #133d24; border-radius: 16px; padding: 8px 12px; box-shadow: 0 3px 0 rgba(19,61,36,.35); }
+  .bar b { font-family: "Barlow Cond F1", sans-serif; font-weight: 900; text-transform: uppercase; font-size: 18px; color: #133d24; letter-spacing: .02em; }
+  .bar select { flex: 1; min-width: 0; font: 800 14px "Nunito F1", sans-serif; color: #133d24; background: #fffdf6; border: 1.5px solid #BFA86A; border-radius: 10px; padding: 5px 6px; }
+  .puck { width: 40px; height: 40px; border-radius: 50%; background: #FFF2CB; border: 2.5px solid #133d24; box-shadow: 0 3px 0 rgba(19,61,36,.4);
+    display: grid; place-items: center; box-sizing: border-box; }
+  .pin { width: 30px; height: 30px; border-radius: 50%; color: #fff; font: 900 16px "Barlow Cond F1", sans-serif; display: grid; place-items: center;
+    border: 2.5px solid #fffdf6; box-shadow: 0 0 0 1.5px #133d24, 0 3px 4px rgba(0,0,0,.3); box-sizing: border-box; }
+  .leaflet-control-attribution { font-size: 10px; background: rgba(255,242,203,.85) !important; }
+  .leaflet-control-layers { border-radius: 14px !important; border: 2px solid #133d24 !important; background: #FFF2CB !important; font-weight: 800; }
+  .leaflet-bar { border: 2px solid #133d24 !important; border-radius: 14px !important; overflow: hidden; }
+  .leaflet-bar a { background: #FFF2CB !important; color: #133d24 !important; width: 40px !important; height: 40px !important; line-height: 40px !important; font-size: 22px !important; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="bar"><b>Map test</b><select id="pick"></select></div>
+<script src="vendor/leaflet.min.js"></script>
+<script src="common.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const map = L.map("map", { zoomControl: false, attributionControl: true }).setView([18.9, 98.9], 13);
+  L.control.zoom({ position: "bottomright" }).addTo(map);
+  const paper = cnxPaperMap().addTo(map);  // the same map Navigate uses (common.js + f1map.js)
+  const osm = L.tileLayer("https://tile.openstreetmap.de/{z}/{x}/{y}.png", { maxZoom: 19, maxNativeZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' });
+  L.control.layers({ "Paper hills (test)": paper, "Today's map": osm }, null, { position: "topright" }).addTo(map);
+  map.getContainer().querySelector(".leaflet-top.leaflet-right").style.marginTop = "56px";
+
+  const LV = { 0: "#4fae3a", 1: "#1e9e4a", 2: "#1f5fbf", 3: "#d32f2f", 4: "#111111" };
+  const data = await (await fetch("data/tracks.json")).json();
+  const tracks = data.tracks;
+  const pick = document.getElementById("pick");
+  tracks.forEach(t => pick.add(new Option(`${t.id} · ${t.name}`, t.id)));
+  // all track starts as round level-colour pins
+  tracks.forEach(t => L.marker(t.start, { icon: L.divIcon({ className: "", html: `<div class="pin" style="background:${LV[t.difficulty] || "#1e9e4a"}">${+t.id}</div>`, iconSize: [30, 30] }) })
+    .on("click", () => show(t.id)).addTo(map));
+
+  let group = null;
+  function show(id, z) {
+    const t = tracks.find(x => x.id === id) || tracks[0];
+    pick.value = t.id; history.replaceState(null, "", `?t=${t.id}` + (z ? `&z=${z}` : ""));
+    if (group) map.removeLayer(group);
+    // Navigate look: the part already ridden in grey, the rest in orange, the rider's arrow 30% along
+    const k = Math.floor(t.line.length * 0.3), done = t.line.slice(0, k + 1), left = t.line.slice(k);
+    const line = (pts, c, w) => L.polyline(pts, { color: c, weight: w, lineCap: "round", lineJoin: "round", interactive: false });
+    const a = t.line[k], b = t.line[Math.min(k + 3, t.line.length - 1)];
+    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+    group = L.layerGroup([
+      line(done, "#5d5d5d", 9), line(done, "#a9a9a9", 6),
+      line(left, "#8a4300", 10), line(left, "#F7941D", 7),
+      L.marker(a, { interactive: false, icon: L.divIcon({ className: "", iconSize: [40, 40],
+        html: `<div class="puck"><svg width="22" height="22" viewBox="0 0 24 24" style="transform:rotate(${ang}deg)"><path d="M12 2 21 21 12 16 3 21Z" fill="#1f6f35"/></svg></div>` }) }),
+    ]).addTo(map);
+    if (z) map.setView(a, z); else map.fitBounds(L.polyline(t.line).getBounds(), { padding: [30, 70] });
+  }
+  pick.onchange = () => show(pick.value, +q.get("z") || 0);
+  show(q.get("t") || "09", +q.get("z") || 15);
+})();
+</script>
+<div style="position:fixed;left:6px;bottom:6px;z-index:99999;background:#d0342c;color:#fff;font:700 11px system-ui;padding:3px 7px;border-radius:6px;pointer-events:none">TEST SITE</div></body>
+</html>

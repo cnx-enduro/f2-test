@@ -1,0 +1,139 @@
+/* ===== Ride together in Navigate, like gpt_F1_ride2 + gpt_F1_ridewait (MATCH_LIST #12, #14; Chu 15 Dec). Same words.
+   Wait banner = a full-width yellow strip at the very top (cards under it move down); the 👥 chip under SOS on the
+   right; the riders strip and NAV full width again (SOS moved to the top right, f1-sos.css). ===== */
+html.f1lay body.navmode.inride .navstop { right: 10px; }
+html.f1lay body.navmode.inride .navoff, html.f1lay body.navmode.inride .navahead { right: 62px !important; }
+html.f1lay body.navmode.inride .ridestrip:not([hidden]) { right: 10px; }
+html.f1lay body.navmode .ridechip { top: 150px; right: 8px; }
+/* the wait banner */
+html.f1lay body.navmode .ridewait:not([hidden]) { left: 8px; right: 62px; top: 8px; max-width: none; z-index: 970; display: block; padding: 12px 14px;
+  border-radius: 20px !important; background: #f2b81e !important; color: #103819 !important; box-shadow: 0 3px 0 #b5850c, 0 4px 12px rgba(0,0,0,.25);
+  font: 900 23px/1.05 var(--f1-disp) !important; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.f1lay body.navmode .ridewait.quiet:not([hidden]) { background: #fbf3d6 !important; color: #4d6a56 !important; box-shadow: 0 3px 0 rgba(19,61,36,.25), 0 4px 12px rgba(0,0,0,.18);
+  font-size: 19px !important; white-space: normal; }
+html.f1lay body.navmode:has(.ridewait:not([hidden])) .navahead, html.f1lay body.navmode:has(.ridewait:not([hidden])) .navoff { top: 66px; }
+html.f1lay body.navmode:has(.ridewait:not([hidden])) .navclock { top: 150px; }
+html.f1lay body.navmode:has(.ridewait:not([hidden])) .navui:has(.navahead:empty):has(.navoff[hidden]) .navclock { top: 66px; }
+/* the riders strip: cream rows, ringed initials in each rider's colour (gpt_F1_ride2 list) */
+html.f1lay body.navmode.inride .ridestrip i { background: #fbf3d6 !important; color: #103819 !important; box-shadow: 0 0 0 3px var(--c, #1f6f35); }
+html.f1lay body.navmode.inride .ridestrip b, html.f1lay body.navmode.inride .ridestrip em { font-family: var(--f1-disp) !important; font-size: 19px; color: #103819; }
+
+/* ===== #15 Ride ended (gpt_F1_rideend): a cream card in the middle, drawn flag, condensed title, same words, Done ===== */
+.rideend { position: fixed; inset: 0; z-index: 9800; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(10,30,18,.35); }
+.rideend .re-card { width: 100%; max-width: 360px; padding: 22px 22px 20px; border-radius: 28px; background: #f6ecc8; color: #103819; text-align: center;
+  box-shadow: 0 4px 0 rgba(19,61,36,.25), 0 10px 30px rgba(0,0,0,.3); font-family: "Nunito F1", system-ui, sans-serif; }
+.rideend h3 { margin: 6px 0 8px; font: 900 44px/1 var(--f1-disp, "Arial Narrow", sans-serif) !important; color: #103819; }
+.rideend p { margin: 0 0 18px; font: 800 20px/1.25 "Nunito F1", system-ui, sans-serif !important; color: #103819; }
+.rideend .re-done { width: 100%; padding: 14px; border: 0; border-radius: 999px; background: #1f6f35; color: #fffdf6; box-shadow: 0 4px 0 #0f4220;
+  font: 900 30px/1 var(--f1-disp, sans-serif) !important; cursor: pointer; }
+
+/* ===== #16 Join a ride (gpt_F1_join): the code as 4 big digit boxes, Join in the ride purple. Same words. ===== */
+html:root.f1lay.paper:not(.night) .ridesheet .rs-box .rs-code { display: block; width: 330px; max-width: 100%; height: 92px; margin: 10px auto 14px; padding: 0 0 0 22px !important; box-sizing: border-box;
+  border: 0 !important; border-radius: 0 !important; outline: none; color: #103819 !important; caret-color: #1f6f35; text-align: left;
+  font: 900 64px/92px var(--f1-disp, sans-serif) !important; letter-spacing: 47px !important; box-shadow: none !important;
+  background: repeating-linear-gradient(90deg, #fbf3d6 0 74px, transparent 74px 85px) !important; filter: drop-shadow(0 3px 0 rgba(19,61,36,.22)); }
+html.f1lay .ridesheet .rs-code::placeholder { color: rgba(19,61,36,.25); }
+html.f1lay .ridesheet .rs-box:has(.rs-code) .rs-b.p { background: #6d3fc4 !important; color: #fff !important; box-shadow: 0 4px 0 #4a2a8a !important;
+  font: 900 30px/1 var(--f1-disp, sans-serif) !important; padding: 14px !important; border-radius: 999px !important; }
+
+/* Round 2 (Chu 15 Dec, #13): Tell the group tiles as in gpt_F1_ridestatus: taller, bigger icons and words */
+html:root.paper:not(.night) .ridesheet .rs-seg.stat > button { min-height: 128px; font: 900 24px/1.05 var(--f1-disp) !important; gap: 8px; }
+html:root.paper:not(.night) .ridesheet .rs-seg.stat > button :is(.f1ic, b[data-ic], svg, img) { transform: scale(1.6); margin: 8px 0 6px; }
+html:root.paper:not(.night) .ridesheet .rs-l.tell { font-size: 34px !important; }
+
+/* Join (Chu 16 Dec, gpt_F1_joingroup): four raised cream number tiles with a paper shadow, the digits typed on top;
+   "Join ride" on a purple pill. Other looks: the tiles are hidden and the box stays as it was. */
+.rs-codewrap { display: block; position: relative; }
+.rs-tiles { display: none; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-codewrap { width: 330px; max-width: 100%; margin: 10px auto 16px; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; position: absolute; inset: 0; pointer-events: none; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-tiles i { border-radius: 16px; background: var(--f1-grain), linear-gradient(#fdf4d3, #f4e6b8);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(170,140,70,.18), 0 3px 0 #d9c690, 0 6px 10px rgba(19,61,36,.22); }
+html:root.f1lay.paper:not(.night) .ridesheet .rs-box .rs-codewrap .rs-code { position: relative; margin: 0 !important; width: 100%; height: 96px; background: transparent !important; filter: none;
+  padding: 0 0 0 23px !important; font: 900 66px/96px "Nunito F1", sans-serif !important; letter-spacing: 46px !important; color: #0e3d1a !important; }
+html.f1lay .ridesheet .rs-box:has(.rs-code) .rs-b.p { background: linear-gradient(#9356e6, #6e3bd2) !important; color: #fffdf6 !important; border: 0 !important;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.25), 0 4px 0 #4b2896, 0 7px 12px rgba(60,30,120,.3) !important; text-shadow: 0 2px 0 rgba(40,15,90,.35);
+  font: 900 34px/1 "Nunito F1", sans-serif !important; padding: 15px !important; border-radius: 999px !important; letter-spacing: -.01em; }
+
+/* Orange banners in GPT's orange (Chu 16 Dec, gpt_F1_ridewait: #fdb004, a darker lip under it, dark-green words) */
+html.f1lay:root.paper:not(.night) :is(.ridesos.waitfor, body.navmode .ridewait:not(.quiet)) { background: var(--f1-grain), linear-gradient(#ffb815, #f9a800) !important; color: #123d12 !important;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.3), 0 3px 0 #c98400, 0 5px 12px rgba(0,0,0,.25) !important; }
+html.f1lay:root.paper:not(.night) .ridesos.waitfor .go { background: #fdf4d6 !important; color: #123d12 !important; }
+html.f1lay:root.paper:not(.night) .ridesos.waitfor .x { background: rgba(120,70,0,.18) !important; color: #123d12 !important; }
+
+/* Tell the group icons drawn as gpt_F1_ridestatus (Chu 16 Dec): a cup with steam, an hourglass with orange sand, a leafy branch */
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button [data-ic] { width: 66px !important; height: 66px !important; transform: none !important; margin: 0 0 4px !important; font-size: 0 !important; color: transparent !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button [data-ic="cup"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23fbf3d6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M24 4c-4 4 4 7 0 12'/%3E%3Cpath d='M33 2c-4 4 4 7 0 12'/%3E%3C/g%3E%3Cpath d='M10 21h36v9c0 11-8 18-18 18S10 41 10 30z' fill='%23fbf3d6'/%3E%3Ccircle cx='47' cy='30' r='6.5' fill='none' stroke='%23fbf3d6' stroke-width='4.5'/%3E%3Cellipse cx='29' cy='54' rx='24' ry='5' fill='%23fbf3d6'/%3E%3Cpath d='M14 24h28' stroke='%23e8dcb6' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button [data-ic="wait"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 11h28c0 11-9 15-11 21 2 6 11 10 11 21H18c0-11 9-15 11-21-2-6-11-10-11-21z' fill='none' stroke='%23fbf3d6' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M22.5 16h19c-1.5 6-7 9-9.5 13-2.5-4-8-7-9.5-13z' fill='%23f5a623'/%3E%3Cpath d='M32 32v8' stroke='%23f5a623' stroke-width='2'/%3E%3Cpath d='M21.5 49c1.5-6 7-8 10.5-11 3.5 3 9 5 10.5 11z' fill='%23f5a623'/%3E%3Crect x='12' y='5' width='40' height='7' rx='3.5' fill='%23fbf3d6'/%3E%3Crect x='12' y='52' width='40' height='7' rx='3.5' fill='%23fbf3d6'/%3E%3C/svg%3E") center / contain no-repeat !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button [data-ic="leaf"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239be15a'/%3E%3Cstop offset='1' stop-color='%235fae2c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 58C22 46 33 31 50 9' fill='none' stroke='%23fbf3d6' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M0 0C5-7 15-8 22-3C17 4 7 6 0 0Z' transform='translate%2827 38%29 rotate%28-95%29 scale%281.05%29' fill='url%28%23g%29'/%3E%3Cpath d='M0 0C5-7 15-8 22-3C17 4 7 6 0 0Z' transform='translate%2831 31%29 rotate%28-15%29 scale%281.0%29' fill='url%28%23g%29'/%3E%3Cpath d='M0 0C5-7 15-8 22-3C17 4 7 6 0 0Z' transform='translate%2837 24%29 rotate%28-100%29 scale%281.0%29' fill='url%28%23g%29'/%3E%3Cpath d='M0 0C5-7 15-8 22-3C17 4 7 6 0 0Z' transform='translate%2841 19%29 rotate%28-20%29 scale%280.95%29' fill='url%28%23g%29'/%3E%3Cpath d='M0 0C5-7 15-8 22-3C17 4 7 6 0 0Z' transform='translate%2845 13%29 rotate%28-75%29 scale%280.9%29' fill='url%28%23g%29'/%3E%3Cpath d='M0 0C5-7 15-8 22-3C17 4 7 6 0 0Z' transform='translate%2822 44%29 rotate%28-5%29 scale%281.0%29' fill='url%28%23g%29'/%3E%3C/svg%3E") center / contain no-repeat !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button:not(.rs-sos) { background: var(--f1-grain), linear-gradient(#237a35, #1a6a2c) !important; border-radius: 18px !important; font: 800 25px/1.05 "Nunito F1", sans-serif !important; color: #fbf3d6 !important;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.12), 0 4px 0 #11461d, 0 6px 12px rgba(0,0,0,.25) !important; }
+
+/* ===== #16 Join a ride as gpt_F1_join (Chu 16 Dec "copy GPT in everything"): a whole mint page, GPT's header art (pin and
+   road, text taken out), the code + name card, purple Join ride, the map card, "Start a new ride instead", hills at the foot ===== */
+.rs-jhead .rs-jback, .rs-jmap .rs-jpic { display: none; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page { z-index: 9500; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-dim { display: none; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-box { position: fixed; inset: 0; max-width: none; max-height: none; height: 100%; margin: 0; padding: 0 16px 70px !important; border-radius: 0 !important;
+  overflow-y: auto; box-sizing: border-box; background: url("img/f1/join/foot.webp") center bottom / 100% auto no-repeat, #aef5d1 !important; box-shadow: none !important; transform: none !important; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-x { display: none !important; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jhead { position: relative; height: 155px; margin: 0 -16px 3px; background: url("img/f1/join/head.webp") center top / 100% 100% no-repeat; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jback { display: block; position: absolute; left: 22px; top: 9px; height: 29px; padding: 0 12px; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(#fdf5da, #f6e8bf); box-shadow: 0 2px 0 #d8c690; color: #103819; font: 900 19px/29px "Nunito F1", sans-serif; letter-spacing: -0.03em; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jhead h2 { position: absolute; left: 27px; top: 45px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+  font: 1000 46px/1 "Nunito F1", sans-serif !important; letter-spacing: -0.045em !important; color: #103819 !important; text-transform: none !important; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page :is(.rs-jcard, .rs-jmap) { margin: 0 0 12px; padding: 14px 14px 15px; border-radius: 22px;
+  background: linear-gradient(#fdf5da, #f8eac3); box-shadow: inset 0 0 0 1.5px #fbf3dc, 0 3px 0 #ddc993, 0 6px 12px rgba(16,56,25,.14); }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jl { margin: 4px 0 10px; text-align: center; font: 900 23px/1.1 "Nunito F1", sans-serif; letter-spacing: -0.025em; color: #103819; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-codewrap { width: 318px; margin: 0 auto 14px; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-tiles { gap: 6px; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-tiles i { border-radius: 14px; }
+html:root.f1lay.paper:not(.night) .ridesheet.rs-page .rs-box .rs-codewrap .rs-code { height: 86px; padding: 0 0 0 21px !important; font: 1000 56px/86px "Nunito F1", sans-serif !important; letter-spacing: 48px !important; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-l { display: block; margin: 0 0 4px 6px !important; font: 900 22px/1.2 "Nunito F1", sans-serif !important; letter-spacing: -0.025em; color: #103819 !important; text-transform: none !important; }
+html:root.f1lay.paper:not(.night) .ridesheet.rs-page .rs-name { width: 322px; max-width: 100%; height: 52px; margin: 0 auto 16px !important; padding: 0 14px !important; border: 0 !important; border-radius: 12px !important;
+  background: #f4e7c0 !important; box-shadow: inset 0 2px 5px rgba(120,95,40,.25), 0 1px 0 #fffaf0 !important; font: 900 26px/52px "Nunito F1", sans-serif !important; color: #103819 !important; letter-spacing: -0.025em; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-box .rs-b.p { width: 334px; max-width: 100%; height: 55px; margin: 0 auto; padding: 0 !important; display: block; font-size: 34px !important; letter-spacing: -0.03em !important; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-msg:empty { display: none; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jmap { padding: 10px 14px 12px; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jpic { display: block; height: 166px; border-radius: 16px; background: url("img/f1/rideg/hero.webp") center / cover no-repeat; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jcap { margin: 10px 0 0; text-align: center; font: 900 22px/1.1 "Nunito F1", sans-serif; letter-spacing: -0.025em; color: #103819; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jcap:empty { display: none; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-box .rs-b.s.rs-jnew { display: block; width: 100%; height: 52px; margin: 0 0 10px; padding: 0 !important; border: 0 !important; border-radius: 18px !important;
+  background: linear-gradient(#fdf5da, #f8eac3) !important; box-shadow: inset 0 0 0 1.5px #fbf3dc, 0 3px 0 #ddc993, 0 6px 12px rgba(16,56,25,.14) !important;
+  color: #103819 !important; font: 900 25px/52px "Nunito F1", sans-serif !important; letter-spacing: -0.03em !important; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jmore { margin: 0 0 8px; text-align: center; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jmore summary { display: inline-block; padding: 5px 16px; border-radius: 999px; background: #fbf3d6; box-shadow: 0 2px 0 #d8c690;
+  font: 800 15px/1 "Nunito F1", sans-serif; color: #1d5a30; cursor: pointer; list-style: none; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jmore summary::-webkit-details-marker { display: none; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-jmore .rs-tip { margin-top: 8px; text-align: left; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page :is(.rs-jl, .rs-jcap, .rs-l) { color: #103819 !important; }
+html.f1lay:root.paper:not(.night) .ridesheet.rs-page .rs-codewrap { margin-bottom: 22px; }
+html:root.f1lay.paper:not(.night) .ridesheet.rs-page .rs-name { background: #f9eecb !important; box-shadow: inset 0 2px 4px rgba(120,95,40,.18), 0 0 0 1.5px #e3d2a0 !important; margin-bottom: 18px !important; }
+html:root.f1lay.paper:not(.night) .ridesheet.rs-page .rs-box .rs-codewrap .rs-code { padding: 0 0 0 19px !important; font: 1000 62px/86px "Nunito F1", sans-serif !important; letter-spacing: 43.8px !important; }
+
+/* F2: tell the group (gpt_F1_ridestatus): title + four tiles; SOS words and pill as GPT; the rest behind More */
+html.f1lay:root.paper:not(.night) .ridesheet .rs-box.rs-tell:not(.rs-all) > :not(.tell):not(.stat):not(.rs-more):not(.rs-x):not(.rs-msg) { display: none !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-box.rs-tell:not(.rs-all) .rs-seg.stat > button { min-height: 168px; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-more { display: block; margin: 8px auto 2px; padding: 6px 18px; border: 0; border-radius: 999px; background: #fbf3d6; box-shadow: 0 2px 0 #d8c690; font: 800 15px/1 "Nunito F1", sans-serif; color: #1d5a30; cursor: pointer; }
+.rs-sosw { display: none; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > .rs-sos:has(.rs-sosw)::after { display: none !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > .rs-sos .rs-sosw { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > .rs-sos .rs-sosw b { font: 900 15px/1.12 "Nunito F1", sans-serif; letter-spacing: -0.025em; color: #fbf3d6; max-width: 140px; white-space: normal; text-align: center; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > .rs-sos .rs-sosw i { font: 900 15px/1 "Nunito F1", sans-serif; font-style: normal; letter-spacing: -0.03em; color: #103819; background: #fbf3d6; border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+/* F2 #13 (Chu: graphics as GPT): GPT's own cup, hourglass and leaf (cut from gpt_F1_ridestatus), GPT green tiles, bigger icons, words and SOS circle */
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button:not(.rs-sos) { background: var(--f1-grain), #0a6a1c !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button.rs-sos { background: var(--f1-grain), #0a6a1c !important; justify-content: center !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-box.rs-tell:not(.rs-all) .rs-seg.stat > button:not(.rs-sos) { min-height: 150px; font: 900 29px/1.02 "Nunito F1", sans-serif !important; letter-spacing: -0.03em; gap: 6px; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button :is([data-ic="cup"], [data-ic="wait"], [data-ic="leaf"]) { width: 96px !important; height: 82px !important; background: center / contain no-repeat !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button [data-ic="cup"] { background-image: url("img/f1/tell/cup.webp") !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button [data-ic="wait"] { background-image: url("img/f1/tell/hour.webp") !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button [data-ic="leaf"] { background-image: url("img/f1/tell/leaf.webp") !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > .rs-sos::before { width: 78px !important; height: 78px !important; font-size: 28px !important; background: #d8352a !important; box-shadow: inset 0 -4px 0 rgba(0,0,0,.18) !important; border: 0 !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > .rs-sos .rs-sosw b { font-size: 16px; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-box.rs-tell:not(.rs-all) .rs-seg.stat > button.rs-sos { min-height: 150px; }
+/* F2 #13 (Chu): SOS circle bigger, circle + words + pill together in the middle of the tile, as GPT */
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button.rs-sos { justify-content: center !important; align-items: center !important; gap: 6px !important; padding: 10px 8px !important; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button.rs-sos::before { width: 92px !important; height: 92px !important; font-size: 34px !important; margin: 0 !important; flex: none; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button.rs-sos .rs-sosw { margin: 0 !important; gap: 6px; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button.rs-sos .rs-sosw b { font-size: 16.5px !important; max-width: 160px; }
+html.f1lay:root.paper:not(.night) .ridesheet .rs-seg.stat > button.rs-sos > .f1ic { display: none !important; }

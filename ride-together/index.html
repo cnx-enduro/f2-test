@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ride together | Chiang Mai Enduro Riders</title>
+<meta name="description" content="How Ride together works on the CNX Enduro tracks site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M5 24 L12 12 L17 19 L21 14 L27 24 Z' fill='%23f5a524'/%3E%3C/svg%3E">
+<!-- Ride together guide in flow design (Chu 11/25): real screenshots from research/guide-shots.js. -->
+<style>
+
+:root { --bg:#0b0c0e; --surface:#15171b; --surface-2:#1d2026; --line:#2a2e35; --text:#ecedef; --muted:#9aa0a9; --accent:#f5a524; color-scheme: dark; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f6f6f4; --surface:#fff; --surface-2:#f0f0ed; --line:#deded9; --text:#17181a; --muted:#5d636b; --accent:#b86e00; color-scheme: light; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 18px 16px 32px; }
+.back { display: inline-block; color: var(--accent); text-decoration: none; margin: 0 0 14px; }
+h1 { font-size: clamp(26px, 6vw, 36px); margin: 0 0 4px; line-height: 1.15; }
+.group { color: var(--muted); font-weight: 600; margin: 0 0 12px; }
+.intro { font-size: 17px; margin: 0 0 18px; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.jump a { text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--line); font-weight: 700; font-size: 15px; padding: 8px 12px; border-radius: 10px; }
+section { margin: 0 0 30px; scroll-margin-top: 12px; }
+h2 { font-size: clamp(22px, 5vw, 28px); margin: 0 0 12px; }
+.rule { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 8px; }
+.num { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #111; font-weight: 800; font-size: 19px; display: grid; place-items: center; }
+.rule b, .row b { display: block; font-size: 17px; line-height: 1.3; }
+.rule span, .row span { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 3px; }
+.rule a { color: var(--accent); }
+.hl { color: var(--accent); font-weight: 800; }
+.strikes { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin: 0 0 8px; }
+.strike { border-radius: 10px; padding: 14px; text-align: center; font-weight: 800; font-size: 17px; }
+.strike small { display: block; font-weight: 600; font-size: 13px; opacity: .85; margin-bottom: 2px; }
+.s1 { background: #3a2c08; color: #ffd36b; border: 1px solid #6b5212; }
+.s2 { background: #3a0d0d; color: #ff8a8a; border: 1px solid #7a1c1c; }
+.arrow { color: var(--muted); font-size: 22px; }
+.rows { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 2px 14px; }
+.row { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row i { font-style: normal; font-size: 22px; line-height: 1.2; text-align: center; }
+.leadlink { text-decoration: none; color: var(--text); border-color: var(--accent); }
+.leadlink .num { background: var(--surface-2); font-size: 20px; }
+.thanks { margin: 14px 0 0; font-weight: 600; }
+footer { border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) { .rule b, .row b { font-size: 16px; } .strike { font-size: 16px; padding: 12px 8px; } }
+
+/* pictures (tools/rules-graphics.py) */
+.ico { position: relative; width: 52px; height: 52px; border-radius: 12px; background: #2a2110; color: var(--accent); display: grid; place-items: center; }
+.ico svg { width: 34px; height: 34px; }
+.ico .n { position: absolute; top: -7px; left: -7px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--accent); color: #111; font-size: 13px; font-weight: 800; display: grid; place-items: center; padding: 0 5px; }
+.rule { grid-template-columns: 52px 1fr; gap: 14px; }
+.row { grid-template-columns: 44px 1fr; }
+.row .ico { width: 44px; height: 44px; border-radius: 10px; }
+.row .ico svg { width: 28px; height: 28px; }
+.fig { display: block; width: 100%; height: auto; margin: 10px 0 2px; }
+.cards { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; }
+.ycard, .rcard { width: 54px; height: 74px; border-radius: 6px; transform: rotate(-8deg); box-shadow: 0 4px 10px rgba(0,0,0,.5); }
+.ycard { background: #f5c518; } .rcard { background: #e5484d; }
+.cards b { font-size: 18px; } .cards small { display: block; color: var(--muted); font-size: 14px; font-weight: 600; }
+.tiles4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 4px; }
+.tiles4 div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.25; color: var(--text); }
+.tiles4 div i { display: block; font-style: normal; font-size: 26px; margin-bottom: 4px; }
+.tiles5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0 4px; }
+.tiles5 div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.25; color: var(--text); }
+.tiles5 div i { display: block; font-style: normal; font-size: 26px; margin-bottom: 4px; }
+@media (max-width: 520px) { .tiles5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 520px) { .tiles4 { grid-template-columns: repeat(2, 1fr); } }
+
+
+.rtabs { display: flex; gap: 6px; margin: 0 0 16px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.rtabs a { padding: 10px 12px; min-height: 44px; text-decoration: none; color: var(--muted); font-weight: 800; font-size: 15px; border-bottom: 3px solid transparent; white-space: nowrap; }
+.rtabs a.on { color: var(--text); border-bottom-color: var(--accent); }
+
+/* ===== Ascension client-site look, TEST (Chu 11/25) + Simplify: point = title, short stacked lines, pictures first, no icons in text, nothing folded ===== */
+:root { --bg:#0b0b0d; --surface:#131317; --line:#232327; --text:#f2efe9; --muted:rgba(242,239,233,.66); --accent:#21b8ad; --gold:#e8c468; --red:#ff3b30; color-scheme: dark; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#0b0b0d; --surface:#131317; --line:#232327; --text:#f2efe9; --muted:rgba(242,239,233,.66); --accent:#21b8ad; color-scheme: dark; } }
+body { font-family: -apple-system, Helvetica, Arial, sans-serif; background: var(--bg); }
+main { max-width: 1100px; padding-top: 0; }
+.fut, h1, h2, .back, .card b, .strike small, .chips span, footer { font-family: Futura, "Avenir Next", -apple-system, sans-serif; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.back { display: inline-block; margin: 16px 0 0; color: rgba(242,239,233,.5); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 700; text-decoration: none; }
+/* hero: photo fading into black, one red line on the right */
+.hero { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; min-height: 420px; margin: 8px 0 18px; }
+.hero img { width: 100%; height: 460px; object-fit: cover; object-position: center 30%; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%), linear-gradient(180deg, #000 70%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #000 55%, transparent 100%); }
+.hero .q { padding: 0 8px 0 24px; text-align: right; }
+.hero .q p { margin: 0; color: var(--red); font-family: Futura, "Avenir Next", sans-serif; font-weight: 500; font-size: clamp(22px, 3vw, 34px); line-height: 1.25; }
+.hero .q b { display: block; margin-top: 18px; color: var(--text); font-size: 15px; }
+.hero .q small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+/* the four rule books as tall photo cards */
+.cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 54px; }
+.card { position: relative; aspect-ratio: 9 / 14; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); text-decoration: none; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 10px 22%; text-align: center; background: #000; }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; filter: grayscale(.35); transition: opacity .2s; }
+.card:hover img { opacity: .7; }
+.card.on { border-color: var(--gold); }
+.card .n { position: absolute; top: 16px; left: 0; right: 0; font-size: 15px; letter-spacing: .12em; color: var(--text); }
+.card svg { position: relative; width: 46px; height: 46px; stroke: var(--gold); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 14px; }
+.card b { position: relative; text-transform: uppercase; letter-spacing: .12em; font-size: 14px; font-weight: 700; line-height: 1.3; }
+/* page title = the point */
+h1 { font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: clamp(28px, 5vw, 44px); margin: 0 0 6px; }
+.lead { color: var(--muted); font-size: 17px; margin: 0 0 30px; max-width: 640px; }
+h2 { font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: clamp(17px, 2.6vw, 22px); margin: 0 0 16px; }
+section { margin: 0 0 50px; }
+/* rules: number + one bold line + the rest, stacked */
+.rule, .row { display: grid; grid-template-columns: 44px 1fr; gap: 16px; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 18px 0; margin: 0; }
+.rows { background: none; border: 0; padding: 0; }
+.row { grid-template-columns: 1fr; }
+.rn { color: var(--gold); font-size: 15px; letter-spacing: .1em; padding-top: 2px; }
+.rule b, .row b { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.rule span, .row span { color: var(--muted); font-size: 16px; margin-top: 4px; }
+.rule a { color: var(--accent); }
+.hl { color: var(--accent); }
+.disc { border-top: 1px solid var(--line); padding-top: 18px; }
+.disc b { display: block; font-size: 21px; font-weight: 600; line-height: 1.3; max-width: 760px; }
+.disc span { display: block; color: var(--muted); font-size: 16px; margin-top: 8px; max-width: 760px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chips span { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; color: var(--text); }
+.strikes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.strike { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; font-size: 20px; font-weight: 600; text-align: left; color: var(--text); }
+.strike small { display: block; color: var(--gold); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+.strike.s2 small { color: var(--red); }
+.thanks { color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 14px 0 28px; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; color: rgba(242,239,233,.4); }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero img { height: 360px; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%); mask-image: linear-gradient(180deg, #000 60%, transparent 100%); }
+  .hero .q { text-align: left; padding: 0; margin-top: -40px; position: relative; }
+  .cards4 { grid-template-columns: repeat(2, 1fr); }
+  .card { aspect-ratio: 3 / 4; }
+}
+
+/* makeover 2 (Chu 11/25): numbered panels like the Ascension "How it works" page */
+main > * { min-width: 0; }
+.disc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+.disc b { font-size: 20px; }
+.disc .hl { color: var(--red); }
+.rl { display: block; font-style: normal; font-family: Futura, "Avenir Next", -apple-system, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 15px; color: var(--text); margin: 0 0 10px; }
+.rl.gold { color: var(--gold); font-size: 12px; letter-spacing: .18em; }
+.rulesgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rulesgrid .rule { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; min-width: 0; }
+.rulesgrid .rule:last-child { grid-column: 1 / -1; }
+.rulesgrid .rn { font-size: 22px; color: var(--gold); letter-spacing: .08em; padding: 0; }
+.rulesgrid .rule > div { min-width: 0; }
+.rulesgrid .rule b { font-size: 16px; font-weight: 500; line-height: 1.45; color: var(--text); }
+.rulesgrid .rule span { font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.rulesgrid .rule a { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .rulesgrid { grid-template-columns: 1fr; } }
+
+/* makeover 3: every corner in flow design */
+.remember .rule:last-child { grid-column: auto; }
+.strike { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; }
+.strike small { margin: 0; }
+.s1 { border-color: rgba(232,196,104,.35) !important; } .s2 { border-color: rgba(255,59,48,.4) !important; }
+.thanks { margin: 22px 0 0; font-family: Futura, "Avenir Next", sans-serif; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: 700; color: var(--gold); }
+h2 { color: var(--text); padding-top: 6px; }
+section + section { border-top: 0; }
+footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.back:hover { color: var(--text); }
+
+.rulesgrid .rule:last-child { grid-column: auto; }
+.chips span { display: inline-block !important; border: 1px solid rgba(242,239,233,.28) !important; color: var(--text) !important; font-size: 11px !important; margin: 0 !important; }
+
+/* guide pages in flow design (Chu 11/25): phone screenshots as numbered tiles */
+.how { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 0 0 22px; font-family: Futura, "Avenir Next", sans-serif; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; font-weight: 700; color: var(--text); }
+.how em { font-style: normal; color: var(--gold); }
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.shot { display: flex; flex-direction: column; align-items: center; text-align: center; background: linear-gradient(180deg, #16161b, #0f0f12); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; padding: 0 0 18px; min-width: 0; }
+.shot img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }  /* whole phone screen: the key part is often at the bottom */
+.shot .num { width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); font: 14px ui-monospace, "SF Mono", Menlo, monospace; margin: -20px 0 8px; background: #0f0f12; position: relative; }
+.shot b { display: block; padding: 0 14px; font-family: Futura, "Avenir Next", sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 700; line-height: 1.35; }
+.shot span { display: block; padding: 6px 14px 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.note, .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; color: var(--text); }
+.note { margin: 16px 0 40px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card b { display: block; font-size: 16px; } .card span { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+@media (max-width: 900px) { .shots { grid-template-columns: repeat(2, 1fr); } .grid3 { grid-template-columns: 1fr; } }
+
+.redline { border-color: rgba(255,59,48,.35); } .redline b { color: var(--red); font-family: Futura, "Avenir Next", sans-serif; font-weight: 500; font-size: 20px; line-height: 1.35; }
+
+/* Other apps (Chu 11/25): small rows, each opens the app */
+.oapps { display: grid; gap: 8px; max-width: 720px; margin-bottom: 30px; }
+.oapp { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; min-height: 64px; }
+.oapp:hover { border-color: var(--gold); }
+.oi { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; } .oi svg { width: 26px; height: 26px; }
+.ot { font-size: 15px; font-weight: 600; } .ot b { font-weight: 800; } .ot small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; margin-top: 2px; }
+.og { color: var(--gold); font-family: Futura, "Avenir Next", sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; }
+.gnav, .gn-more { display: none; }
+</style>
+<script>
+// Paper look = the site's look for everyone (Chu 11/26). (The old dark look and its ?beta=0 switch were removed 11/27.)
+(() => { try { const q = new URLSearchParams(location.search);
+  localStorage.removeItem("cnx-look");  // the old dark look is gone (Chu 11/27): Paper for everyone, Night on phones in dark mode
+  document.documentElement.classList.add("paper"); } catch (e) {} })();
+</script>
+<link rel="stylesheet" href="../paper-pages.css">
+<link rel="stylesheet" href="../f1-pages.css">
+</head>
+<body class="f1p guide ride">
+<main>
+<header class="f1head"><a class="back" href="../">← All tracks</a><h1>Ride together</h1></header>
+<div class="hero"><img src="../img/rules/hero_together.jpg" alt="Two riders on a forest trail"><div class="q"><p>See everyone in your group on the map.</p><b>Chiang Mai Enduro Riders</b><small>Ride together</small></div></div>
+<!-- Paper hills look: the page as gpt_F1_rideguide (Chu 16 Dec); everything else folds under Details -->
+<div class="gnav ride">
+<div class="gn-hero"><img src="../img/f1/rideg/hero.webp" alt="Three riders on the same track on our map"></div>
+<div class="gn-row"><b>1</b><span>Open a track</span><img src="../img/f1/rideg/s1.webp" alt=""></div>
+<div class="gn-row"><b>2</b><span>Tap Ride together</span><img src="../img/f1/rideg/s2.webp" alt=""></div>
+<div class="gn-row"><b>3</b><span>Start a ride, share the 4-digit code</span><img src="../img/f1/rideg/s3.webp" alt=""></div>
+<img class="gn-code" src="../img/f1/rideg/code.webp" alt="" width="532" height="100">
+<div class="gn-row bat"><img src="../img/f1/navg/bat.webp" alt=""><span>Uses battery and data<small>Turn it off when you get home</small></span></div>
+</div>
+<button type="button" class="gn-more" onclick="document.body.classList.toggle('gn-open'); this.setAttribute('aria-expanded', document.body.classList.contains('gn-open'))" aria-expanded="false">Details</button>
+<div class="disc redline" style="margin:0 0 12px"><b>Needs phone signal. Join at the meeting point or the track start.</b></div>
+<div class="how">Open a track → <em>👥 Ride together</em> → Start a ride → share the 4-digit code</div>
+<div class="shots">
+<div class="shot"><img src="../img/guide/v3_ride1_start.jpg" alt="Leader: Start a ride" loading="lazy"><span class="num">01</span><div><b>Leader: Start a ride</b><span>Type your name, tap Start a ride.</span></div></div>
+<div class="shot"><img src="../img/guide/v3_ride2_code.jpg" alt="Share the code" loading="lazy"><span class="num">02</span><div><b>Share the code</b><span>Say the 4 digits, show the QR, or send it to the group chat.</span></div></div>
+<div class="shot"><img src="../img/guide/v3_ride3_join.jpg" alt="Riders: Join" loading="lazy"><span class="num">03</span><div><b>Riders: Join</b><span>Open the link or type the code. Navigate starts by itself.</span></div></div>
+<div class="shot"><img src="../img/guide/v3_ride4_map.jpg" alt="Everyone on the map" loading="lazy"><span class="num">04</span><div><b>Everyone on the map</b><span>Each rider is a coloured dot with a name. 👥 8 = riders in the group.</span></div></div>
+<div class="shot"><img src="../img/guide/v3_ride5_list.jpg" alt="Tap 👥 for the list" loading="lazy"><span class="num">05</span><div><b>Tap 👥 for the list</b><span>Who is ahead or behind, and by how far. I lost you guys, Hold 2 s for help, Pocket screen.</span></div></div>
+<div class="shot"><img src="../img/guide/v3_ride6_leader.jpg" alt="Leader tells the group" loading="lazy"><span class="num">06</span><div><b>Leader tells the group</b><span>Break, Waiting, Forest cleaning. End ride for everyone.</span></div></div>
+<div class="shot"><img src="../img/guide/v3_ride7_status.jpg" alt="Everyone sees it" loading="lazy"><span class="num">07</span><div><b>Everyone sees it</b><span>The leader's message shows at the top of every map.</span></div></div>
+<div class="shot"><img src="../img/guide/v3_ride8_sos.jpg" alt="Hold 2 s for help" loading="lazy"><span class="num">08</span><div><b>Hold 2 s for help</b><span>The group gets a red alert with a Go button to the rider.</span></div></div>
+</div>
+<div class="note">Only people with the code see you. Turns off after 8 hours.</div>
+<h2 style="margin-top:28px">Other apps</h2>
+<div class="oapps">
+<a class="oapp" href="https://wa.me/" target="_blank" rel="noopener"><span class="oi" style="background:#25D366"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18l1-3.5A7 7 0 1 1 10.5 17z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="ot"><b style="color:#25D366">WhatsApp</b> · 8 hours<small>Group chat → Location → Share live location</small></span><span class="og">Open ›</span></a>
+<a class="oapp" href="https://www.google.com/maps" target="_blank" rel="noopener"><span class="oi" style="background:#4285F4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10z" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="11" r="2.2" fill="#fff"/></svg></span><span class="ot"><b style="color:#4285F4">Google Maps</b> · until you stop<small>Location sharing → pick the riders</small></span><span class="og">Open ›</span></a>
+<a class="oapp" href="https://m.me/" target="_blank" rel="noopener"><span class="oi" style="background:#A855F7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7.6 4 4 7.3 4 11.4c0 2.3 1.1 4.4 2.9 5.7V20l2.7-1.5c.8.2 1.6.3 2.4.3 4.4 0 8-3.3 8-7.4S16.4 4 12 4z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 13l2.7-2.8 2 1.8 2.8-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ot"><b style="color:#A855F7">Messenger</b> · about 1 hour<small>Group chat → Location → Share live location. Share again after 1 hour.</small></span><span class="og">Open ›</span></a>
+</div>
+<footer>Last updated November 2026</footer>
+</main>
+<script>/* Paper test: Paper guide pictures (p4_) */ if (document.documentElement.classList.contains("paper")) document.querySelectorAll(".shot img").forEach(function (i) { i.src = i.getAttribute("src").replace(/\/v[34]_/, "/p4_"); });</script>
+<div style="position:fixed;left:6px;bottom:6px;z-index:99999;background:#d0342c;color:#fff;font:700 11px system-ui;padding:3px 7px;border-radius:6px;pointer-events:none">TEST SITE</div></body>
+</html>

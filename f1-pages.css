@@ -1,0 +1,597 @@
+/* F1 Paper Hills look for the inner pages (Chu 12/14, ChatGPT mockups gpt_F1_rules, _navguide, _rideguide, _share,
+   _join, _privacy). Restyle only: every word stays. A page opts in with <body class="f1p"> and loads this after
+   paper-pages.css / its own styles. Mint header with hills, cream cards, dark-green rounded type, big green numbers. */
+@font-face { font-family: "Nunito F1"; src: url("fonts/nunito-800.woff2") format("woff2"); font-weight: 500 850; font-display: swap; }
+@font-face { font-family: "Nunito F1"; src: url("fonts/nunito-900.woff2") format("woff2"); font-weight: 851 900; font-display: swap; }
+@font-face { font-family: "Nunito F1"; src: url("fonts/nunito-1000.woff2") format("woff2"); font-weight: 901 1000; font-display: swap; }
+/* titles: Nunito 1000 (the GPT chat's font table, 16 Dec) */
+@font-face { font-family: "Barlow Cond F1"; src: url("fonts/nunito-1000.woff2") format("woff2"); font-weight: 700 1000; font-display: swap; }
+/* narrow labels and tabs: Asap Condensed 700 (GPT font table) */
+@font-face { font-family: "GPT Cond"; src: url("fonts/asap-condensed-700.woff2") format("woff2"); font-weight: 600 1000; font-display: swap; }
+
+html:has(body.f1p) { --ink: #103819; --muted: #4c6b55; --cream: #fbf3d6; --mint: #bef3d0; --green: #1f7a3a; --deep: #0f4a22;
+  --bg: #dff3df; --surface: #fbf3d6; --line: #e2d3a4; --text: #103819; --accent: #1f7a3a; --gold: #1f7a3a; color-scheme: light; }
+body.f1p { margin: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"), #dff3df !important;
+  color: var(--ink) !important; font: 800 16px/1.4 "Nunito F1", ui-rounded, system-ui, sans-serif !important; }
+body.f1p :is(h1, h2, h3, h4, b, strong, summary, label, button, dt, dd, .rl, .lead, .back, footer, .thanks, small, span, p, a, i, li, td, th, div):not(#f1) {
+  font-family: "Nunito F1", ui-rounded, system-ui, sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; }
+body.f1p main { max-width: 640px !important; margin: 0 auto; padding: 0 12px 28px !important; }
+body.f1p a { color: var(--green); }
+
+/* header: mint paper, cream back pill, big title, hills band with the pin */
+body.f1p .f1head { position: relative; margin: 0 -12px 14px; padding: 14px 16px 78px; overflow: hidden;
+  background: url("img/f1/hills-footer.webp") center bottom / 100% 70px no-repeat, var(--mint); }
+body.f1p .f1head::after { content: ""; position: absolute; right: 22px; top: 22px; width: 34px; height: 46px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 46'%3E%3Cpath d='M17 45C17 45 2 28 2 16a15 15 0 0 1 30 0c0 12-15 29-15 29Z' fill='%231f6f35'/%3E%3Ccircle cx='17' cy='16' r='6' fill='%23bef3d0'/%3E%3C/svg%3E") no-repeat; }
+body.f1p .back, html.paper body.f1p .back { display: inline-flex; min-height: 0; margin: 0 !important; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--cream);
+  color: var(--ink) !important; font-size: 16px; font-weight: 800; box-shadow: 0 3px 0 #cdbf8e, 0 4px 10px rgba(19,61,36,.12); }
+body.f1p .back:hover { background: #fff6dc; }
+body.f1p h1 { margin: 12px 60px 2px 0 !important; color: var(--ink) !important; font-size: 34px !important; line-height: 1.05 !important; font-weight: 900 !important; }
+body.f1p .f1head .lead, body.f1p .f1head .intro { margin: 0 !important; color: var(--ink) !important; font-size: 18px !important; max-width: none; }
+body.f1p h2 { color: var(--ink) !important; font-size: 23px !important; font-weight: 900 !important; margin: 22px 2px 10px !important; padding: 0 !important; }
+
+/* tabs (the four rule books): cream pills, the page you're on dark green */
+body.f1p .topnav { display: flex !important; flex-wrap: wrap; gap: 8px; margin: 0 0 12px !important; }
+html body.f1p .topnav .card { min-height: 44px; padding: 8px 16px !important; border: 0 !important; border-radius: 999px; background: var(--cream) !important;
+  box-shadow: 0 3px 0 #d6c48f, 0 4px 10px rgba(19,61,36,.1); }
+html body.f1p .topnav .card b { color: var(--ink) !important; font-size: 16px !important; }
+html body.f1p .topnav .card.on { background: var(--green) !important; box-shadow: 0 3px 0 var(--deep), 0 4px 10px rgba(19,61,36,.2); }
+html body.f1p .topnav .card.on b { color: #fffdf6 !important; }
+
+/* the photo hero becomes the yellow warning strip (its words kept; the photo is not shown in this look) */
+html.paper body.f1p .hero { display: block; min-height: 0; margin: 0 0 12px; padding: 12px 16px; border-radius: 18px; overflow: visible; background: #fbf2a6;
+  box-shadow: 0 3px 0 #d8c660, 0 6px 14px rgba(19,61,36,.1); }
+html.paper body.f1p .hero img, html.paper body.f1p .hero::after { display: none !important; }
+html.paper body.f1p .hero .q { position: static; padding: 0; text-align: left; margin: 0; }
+html.paper body.f1p .hero .q p { color: var(--ink) !important; text-shadow: none; font-size: 18px !important; line-height: 1.3; font-weight: 900; }
+html.paper body.f1p .hero .q p::before { content: "⚠ "; }
+html.paper body.f1p .hero .q b, html.paper body.f1p .hero .q small { display: inline; margin: 4px 0 0; color: var(--muted) !important; text-shadow: none; font-size: 12px !important; }
+html.paper body.f1p .hero .q b::after { content: " · "; }
+
+/* cards: cream, rounded, soft paper shadow */
+body.f1p :is(.disc, .rulesgrid .rule, .strike, .shot, .note, .how, .oapp, .key, .post li, .row) {
+  background: var(--cream) !important; border: 0 !important; border-radius: 18px !important; color: var(--ink) !important;
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1) !important; }
+body.f1p :is(.disc span, .rulesgrid .rule span, .rtile .rt > span, .muted, .shot p, .note, .how small) { color: var(--muted) !important; }
+body.f1p .rl.gold, body.f1p .rl { color: var(--green) !important; }
+body.f1p .hl, body.f1p .disc .hl { color: #b3261e !important; }
+body.f1p footer { border: 0 !important; color: var(--muted) !important; font-size: 13px !important; text-align: center; justify-content: center; }
+body.f1p .thanks { color: var(--green) !important; text-align: center; font-size: 15px !important; }
+
+/* ---- Community rules: numbered tiles with a big green number on the left ---- */
+body.f1p .tiles6 { display: flex !important; flex-direction: column; gap: 10px; }
+html.paper body.f1p .rtile { display: grid !important; grid-template-columns: 74px 1fr; align-items: start; gap: 4px 8px; padding: 12px 14px 12px 10px !important; border: 0 !important;
+  border-radius: 18px !important; background: var(--cream) !important; box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); aspect-ratio: auto !important; min-height: 0 !important; }
+html.paper body.f1p .rtile .rn { display: block !important; position: static !important; color: #4f9a1e !important; font: 900 50px/1 "Barlow Cond F1", "Arial Narrow", sans-serif !important;
+  text-align: center; padding-top: 2px; text-shadow: 0 2px 0 #2f6a12; }
+html.paper body.f1p .rtile .rt { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+html.paper body.f1p .rtile .rl { color: var(--ink) !important; font-size: 21px !important; font-style: normal; margin: 0 0 2px; }
+html.paper body.f1p .rtile .rt > b, html.paper body.f1p .rtile .rt > span { color: var(--muted) !important; font-size: 15px !important; font-weight: 800; line-height: 1.35; }
+/* full gear: each word with its picture */
+html.paper body.f1p .rtile .chips { grid-column: 1 / -1; display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+html.paper body.f1p .rtile .chips span { display: flex !important; flex-direction: column; align-items: center; gap: 4px; padding: 0 !important; border: 0 !important;
+  font-size: 12px !important; font-weight: 800; color: var(--ink) !important; text-align: center; }
+html.paper body.f1p .rtile .chips span::before { content: ""; width: 100%; aspect-ratio: 1.15; background: center / contain no-repeat; }
+html.paper body.f1p .rtile .chips span:nth-child(1)::before { background-image: url("img/f1/gear/g0.webp"); }
+html.paper body.f1p .rtile .chips span:nth-child(2)::before { background-image: url("img/f1/gear/g1.webp"); }
+html.paper body.f1p .rtile .chips span:nth-child(3)::before { background-image: url("img/f1/gear/g2.webp"); }
+html.paper body.f1p .rtile .chips span:nth-child(4)::before { background-image: url("img/f1/gear/g3.webp"); }
+html.paper body.f1p .rtile .chips span:nth-child(5)::before { background-image: url("img/f1/gear/g4.webp"); }
+/* if you break the rules: one bar, light green warning → dark green banned */
+body.f1p .strikes { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 !important; border-radius: 22px; overflow: hidden; box-shadow: 0 3px 0 #0f4a22, 0 6px 14px rgba(19,61,36,.15); }
+body.f1p .strikes .strike { border-radius: 0 !important; box-shadow: none !important; padding: 12px 16px !important; font-size: 19px !important; font-weight: 900; }
+body.f1p .strikes .s1 { background: #a9dc6a !important; color: var(--ink) !important; }
+body.f1p .strikes .s2 { background: var(--green) !important; color: #fffdf6 !important; }
+body.f1p .strikes small { color: inherit !important; opacity: .8; font-size: 12px !important; }
+body.f1p .rulesgrid { gap: 10px !important; }
+body.f1p .rulesgrid .rule .rn { border: 0 !important; background: none !important; color: #4f9a1e !important; font: 900 34px/1 "Barlow Cond F1", sans-serif !important; }
+body.f1p .rulesgrid .rule b { color: var(--ink) !important; font-size: 16px !important; }
+body.f1p .disc b { color: var(--ink) !important; font-size: 17px !important; }
+@media (max-width: 380px) { body.f1p h1 { font-size: 29px !important; } html.paper body.f1p .rtile { grid-template-columns: 56px 1fr; } html.paper body.f1p .rtile .rn { font-size: 40px !important; } }
+body.f1p .strikes .strike { margin: 0 !important; height: 100%; justify-content: center; }
+
+/* ---- Guides (Navigate, Ride together; gpt_F1_navguide, gpt_F1_rideguide): picture card, green start pill, numbered step cards ---- */
+html.paper body.f1p.guide .hero { padding: 0; background: var(--cream); overflow: hidden; box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+html.paper body.f1p.guide .hero img { display: block !important; height: 210px; border-radius: 0; }
+html.paper body.f1p.guide .hero .q { padding: 10px 16px 12px; }
+html.paper body.f1p.guide .hero .q p::before { content: none; }
+html.paper body.f1p.guide .hero .q p { font-size: 19px !important; }
+html body.f1p .how:not(#f1) { display: block; margin: 0 0 14px !important; padding: 14px 18px !important; border-radius: 999px !important; background: var(--green) !important; color: #fffdf6 !important;
+  text-align: center; font-size: 19px !important; line-height: 1.3; box-shadow: 0 4px 0 var(--deep), 0 6px 14px rgba(19,61,36,.25) !important; }
+html body.f1p .how:not(#f1) em { color: #e6ff9e !important; font-style: normal; }
+body.f1p.guide .shots { display: flex !important; flex-direction: column; gap: 10px !important; }
+html.paper body.f1p.guide .shot { display: grid !important; grid-template-columns: 58px 1fr 31%; grid-template-areas: "n t i"; align-items: center; gap: 0 10px; padding: 10px !important;
+  text-align: left; overflow: hidden; }
+html.paper body.f1p.guide .shot img { grid-area: i; width: 100%; height: auto; max-height: 170px; object-fit: cover; object-position: top; border: 0 !important; border-radius: 12px; }
+html.paper body.f1p.guide .shot .num { grid-area: n; width: auto; height: auto; margin: 0; border: 0 !important; background: none !important; color: #4f9a1e !important;
+  font: 900 44px/1 "Nunito F1", sans-serif !important; text-align: center; text-shadow: 0 2px 0 #2f6a12; }
+html.paper body.f1p.guide .shot > div { grid-area: t; border-left: 2px solid #e2d3a4; padding-left: 10px; }
+html.paper body.f1p.guide .shot b { padding: 0; color: var(--ink) !important; font-size: 18px !important; line-height: 1.2; }
+html.paper body.f1p.guide .shot span { padding: 4px 0 0; font-size: 14px !important; line-height: 1.35; }
+html.paper body.f1p.guide .shot span.offic { padding: 0; }
+body.f1p.guide .note { margin: 14px 0 20px !important; padding: 14px 18px !important; font-size: 16px; }
+body.f1p.guide .disc.redline { background: #fbf2a6 !important; box-shadow: 0 3px 0 #d8c660, 0 6px 14px rgba(19,61,36,.1) !important; padding: 12px 16px !important; }
+body.f1p.guide .disc.redline b { color: #8e1b1b !important; }
+body.f1p .oapps { display: flex; flex-direction: column; gap: 10px; }
+html.paper body.f1p .oapp { display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-decoration: none; }
+body.f1p .shot:nth-child(odd) .num { color: #4f9a1e !important; }
+html body.f1p.ride .how:not(#f1) { background: #6d3fc4 !important; box-shadow: 0 4px 0 #45237f, 0 6px 14px rgba(60,20,120,.25) !important; }
+html.paper body.f1p.guide.ride .shot .num { color: #7a46d6 !important; text-shadow: 0 2px 0 #45237f !important; }
+
+/* ---- Privacy (gpt_F1_privacy): each section a big cream card with its picture on top, rows inside ---- */
+body.f1p.privacy section { background: var(--cream) !important; border: 0 !important; border-radius: 22px !important; padding: 14px 16px !important; margin: 0 0 14px !important;
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+body.f1p.privacy section.pv::before { content: ""; display: block; height: 96px; margin: 4px auto 6px; background-position: center; background-size: contain; background-repeat: no-repeat; }
+body.f1p.privacy .pv-phone::before { background-image: url("img/f1/priv-phone.webp"); }
+body.f1p.privacy .pv-share::before { background-image: url("img/f1/priv-share.webp"); }
+body.f1p.privacy .pv-trash::before { background-image: url("img/f1/priv-trash.webp"); }
+body.f1p.privacy section h2 { text-align: center; margin: 0 0 8px !important; font-size: 22px !important; }
+body.f1p.privacy .row { grid-template-columns: 40px 1fr; padding: 10px 0; border-top: 2px dashed #e6d7a8; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+body.f1p.privacy .row:first-of-type { border-top: 0; }
+body.f1p.privacy .row i { width: 40px; height: 40px; border-radius: 50%; background: var(--mint); display: grid; place-items: center; font-size: 20px; }
+body.f1p.privacy .row b { color: var(--ink) !important; font-size: 17px; }
+body.f1p.privacy .row span, body.f1p.privacy .small { color: var(--muted) !important; }
+body.f1p.privacy .pv-trash .small { text-align: center; font-size: 16px; }
+
+/* ---- Sharing GPX: summary as numbered cards, Jul's post as one cream card ---- */
+body.f1p .rulesgrid .rule { display: grid !important; grid-template-columns: 64px 1fr; min-height: 0 !important; height: auto !important; text-align: left !important; align-items: start; gap: 4px 10px !important; padding: 12px 14px 12px 8px !important; }
+body.f1p .rulesgrid .rule > div { text-align: left !important; }
+body.f1p .rulesgrid .rule .rn { text-align: center; white-space: nowrap; font-size: 40px !important; line-height: 1 !important; }
+body.f1p .rulesgrid .rule .rl { color: var(--ink) !important; font-size: 19px !important; font-style: normal; display: block; margin: 0 0 4px; }
+html.paper body.f1p .band { display: block; position: relative; height: 150px; margin: 18px 0 0; border: 0; border-radius: 22px 22px 0 0; overflow: hidden; }
+html.paper body.f1p .band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html.paper body.f1p .band h2 { position: absolute; left: 16px; bottom: 6px; margin: 0 !important; color: #fffdf6 !important; }
+html.paper body.f1p .post { background: var(--cream) !important; border-radius: 0 0 22px 22px; padding: 14px 18px 18px; box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+html.paper body.f1p .post li { background: #fff8de !important; box-shadow: none !important; border-radius: 14px !important; padding: 10px 12px; margin: 0 0 8px; }
+html.paper body.f1p .post p, html.paper body.f1p .post li span { color: var(--ink) !important; font-size: 16px; }
+html.paper body.f1p .post .by { color: var(--green) !important; }
+html.paper body.f1p .post img { border-radius: 14px; }
+
+/* ---- Join the group (gpt_F1_joingroup): cream tick cards with a dark-green box, big green send pill ---- */
+body.f1p.join .f1head .group { margin: 0 !important; color: var(--ink) !important; font-size: 17px; }
+body.f1p.join #heroWrap { margin: 0 0 10px; padding: 6px 10px 0; border-radius: 20px; background: var(--mint); overflow: hidden; }
+body.f1p.join .hero path[fill="url(#hill)"] { fill: #4f9a35; }
+body.f1p.join .hero .dust { fill: #c9a96a; }
+body.f1p.join .hero [stroke="#ecedef"], body.f1p.join .hero [stroke="#cfd3d8"] { stroke: #103819; }
+body.f1p.join .draft { background: #fbf2a6 !important; border: 0 !important; color: #6b5212 !important; border-radius: 16px !important; box-shadow: 0 3px 0 #d8c660; }
+body.f1p.join .intro { color: var(--ink); font-size: 17px; }
+body.f1p.join .fuel .bar { background: #f1e6bf; border: 0; height: 16px; }
+body.f1p.join .tick { background: var(--cream) !important; border: 0 !important; border-radius: 18px !important; padding: 12px 14px !important;
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+body.f1p.join .tick .ico { background: var(--mint) !important; color: var(--green) !important; border-radius: 14px; }
+body.f1p.join .tick b { color: var(--ink) !important; font-size: 17px !important; }
+body.f1p.join .tick .fun { color: #b45309 !important; }
+body.f1p.join .tick .sub, body.f1p.join .left, body.f1p.join footer { color: var(--muted) !important; }
+body.f1p.join .tick a { color: var(--green) !important; }
+body.f1p.join .tick input { width: 36px; height: 36px; border: 3px solid var(--green) !important; border-radius: 10px; background: #fffdf6 !important; }
+body.f1p.join .tick input:checked { background: var(--green) !important; }
+body.f1p.join .tick input:checked::after { border-color: #fffdf6 !important; }
+body.f1p.join .tick:has(input:checked) { box-shadow: 0 3px 0 var(--green), 0 6px 14px rgba(19,61,36,.15); }
+body.f1p.join .tick:has(input:checked) .ico { background: var(--green) !important; color: #fffdf6 !important; }
+body.f1p.join label.name { color: var(--ink); }
+body.f1p.join input[type=text] { background: #fffdf6 !important; border: 2px solid #e2d3a4 !important; color: var(--ink) !important; border-radius: 14px; }
+body.f1p.join input[type=text]:focus { border-color: var(--green) !important; }
+body.f1p.join .go { border-radius: 999px !important; background: var(--green) !important; color: #fffdf6 !important; font-size: 21px !important; box-shadow: 0 4px 0 var(--deep), 0 6px 14px rgba(19,61,36,.25) !important; }
+body.f1p.join .go:disabled { background: #e9dfbd !important; color: #8a8063 !important; box-shadow: 0 3px 0 #d6c48f !important; }
+body.f1p.join .msg.err { background: #fde2e0 !important; color: #8e1b1b !important; border: 0 !important; border-radius: 14px; }
+body.f1p.join .done { background: var(--cream) !important; border: 0 !important; border-radius: 22px !important; box-shadow: 0 3px 0 var(--green), 0 6px 14px rgba(19,61,36,.15); color: var(--ink); }
+body.f1p.join .done h2 { color: var(--green) !important; }
+body.f1p.join .done .meme { color: #b45309 !important; }
+
+/* ---- About this group (legal): the same cream cards with a mint picture and a green number ---- */
+body.f1p.legal .rule { background: var(--cream) !important; border: 0 !important; border-radius: 18px !important; padding: 14px !important; margin: 0 0 10px !important;
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+body.f1p.legal .ico { background: var(--mint) !important; color: var(--green) !important; border-radius: 14px; }
+body.f1p.legal .ico .n { background: var(--green) !important; color: #fffdf6 !important; }
+body.f1p.legal .rule b { color: var(--ink) !important; font-size: 17px !important; }
+body.f1p.legal .rule span { color: var(--muted) !important; }
+body.f1p.legal .rule a, body.f1p.legal .hl { color: var(--green) !important; }
+body.f1p.legal .nots { color: var(--ink); }
+body.f1p.legal .nots span { background: #fde2e0 !important; color: #8e1b1b !important; border: 0 !important; }
+
+/* ---- Sharing GPX: the site's QR code on a hanging paper tag + Copy link (gpt_F1_share) ---- */
+body.f1p .sitecard { display: grid; grid-template-columns: 128px 1fr; gap: 16px; align-items: center; background: var(--cream); border-radius: 20px; padding: 30px 16px 16px; margin: 0 0 16px;
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.1); }
+body.f1p .sitecard .tag { position: relative; background: #fffaf0; border-radius: 14px 14px 18px 18px; padding: 26px 12px 12px; transform: rotate(-3deg);
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 12px rgba(19,61,36,.16); }
+body.f1p .sitecard .tag::before { content: ""; position: absolute; top: 8px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--cream); box-shadow: inset 0 0 0 3px var(--green); }
+body.f1p .sitecard .tag::after { content: ""; position: absolute; top: -26px; left: 50%; width: 22px; height: 38px; margin-left: -11px; border-radius: 50% 50% 40% 40%; border: 3px solid #b88a4a; border-bottom-color: transparent; }
+body.f1p .sitecard .tag svg { display: block; width: 100%; height: auto; }
+body.f1p .sitecard .tag svg path { fill: var(--ink); }
+body.f1p .sitecard .sc-r { display: grid; gap: 12px; min-width: 0; }
+body.f1p .sitecard b { font-size: 18px; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
+body.f1p .sitecard button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border: 0; border-radius: 999px; background: var(--green); color: #fffdf6;
+  font: 900 18px "Nunito F1", system-ui, sans-serif; box-shadow: 0 4px 0 #0f4a22; cursor: pointer; }
+body.f1p .sitecard button::before { content: ""; width: 20px; height: 20px; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='13' height='13' rx='3'/%3E%3Cpath d='M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='13' height='13' rx='3'/%3E%3Cpath d='M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* headings in the condensed face, mixed case (Chu 12/15: as the mockups) */
+body.f1p :is(h1, h2):not(#f1) { font-family: "Barlow Cond F1", "Arial Narrow", sans-serif !important; letter-spacing: 0 !important; }
+body.f1p h1 { font-size: 38px !important; line-height: 1 !important; }
+body.f1p h2 { font-size: 26px !important; }
+
+/* ===== Match pass (Chu 12/15, MATCH_LIST #28-#35): the pictures' header is compact, the title sits on the hills;
+   the four rule-book tabs fit one row on a phone ===== */
+body.f1p .f1head { padding: 10px 16px 40px; background-size: 100% 62px; }
+body.f1p .back, html.paper body.f1p .back { font-size: 14px; padding: 4px 12px; }
+body.f1p h1 { margin: 6px 52px 0 0 !important; font-size: 30px !important; line-height: 1.02 !important; }
+body.f1p .f1head .lead, body.f1p .f1head .intro { font-size: 16px !important; line-height: 1.25; position: relative; z-index: 1; }
+body.f1p .f1head::after { top: 14px; width: 30px; height: 40px; background-size: contain; background-repeat: no-repeat; }
+@media (max-width: 520px) {
+  body.f1p .topnav { flex-wrap: nowrap !important; gap: 5px; }
+  html body.f1p .topnav .card { min-height: 36px; padding: 5px 10px !important; flex: 1 1 auto; justify-content: center; text-align: center; }
+  html body.f1p .topnav .card b { font-size: 14px !important; white-space: nowrap; }
+}
+body.f1p .f1head { padding-bottom: 50px; background-size: 100% 44px; }
+/* #29 Rules (gpt_F1_rules): tighter tiles and disclaimer, so more rules show at once */
+html.paper body.f1p .rtile { grid-template-columns: 58px 1fr; padding: 8px 12px 8px 8px !important; }
+html.paper body.f1p .rtile .rn { font-size: 44px !important; }
+body.f1p .tiles6 { gap: 8px; }
+body.f1p :is(.disc) { font-size: 15px !important; line-height: 1.35; padding: 12px 16px !important; }
+html.paper body.f1p .hero .q p { font-size: 16px !important; }
+
+/* ===== #34 Group ride rules as in gpt_F1_grouprules (Chu 15 Dec): hills on top, the tabs, a big title,
+   picture cards (art cut from the picture), the wet card yellow; then the button to Pavel's slides. ===== */
+body.f1p.deckpage .topbar { margin: 0 -12px 6px; padding: 108px 12px 0; background: url("img/f1/hills-band.webp") center top / 100% auto no-repeat, var(--mint); position: relative; }
+body.f1p.deckpage .topbar .back { position: absolute; top: 10px; left: 12px; }
+body.f1p .f1rules h1 { margin: 10px 0 12px !important; text-align: center; font-size: 38px !important; }
+body.f1p .f1rules .rc { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 10px 14px 10px 8px; border-radius: 24px;
+  background: linear-gradient(#fdf5d9, #f6e9bd); box-shadow: 0 3px 0 #d9c88f, 0 5px 12px rgba(19,61,36,.14); }
+body.f1p .f1rules .rc img { flex: none; width: 112px; height: 72px; object-fit: contain; }
+body.f1p .f1rules .rc p { margin: 0; }
+body.f1p .f1rules .rc b { display: block; font-size: 25px; line-height: 1.05; font-weight: 900; color: var(--ink); }
+body.f1p .f1rules .rc span { display: block; margin-top: 3px; font-size: 15px; line-height: 1.25; font-weight: 700; color: #3f5a46; }
+body.f1p .f1rules .rc.wet { background: linear-gradient(#ffd25a, #f4b21c); box-shadow: 0 3px 0 #b98410, 0 5px 12px rgba(19,61,36,.14); }
+body.f1p .f1rules .rc.wet img { width: 64px; height: 58px; margin-left: 10px; }
+body.f1p .f1rules .rdeck { display: block; margin: 18px 0 8px; padding: 15px 14px; border-radius: 14px; text-align: center; text-decoration: none;
+  background: linear-gradient(#2a7f3e, #1b6530); color: #fffdf6 !important; font-size: 21px; font-weight: 900; box-shadow: 0 3px 0 #0f4220, 0 4px 10px rgba(19,61,36,.25); }
+body.f1p .f1rules .rpptx { display: block; margin: 0 0 22px; text-align: center; font-size: 15px; }
+
+/* ===== Round 2 (Chu 15 Dec: "match GPT font 100%, colour and shape of buttons") for every guide page:
+   words in dark green, heavy, no grey; bigger row titles and numbers; tabs and buttons as in the pictures ===== */
+html:has(body.f1p) { --muted: #2c4a33; }
+body.f1p :is(p, li, span, small, dd, td) { color: var(--ink); }
+html.paper body.f1p .rtile .rl { font-size: 24px !important; line-height: 1.05; }
+html.paper body.f1p .rtile .rt > b, html.paper body.f1p .rtile .rt > span { color: var(--muted) !important; font-size: 15.5px !important; font-weight: 800; }
+html.paper body.f1p .rtile .rn { font-size: 54px !important; }
+body.f1p .rulesgrid .rule b { font-size: 19px !important; }
+body.f1p h1 { font-size: 32px !important; }
+body.f1p h2 { font-size: 26px !important; }
+body.f1p .topnav .card, body.f1p .topnav a { border-radius: 999px; }
+body.f1p :is(.btn, button.btn, a.btn) { border-radius: 999px; font-weight: 900; }
+body.f1p :is(.btn.p, .btn.primary, .copy, .cta) { background: linear-gradient(#2a7f3e, #1b6530) !important; color: #fffdf6 !important; border: 0 !important; box-shadow: 0 3px 0 #0f4220, 0 4px 10px rgba(19,61,36,.25) !important; }
+html.paper body.f1p main :is(div > span:not([class]), .note, footer, .q b, .q small, .sub, .left, figcaption, dd, .small) { color: #2c4a33 !important; }
+html.paper body.f1p main i.rl { font-size: 23px !important; font-weight: 900 !important; font-style: normal; line-height: 1.05; }
+html.paper body.f1p main div > b:not([class]) { font-size: 21px !important; font-weight: 900 !important; }
+html.paper body.f1p h1 { font-weight: 900 !important; }
+/* #33 Join: bigger tick rows like gpt_F1_joingroup */
+html.paper body.f1p.join main span > b { font-size: 21px !important; line-height: 1.1; }
+html.paper body.f1p.join main input[type=checkbox] { width: 34px; height: 34px; accent-color: #1f6f35; }
+html.paper body.f1p.join main button.go { font-size: 24px !important; border-radius: 999px !important; }
+
+/* Community rules as gpt_F1_rules (Chu 16 Dec "glance at once"): the warning is one small yellow line; the Disclaimer
+   folds (tap to read); each rule card shows its number, title and one short line; tap a card for the full words. */
+html.paper body.f1p .hero .q { background: linear-gradient(#fdf08e, #f9e56a) !important; border-radius: 14px !important; padding: 8px 12px !important; margin: 0 0 10px !important;
+  box-shadow: 0 3px 0 #d9c24a, 0 5px 10px rgba(19,61,36,.12) !important; }
+html.paper body.f1p:not(.guide) .hero .q p { font: 800 15px/1.2 "GPT Cond", "Barlow Cond F1", sans-serif !important; letter-spacing: .005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 !important; }
+html.paper body.f1p:not(.guide) .hero .q p::before { content: "⚠\FE0E  "; font-size: 18px; }
+html.paper body.f1p:not(.guide) .hero .q :is(b, small) { display: none !important; }
+html.paper body.f1p details.disc { padding: 12px 16px !important; }
+html.paper body.f1p details.disc > summary { display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; }
+html.paper body.f1p details.disc > summary::-webkit-details-marker { display: none; }
+html.paper body.f1p details.disc > summary::after { content: "›"; font: 900 26px/1 "Nunito F1", sans-serif; color: var(--ink); transition: transform .2s; }
+html.paper body.f1p details.disc[open] > summary::after { transform: rotate(90deg); }
+html.paper body.f1p details.disc > summary .rl { margin: 0 !important; font-size: 20px !important; }
+html.paper body.f1p .tiles6 { gap: 9px !important; }
+html.paper body.f1p .rtile { grid-template-columns: 66px 1fr !important; align-items: center !important; gap: 0 10px !important; padding: 8px 14px 8px 12px !important; cursor: pointer;
+  border-radius: 18px !important; background: linear-gradient(#fdf6e1, #f6eac6) !important; box-shadow: 0 3px 0 #d8c690, 0 5px 10px rgba(19,61,36,.12) !important; }
+html.paper body.f1p .rtile .rn { font: 800 60px/.9 "GPT Cond", "Barlow Cond F1", sans-serif !important; color: transparent !important; letter-spacing: -.02em;
+  background: linear-gradient(#5fb32a, #2f8a1a); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 0 rgba(20,70,10,.25)); }
+html.paper body.f1p .rtile .rl { font: 800 27px/1.05 "GPT Cond", "Barlow Cond F1", sans-serif !important; color: #103819 !important; letter-spacing: 0; margin: 0 !important; }
+html.paper body.f1p .rtile .gl { display: block; font: 700 17px/1.15 "GPT Cond", "Barlow Cond F1", sans-serif; color: #103819; }
+html.paper body.f1p .rtile:not(.open) .rt > :is(b, span) { display: none !important; }
+html.paper body.f1p .rtile.open .rt > :is(b, span) { font-size: 14px !important; margin-top: 4px; }
+html.paper body.f1p .rtile .chips span { font-size: 0 !important; }
+/* rules cards at GPT's size (measured: card ~52 px tall, number 50, title 25, line 14) */
+html.paper body.f1p .rtile { grid-template-columns: 54px 1fr !important; padding: 5px 12px 6px 10px !important; min-height: 52px; }
+html.paper body.f1p .rtile .rn { font-size: 52px !important; }
+html.paper body.f1p .rtile .rl { font-size: 25px !important; line-height: 1 !important; }
+html.paper body.f1p .rtile .gl { font-size: 14.5px; line-height: 1.1; }
+html.paper body.f1p .rtile .chips { margin-top: 4px !important; }
+html.paper body.f1p .hero:has(.q) { margin-bottom: 0 !important; }
+html.paper body.f1p details.disc { margin: 0 0 10px !important; }
+html.paper body.f1p .rtile :is(.rl, .gl, .rn):not(#f1) { font-family: "GPT Cond", "Barlow Cond F1", sans-serif !important; }
+html.paper body.f1p:not(.guide) .hero .q p:not(#f1) { font-family: "GPT Cond", "Barlow Cond F1", sans-serif !important; }
+html.paper body.f1p:not(.guide) .hero:has(.q) { background: transparent !important; padding: 0 !important; box-shadow: none !important; }
+html.paper body.f1p .rtile:has(.chips) { align-items: start !important; }
+html.paper body.f1p section#rules { margin-top: 0 !important; padding-top: 0 !important; }
+
+/* Navigate guide as gpt_F1_navguide (Chu 16 Dec): only the picture card with ▶ Navigate, three steps, the battery line.
+   The 7 picture cards and notes are hidden in this look. Pictures cut from the GPT picture (img/f1/navg, 27 KB). */
+html.paper body.f1p.guide:has(.gnav) :is(.hero, .how, .shots, .note) { display: none !important; }
+html.paper body.f1p .gn-only { display: inline; }
+html.paper body.f1p .gnav { display: grid; gap: 9px; margin: 4px 0 16px; }
+html.paper body.f1p .gnav > div { border-radius: 18px; background: linear-gradient(#fdf6e1, #f6eac6); box-shadow: 0 3px 0 #d8c690, 0 5px 10px rgba(19,61,36,.12); }
+html.paper body.f1p .gn-hero { padding: 8px 8px 12px; }
+html.paper body.f1p .gn-hero img { display: block; width: 100%; height: auto; border-radius: 12px; }
+html.paper body.f1p .gn-go:not(#f1) { display: flex; align-items: center; justify-content: center; height: 62px; margin: 6px 6px 0; border-radius: 999px; text-decoration: none;
+  background: linear-gradient(#17642a, #0d4a1b); color: #fdf6dc !important; font: 900 30px/1 "Nunito F1", sans-serif !important; box-shadow: 0 4px 0 #073014, 0 6px 12px rgba(0,0,0,.2); }
+html.paper body.f1p .gn-row { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 4px 12px 4px 14px; }
+html.paper body.f1p .gn-row > b:not(#f1) { flex: none; width: 34px; padding-right: 10px; border-right: 2.5px solid #103819; font: 800 50px/1 "GPT Cond", sans-serif !important; color: #103819 !important; text-align: center; }
+html.paper body.f1p .gn-row > span:not(#f1) { flex: 1; font: 800 25px/1.05 "GPT Cond", sans-serif !important; color: #103819 !important; }
+html.paper body.f1p .gn-row > img { flex: none; height: 62px; width: auto; }
+html.paper body.f1p .gn-row.bat > img { height: 40px; padding-right: 12px; border-right: 2.5px solid #103819; }
+html.paper body.f1p .gn-row.bat small:not(#f1) { display: block; font: 700 17px/1.1 "GPT Cond", sans-serif !important; color: #103819 !important; }
+/* Guides (Navigate, Ride together): GPT's simple page first; all the old cards fold under a small Details button
+   (Chu 16 Dec: "collapse everything into a detail button, very small"); no photo at the top. */
+html.paper body.f1p.guide:has(.gnav) .hero { display: none !important; }
+html.paper body.f1p.guide:has(.gnav):not(.gn-open) > main > :is(.how, .shots, .note, .disc, h2, .oapps, .oapp, footer, section) { display: none !important; }
+html.paper body.f1p.guide:has(.gnav) :is(.how, .shots, .note) { display: revert; }
+html.paper body.f1p.guide.gn-open:has(.gnav) :is(.shots) { display: grid !important; }
+html.paper body.f1p.guide.gn-open:has(.gnav) :is(.how, .note) { display: block !important; }
+html.paper body.f1p .gn-more:not(#f1) { display: block; margin: 2px auto 14px; padding: 6px 18px; border: 0; border-radius: 999px; background: #fbf3d6; color: #1d5a30 !important;
+  font: 800 15px/1 "Nunito F1", sans-serif !important; box-shadow: 0 2px 0 #d8c690; cursor: pointer; }
+html.paper body.f1p .gn-more::after { content: " ▾"; }
+html.paper body.f1p.gn-open .gn-more::after { content: " ▴"; }
+html.paper body.f1p .c-old { display: none; } html.paper body.f1p .c-f1 { display: inline; }
+html.paper body.f1p .gnav.ride .gn-hero { padding: 8px; }
+html.paper body.f1p .gnav.ride .gn-row > b:not(#f1) { color: #7a3fd6 !important; border-right-color: #103819; }
+html.paper body.f1p.guide h1 { font-size: 32px !important; white-space: nowrap; }
+
+/* Sharing GPX as gpt_F1_share (Chu 16 Dec "exactly same"): title "Share the easy stuff", the QR tag card, "Keep the rest
+   off the internet", four picture cards (first sentence only), and "Read Jul's full post" opens the post. */
+html.paper body.f1p:has(#sumGrid) :is(.lead, .topbar, .hero) { display: none !important; }
+html.paper body.f1p:has(#sumGrid) .sh-h0 { display: none; }
+html.paper body.f1p:has(#sumGrid) .sh-h1 { display: inline; }
+html.paper body.f1p:has(#sumGrid) h1:not(#f1) { font: 800 40px/1 "GPT Cond", sans-serif !important; color: #103819 !important; }
+html.paper body.f1p .sh-keep:not(#f1) { display: block; margin: 14px 0 8px; text-align: center; font: 800 31px/1.05 "GPT Cond", sans-serif !important; color: #103819 !important; }
+html.paper body.f1p #sumGrid { display: grid !important; gap: 9px !important; }
+html.paper body.f1p #sumGrid .rule { display: grid !important; grid-template-columns: 150px 1fr; align-items: center; gap: 12px; padding: 6px 12px 6px 6px !important; min-height: 92px;
+  border-radius: 18px !important; background: linear-gradient(#fdf6e1, #f6eac6) !important; box-shadow: 0 3px 0 #d8c690, 0 5px 10px rgba(19,61,36,.12) !important; }
+html.paper body.f1p #sumGrid .rule .rn { display: block !important; width: 150px; height: 82px; font-size: 0 !important; border-radius: 12px; background: center / cover no-repeat; }
+html.paper body.f1p #sumGrid .rule:nth-child(1) .rn { background-image: url("img/f1/share/r1.webp"); }
+html.paper body.f1p #sumGrid .rule:nth-child(2) .rn { background-image: url("img/f1/share/r2.webp"); }
+html.paper body.f1p #sumGrid .rule:nth-child(3) .rn { background-image: url("img/f1/share/r3.webp"); }
+html.paper body.f1p #sumGrid .rule:nth-child(4) .rn { background-image: url("img/f1/share/r4.webp"); }
+html.paper body.f1p #sumGrid .rule .rl:not(#f1) { display: block; font: 800 24px/1 "GPT Cond", sans-serif !important; color: #103819 !important; margin: 0 0 3px; }
+html.paper body.f1p #sumGrid .rule span:not(#f1) { font: 700 16px/1.1 "GPT Cond", sans-serif !important; color: #103819 !important; }
+html.paper body.f1p #sumGrid .rule .more { display: none; }
+html.paper body.f1p .sh-read:not(#f1) { display: block; width: 100%; margin: 10px 0 14px; height: 58px; border: 0; border-radius: 18px; cursor: pointer;
+  background: linear-gradient(#fdf6e1, #f6eac6); box-shadow: 0 3px 0 #d8c690, 0 5px 10px rgba(19,61,36,.12); font: 800 30px/1 "GPT Cond", sans-serif !important; color: #103819 !important; }
+html.paper body.f1p:not(.sh-open) .sh-post { display: none !important; }
+html.paper body.f1p #sumGrid .rule .rn:not(#f1) { font-size: 0 !important; color: transparent !important; background-color: #8cc152 !important; background-size: cover !important; background-position: center !important; padding: 0 !important; }
+html.paper body.f1p #sumGrid .rule:nth-child(1) .rn:not(#f1) { background-image: url("img/f1/share/r1.webp") !important; }
+html.paper body.f1p #sumGrid .rule:nth-child(2) .rn:not(#f1) { background-image: url("img/f1/share/r2.webp") !important; }
+html.paper body.f1p #sumGrid .rule:nth-child(3) .rn:not(#f1) { background-image: url("img/f1/share/r3.webp") !important; }
+html.paper body.f1p #sumGrid .rule:nth-child(4) .rn:not(#f1) { background-image: url("img/f1/share/r4.webp") !important; }
+html.paper body.f1p:has(#sumGrid) h1 .sh-h1:not(#f1) { font: 800 40px/1 "GPT Cond", sans-serif !important; color: #103819 !important; white-space: nowrap; }
+html.paper body.f1p .sitecard .sc-r b:not(#f1) { font: 800 25px/1.1 "GPT Cond", sans-serif !important; white-space: nowrap; color: #103819 !important; }
+html.paper body.f1p .sitecard #siteCopy:not(#f1) { font: 800 26px/1 "GPT Cond", sans-serif !important; height: 52px; padding: 0 22px; }
+
+/* Privacy as gpt_F1_privacy (Chu 16 Dec): big centred "Privacy", three big cards (picture + title only); tap a card to read it */
+body.f1p.privacy .lead { display: none; }
+body.f1p.privacy h1:not(#f1) { text-align: center; font-size: 60px !important; line-height: 1 !important; margin: 6px 0 2px; }
+body.f1p.privacy section.pv { cursor: pointer; padding: 16px 16px 18px !important; margin: 0 0 12px !important; border-radius: 22px !important; text-align: center; }
+body.f1p.privacy section.pv::before { width: 130px !important; height: 130px !important; margin: 0 auto 4px !important; }
+body.f1p.privacy section.pv h2:not(#f1) { font-size: 31px !important; line-height: 1.05 !important; margin: 0 !important; letter-spacing: -.01em !important; }
+body.f1p.privacy section.pv:not(.open) > :not(h2) { display: none !important; }
+body.f1p.privacy section.pv.open { text-align: left; }
+body.f1p.privacy section.pv.open h2 { text-align: center; margin-bottom: 10px !important; }
+body.f1p .topnav:not(#f1) { flex-wrap: wrap !important; overflow: visible !important; justify-content: center; }
+body.f1p .topnav .card:not(#f1) { text-decoration: none !important; padding: 8px 13px !important; }
+body.f1p.privacy h1:not(#f1) { font-size: 54px !important; }
+body.f1p.privacy section.pv h2:not(#f1) { font-size: 27px !important; padding: 0 10px; }
+body.f1p.privacy section.pv::before { width: 120px !important; height: 120px !important; }
+
+/* Chu 16 Dec: "exactly as GPT means everything": inner pages on GPT's beige paper (#fcedc0, sampled), not mint */
+html body.f1p:not(#f1) { background-color: #fcedc0 !important; }
+html body.f1p.deckpage .topbar:not(#f1) { background-color: #fcedc0 !important; }
+/* Riders "Before you ride" as gpt_F1_grouprules: big picture, one big line */
+body.f1p .f1rules .rc p b:not(#f1) { font: 800 29px/1.05 "GPT Cond", sans-serif !important; color: #103819 !important; }
+body.f1p .f1rules h1:not(#f1) { font-size: 46px !important; }
+body.f1p .f1rules .rc img { width: 140px !important; height: auto !important; }
+body.f1p .f1rules .rc:not(.open) p span { display: none !important; }
+body.f1p .f1rules .rc:has(span) { cursor: pointer; }
+body.f1p .f1rules .rc.open p span:not(#f1) { display: block; font: 700 16px/1.2 "GPT Cond", sans-serif !important; color: #2c4a33 !important; margin-top: 4px; }
+/* Riders cards at GPT's size: picture ~130x78, one heavy rounded line */
+body.f1p .f1rules .rc img:not(#f1) { width: 130px !important; height: 78px !important; object-fit: contain; }
+body.f1p .f1rules .rc:not(#f1) { min-height: 84px; padding: 4px 14px 4px 6px !important; gap: 10px; }
+body.f1p .f1rules .rc p b:not(#f1) { font: 900 26px/1.05 "Nunito F1", sans-serif !important; letter-spacing: -.02em !important; }
+/* the rules tab row as GPT: one cream bar, plain names, the page you're on a dark-green pill */
+body.f1p .topnav:not(#f1) { flex-wrap: nowrap !important; justify-content: space-between; gap: 0 !important; padding: 5px !important; border-radius: 999px; background: linear-gradient(#fdf6e1, #f6eac6); box-shadow: 0 3px 0 #d8c690, 0 5px 10px rgba(19,61,36,.12); }
+body.f1p .topnav .card:not(#f1) { background: transparent !important; box-shadow: none !important; min-height: 38px; padding: 6px 9px !important; display: grid; place-items: center; }
+body.f1p .topnav .card b:not(#f1) { font: 800 16.5px/1 "GPT Cond", sans-serif !important; color: #103819 !important; white-space: nowrap; }
+body.f1p .topnav .card.on:not(#f1) { background: linear-gradient(#17642a, #0d4a1b) !important; box-shadow: 0 2px 0 #073014 !important; }
+body.f1p .topnav .card.on b:not(#f1) { color: #fdf6dc !important; }
+body.f1p .f1rules .rc.wet:not(#f1) { min-height: 66px; padding: 4px 16px 4px 10px !important; border-radius: 999px !important; }
+body.f1p .f1rules .rc.wet img:not(#f1) { width: 64px !important; height: 58px !important; }
+body.f1p .f1rules .rc.wet p b:not(#f1) { white-space: nowrap; font-size: 27px !important; }
+
+/* ===== GPT font table (the ChatGPT chat that drew the pictures, 16 Dec): titles Nunito 1000 -0.045em, card text
+   Nunito 900 -0.025em, buttons Nunito 900 -0.03em, narrow labels Asap Condensed 700 +0.015em, tabs Asap Condensed
+   700 -0.015em, lettering #103819 on cream ===== */
+html body.f1p :is(b, strong, p, li, span, div, dt, dd, small, label, summary, td, th, i, a, .zz):not(#f1) { letter-spacing: -0.025em !important; }
+html body.f1p :is(button, .btn, .gn-more, [role="button"]):not(#f1), html body.f1p :is(button, .btn) :is(b, span, i, .zz):not(#f1) { letter-spacing: -0.03em !important; }
+html body.f1p :is(h1, h2, h3, .zz):not(#f1) { font-family: "Barlow Cond F1", "Nunito F1", sans-serif !important; font-weight: 1000 !important; letter-spacing: -0.045em !important; }
+html body.f1p .topnav .card b:not(#f1) { font-family: "GPT Cond", "Arial Narrow", sans-serif !important; font-weight: 700 !important; letter-spacing: -0.015em !important; }
+html.paper body.f1p .rtile :is(.rl, .gl, .rn):not(#f1), html.paper body.f1p:not(.guide) .hero .q p:not(#f1) { letter-spacing: .015em !important; }
+
+/* ===== Join page as gpt_F1_joingroup (Chu 16 Dec): hills picture, tab bar with dividers, big title, three GPT tick cards
+   (+ our 4th), dark-green "Let's ride" button, cream "Brap brap" card; the rest folds under Details ===== */
+html.paper body.f1p.gj main:not(#f1) { padding-top: 0 !important; }
+body.f1p.gj .jhead { position: relative; height: 128px; margin: 0 -12px; background: url("img/f1/join-hills.webp") center top / 100% 100% no-repeat; }
+body.f1p.gj .jhead .back { position: absolute; top: 10px; left: 12px; font-size: 14px; padding: 4px 12px; }
+body.f1p.gj .jtabs:not(#f1) { position: relative; margin: -13px 0 0 !important; height: 52px; padding: 0 4px !important; border-radius: 16px; justify-content: space-evenly;
+  background: linear-gradient(#fdf4d6, #f7e8bc); box-shadow: 0 3px 0 #ddc993, 0 6px 12px rgba(16,56,25,.14); }
+body.f1p.gj .jtabs .card:not(#f1) { flex: 1 1 auto; min-height: 0; padding: 0 2px !important; border-radius: 0; }
+body.f1p.gj .jtabs .card + .card:not(#f1) { border-left: 2.5px solid #d4c38f !important; }
+body.f1p.gj .jtabs .card b:not(#f1) { font-size: 17.5px !important; }
+body.f1p.gj h1:not(#f1) { margin: 36px 0 30px 8px !important; font-size: 46px !important; line-height: 1 !important; color: #103819 !important; white-space: nowrap; }
+body.f1p.gj .steps:not(#f1) { gap: 13px; margin: 0 7px 14px; }
+body.f1p.gj .tick:not(#f1) { grid-template-columns: 45px 1fr; gap: 20px; min-height: 75px; padding: 10px 14px 10px 16px !important; border-radius: 17px !important;
+  background: linear-gradient(#fdf5da, #f8eac3) !important; box-shadow: inset 0 0 0 1.5px #fbf3dc, 0 3px 0 #ddc993, 0 6px 12px rgba(16,56,25,.12) !important; }
+body.f1p.gj .tick .ico, body.f1p.gj .tick .sub { display: none; }
+body.f1p.gj.gn-open .tick .sub { display: block; grid-column: 2; margin-top: 3px; font-size: 14px !important; color: #3d5a43 !important; }
+body.f1p.gj .tick > span:not(.ico) { grid-column: 2; grid-row: 1; }
+body.f1p.gj .tick input:not(#f1) { grid-column: 1; grid-row: 1; width: 45px; height: 45px; border: 3px solid #17612a !important; border-radius: 11px; background: #fffaea !important; box-shadow: 0 2px 0 rgba(16,56,25,.25); }
+body.f1p.gj .tick input:checked:not(#f1) { background: linear-gradient(#1c6d2f, #10511f) !important; border-color: #10511f !important; }
+body.f1p.gj .tick input:checked::after { content: ""; width: 20px; height: 11px; border: solid #fdf6dc; border-width: 0 0 5px 5px; border-radius: 2px; transform: translateY(-3px) rotate(-45deg); }
+body.f1p.gj .tick b:not(#f1) { font: 900 23.5px/1.12 "Nunito F1", sans-serif !important; color: #103819 !important; }
+body.f1p.gj .tick a:not(#f1) { color: inherit !important; text-decoration: underline 2px rgba(16,56,25,.25); text-underline-offset: 3px; }
+body.f1p.gj .tick:has(input:checked):not(#f1) { box-shadow: inset 0 0 0 1.5px #fbf3dc, 0 3px 0 #ddc993, 0 6px 12px rgba(16,56,25,.12) !important; }
+body.f1p.gj label.name:not(#f1) { margin: 4px 9px 6px; font-size: 16px; color: #103819; }
+body.f1p.gj input[type=text]:not(#f1) { width: calc(100% - 14px); margin: 0 7px; height: 56px; border: 0 !important; border-radius: 17px; background: #fffaea !important;
+  box-shadow: inset 0 2px 4px rgba(16,56,25,.12), 0 0 0 2px #e6d6a4; font: 800 19px "Nunito F1", sans-serif; color: #103819; }
+body.f1p.gj button.go:not(#f1) { height: 73px; margin: 32px 0 8px; padding: 0 12px; border-radius: 30px !important; background: linear-gradient(#1d7232, #0f4f1e) !important;
+  color: #fdf6dc !important; font: 1000 31px/1 "Nunito F1", sans-serif !important; letter-spacing: -0.03em !important; box-shadow: 0 4px 0 #093614, 0 8px 16px rgba(16,56,25,.25) !important; }
+body.f1p.gj button.go:disabled:not(#f1) { background: linear-gradient(#1d7232, #0f4f1e) !important; color: #fdf6dc !important; opacity: .55; }
+body.f1p.gj .left:not(#f1) { font-size: 14px; color: #3d5a43 !important; }
+body.f1p.gj .jdet { display: none; }
+body.f1p.gj.gn-open .jdet { display: block; }
+body.f1p.gj .gn-more:not(#f1) { margin-top: 6px; }
+body.f1p.gj .done:not(#f1) { margin: 24px 16px 0; padding: 8px 16px 16px; border-radius: 26px !important; background: linear-gradient(#fdf5da, #f8eac3) !important;
+  box-shadow: 0 3px 0 #ddc993, 0 6px 12px rgba(16,56,25,.14) !important; }
+body.f1p.gj .done h2:not(#f1) { margin: 6px 0 4px !important; font: 1000 26px/1.1 "Nunito F1", sans-serif !important; color: #103819 !important; }
+body.f1p.gj .done #heroWrap { margin: 0 -8px; }
+/* Join: sizes measured against the picture (text widths) */
+body.f1p.gj h1:not(#f1) { font-size: 41.5px !important; margin: 38px 0 32px 4px !important; }
+body.f1p.gj .tick:not(#f1) { gap: 16px; padding: 10px 8px 10px 16px !important; }
+body.f1p.gj .tick b:not(#f1) { font-size: 22.5px !important; }
+body.f1p.gj button.go:not(#f1) { font-size: 30px !important; }
+body.f1p.gj .jtabs .card b:not(#f1) { font-size: 16.5px !important; }
+body.f1p.gj h1 .jbike { width: 107px; height: auto; margin-left: 2px; vertical-align: -6px; }
+body.f1p.gj h1:not(#f1) { font-size: 44.5px !important; margin-left: 8px !important; }
+body.f1p.gj h1 .jbike { width: 104px; mix-blend-mode: multiply; }
+body.f1p.gj .tick:not(#f1) { min-height: 75px; padding: 13px 8px 13px 16px !important; }
+body.f1p.gj .tick b:not(#f1) { font-size: 23.5px !important; line-height: 1.13 !important; }
+body.f1p.gj button.go:not(#f1) { font-size: 32.5px !important; }
+body.f1p.gj .jtabs .card b:not(#f1) { font-size: 20px !important; -webkit-text-stroke: .35px currentColor; }
+body.f1p.gj h1 .jbike { mix-blend-mode: normal; }
+/* "you're in" as GPT's cream pill; the thanks line under it; the old bike picture is not part of the GPT page */
+body.f1p.gj .done:not(#f1) { margin: 0; padding: 0; background: none !important; box-shadow: none !important; }
+body.f1p.gj .done #heroWrap { display: none; }
+body.f1p.gj .done h2:not(#f1) { display: grid; place-items: center; height: 60px; margin: 8px 16px 14px !important; border-radius: 26px; background: linear-gradient(#fdf5da, #f8eac3);
+  box-shadow: inset 0 0 0 1.5px #fbf3dc, 0 3px 0 #ddc993, 0 6px 12px rgba(16,56,25,.14); font-size: 25px !important; }
+body.f1p.gj .done p { font-size: 17px; color: #103819; }
+/* Riders: the Wet pill on one line inside the pill (GPT: rain cloud, 26px text) */
+body.f1p .f1rules .rc.wet:not(#f1) { gap: 8px; padding: 4px 12px 4px 8px !important; }
+body.f1p .f1rules .rc.wet img:not(#f1) { width: 56px !important; height: 52px !important; }
+body.f1p .f1rules .rc.wet p b:not(#f1) { font-size: 25px !important; }
+
+/* ===== GPT page header (join, privacy, …): the page's own hills picture cut from its GPT picture, the cream tab bar laid
+   over the bottom of it, the big title under the bar ===== */
+html.paper body.f1p.gh main:not(#f1) { padding-top: 0 !important; }
+body.f1p.gh .jhead { position: relative; height: 101px; margin: 0 -12px; background: center top / 100% 100% no-repeat; }
+body.f1p.gh .jhead .back { position: absolute; top: 10px; left: 12px; font-size: 14px; padding: 4px 12px; }
+body.f1p.gh .jtabs:not(#f1) { position: relative; margin: -12px 0 0 !important; height: 44px; padding: 0 4px !important; border-radius: 16px; justify-content: space-between;
+  background: linear-gradient(#fdf4d6, #f7e8bc); box-shadow: 0 3px 0 #ddc993, 0 6px 12px rgba(16,56,25,.14); }
+body.f1p.gh .jtabs .card:not(#f1) { min-height: 34px; padding: 0 8px !important; }
+body.f1p.gh .jtabs .card b:not(#f1) { font-size: 18px !important; -webkit-text-stroke: .35px currentColor; }
+body.f1p.gh .jtabs .card.on b:not(#f1) { -webkit-text-stroke: 0; }
+body.f1p.privacy .pvh { background-image: url("img/f1/priv-hills.webp"); }
+/* Privacy cards at GPT's size: 346 wide, picture ~112 tall, the title in two centred lines */
+body.f1p.privacy h1:not(#f1) { margin: 14px 0 12px !important; }
+body.f1p.privacy section.pv:not(#f1) { margin: 0 10px 15px !important; padding: 10px 18px 16px !important; border-radius: 22px !important;
+  background: linear-gradient(#fdf5da, #f8eac3) !important; box-shadow: inset 0 0 0 1.5px #fbf3dc, 0 3px 0 #ddc993, 0 6px 12px rgba(16,56,25,.12) !important; }
+body.f1p.privacy section.pv::before { width: 120px !important; height: 112px !important; margin: 0 auto 6px !important; }
+body.f1p.privacy section.pv h2:not(#f1) { font-size: 22px !important; line-height: 1.08 !important; max-width: 250px; margin: 0 auto !important; padding: 0 !important; }
+body.f1p.privacy section.pv h2:not(#f1) { font-size: 23.5px !important; max-width: 290px; }
+
+/* ===== GPT guide pages (rules, Navigate, Ride together, Sharing GPX): the pictures are on MINT paper (#b4f2d0 sampled),
+   and their card text is the round Nunito (titles 1000, lines 900), not the narrow face ===== */
+html body.f1p:is(.rulespage, .guide, :has(#sumGrid)):not(#f1) { background-color: #b4f2d0 !important; }
+html body.f1p:is(.rulespage, .guide, :has(#sumGrid)) .topbar:not(#f1) { background-color: transparent !important; }
+/* rules: GPT's compact cards, bright green numbers, warning/banned bar; the Disclaimer folds under the bar */
+html.paper body.f1p.rulespage .tiles6:not(#f1) { gap: 7px !important; }
+html.paper body.f1p.rulespage .rtile:not(#f1) { grid-template-columns: 64px 1fr !important; min-height: 56px; padding: 6px 12px 6px 8px !important; border-radius: 14px !important;
+  background: linear-gradient(#fdf5da, #f8eac3) !important; box-shadow: inset 0 0 0 1.5px #fbf3dc, 0 3px 0 #ddc993, 0 5px 10px rgba(16,56,25,.12) !important; }
+html.paper body.f1p.rulespage .rtile .rn:not(#f1) { font: 1000 50px/.9 "Nunito F1", sans-serif !important; letter-spacing: -0.05em !important;
+  background: linear-gradient(#a6d83a, #4f9a1a 70%) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+html.paper body.f1p.rulespage .rtile .rl:not(#f1) { font: 900 23px/1.05 "Nunito F1", sans-serif !important; letter-spacing: -0.025em !important; color: #103819 !important; }
+html.paper body.f1p.rulespage .rtile .gl:not(#f1) { font: 900 14px/1.15 "Nunito F1", sans-serif !important; letter-spacing: -0.025em !important; color: #103819 !important; }
+html.paper body.f1p.rulespage #rules:not(#f1) { margin-top: 0 !important; }
+html.paper body.f1p.rulespage #break > :not(.f1strikes) { display: none !important; }
+body.f1p .f1strikes { display: flex; height: 44px; margin: 12px 0 14px; border-radius: 999px; overflow: hidden; box-shadow: 0 3px 0 #0a3a15, 0 5px 10px rgba(16,56,25,.2);
+  background: linear-gradient(#17642a, #0d4a1b); }
+body.f1p .f1strikes span:not(#f1) { display: flex; align-items: center; justify-content: center; font: 900 20px/1 "Nunito F1", sans-serif !important; letter-spacing: -0.025em !important; color: #fdf6dc !important; }
+body.f1p .f1strikes span:first-child:not(#f1) { flex: 1.15; position: relative; padding-right: 26px; border-radius: 999px; background: linear-gradient(#c9f08a, #8fd14f); color: #103819 !important; }
+body.f1p .f1strikes span:first-child::after { content: "→"; position: absolute; right: 12px; font-size: 24px; }
+body.f1p .f1strikes span:last-child:not(#f1) { flex: 1; }
+html:not(.paper) body.f1p .f1strikes { display: none; }
+html.paper body.f1p.rulespage .rtile .rn:not(#f1) { font-size: 45px !important; text-shadow: none !important; filter: drop-shadow(0 1.5px 0 #3f7d14); background: linear-gradient(#b5e04a, #6bb124 60%, #4c9416) !important; -webkit-background-clip: text !important; }
+html.paper body.f1p.rulespage .rtile:not(#f1) { min-height: 49px; padding: 4px 12px 4px 8px !important; grid-template-columns: 58px 1fr !important; }
+html.paper body.f1p.rulespage .rtile .rl:not(#f1) { font-size: 21.3px !important; }
+html.paper body.f1p.rulespage .rtile .gl:not(#f1) { font-size: 12.3px !important; }
+html.paper body.f1p.rulespage :is(#break, #rules):not(#f1) { margin: 0 !important; padding: 0 !important; }
+body.f1p .f1strikes span:first-child:not(#f1) { padding-right: 34px; }
+body.f1p .f1strikes span:first-child::after { right: 10px; font-weight: 1000; }
+html.paper body.f1p.rulespage .hero .q p:not(#f1) { font: 900 14px/1.2 "Nunito F1", sans-serif !important; letter-spacing: -0.025em !important; }
+html.paper body.f1p.rulespage .rtile .chips:not(#f1) { margin: 6px 0 2px -58px !important; width: calc(100% + 58px); gap: 4px; }
+html.paper body.f1p.rulespage .hero .q p:not(#f1) { font-size: 13px !important; }
+/* guides + sharing: the header is GPT's own header art (riders / pin and road, text taken out), our title on it */
+html.paper body.f1p:is(.guide, :has(#sumGrid)) .f1head:not(#f1) { height: 124px; margin: 0 -12px 8px; padding: 9px 14px 0 !important; background: url("img/f1/navg/head.webp") center top / 100% 100% no-repeat !important; }
+html.paper body.f1p.guide.ride .f1head:not(#f1) { background-image: url("img/f1/rideg/head.webp") !important; }
+html.paper body.f1p:has(#sumGrid) .f1head:not(#f1) { height: 116px; background-image: url("img/f1/share/head.webp") !important; }
+html.paper body.f1p:is(.guide, :has(#sumGrid)) .f1head::after { display: none; }
+html.paper body.f1p:is(.guide, :has(#sumGrid)) .f1head .back:not(#f1) { font-size: 15px; padding: 3px 12px; }
+html.paper body.f1p:is(.guide, :has(#sumGrid)) .f1head h1:not(#f1) { margin: 8px 0 0 2px !important; font: 1000 30px/1 "Nunito F1", sans-serif !important; letter-spacing: -0.045em !important; white-space: nowrap; }
+html.paper body.f1p:has(#sumGrid) .f1head h1 .sh-h1:not(#f1) { font: inherit !important; letter-spacing: inherit !important; }
+/* guide steps in the round face (GPT): number Nunito 1000, line Nunito 900 */
+html.paper body.f1p .gn-row > b:not(#f1) { font: 1000 44px/1 "Nunito F1", sans-serif !important; letter-spacing: 0 !important; }
+html.paper body.f1p .gn-row > span:not(#f1) { font: 900 22px/1.08 "Nunito F1", sans-serif !important; letter-spacing: -0.025em !important; }
+html.paper body.f1p .gn-row.bat small:not(#f1) { font: 800 16px/1.15 "Nunito F1", sans-serif !important; letter-spacing: -0.025em !important; }
+html.paper body.f1p .gn-go:not(#f1) { height: 50px; font-size: 28px !important; letter-spacing: -0.03em !important; }
+html.paper body.f1p .gnav .gn-code { display: block; width: 100%; height: auto; border-radius: 16px; }
+html.paper body.f1p.guide.ride:not(#x) .f1head:not(#f1) { background-image: url("img/f1/rideg/head.webp") !important; }
+html.paper body.f1p:has(#sumGrid):not(#x) .f1head:not(#f1) { background-image: url("img/f1/share/head.webp") !important; }
+/* GPT's guide cards run almost edge to edge (4-6 px side margins) */
+html.paper body.f1p:is(.guide, .rulespage, :has(#sumGrid)) main:not(#f1) { padding-left: 5px !important; padding-right: 5px !important; }
+html.paper body.f1p:is(.guide, .rulespage, :has(#sumGrid)) .f1head:not(#f1) { margin-left: -5px; margin-right: -5px; }
+html.paper body.f1p .gn-row > img:not(#f1) { height: 54px; max-width: 100px; object-fit: contain; }
+html.paper body.f1p .gn-row > span:not(#f1) { font-size: 21px !important; }
+/* Sharing GPX: GPT's round text everywhere, pictures recut from the GPT picture (no frame), GPT sizes */
+html.paper body.f1p:has(#sumGrid) main:not(#f1) { padding-left: 13px !important; padding-right: 13px !important; }
+html.paper body.f1p:has(#sumGrid) .f1head:not(#f1) { margin-left: -13px; margin-right: -13px; }
+html.paper body.f1p .sh-keep:not(#f1) { margin: 12px 0 8px; font: 1000 25px/1.05 "Nunito F1", sans-serif !important; letter-spacing: -0.045em !important; white-space: nowrap; }
+html.paper body.f1p #sumGrid .rule:not(#f1) { grid-template-columns: 153px 1fr; gap: 10px; min-height: 90px; padding: 4px 10px 4px 4px !important; border-radius: 16px !important;
+  background: linear-gradient(#fdf5da, #f8eac3) !important; box-shadow: inset 0 0 0 1.5px #fbf3dc, 0 3px 0 #ddc993, 0 5px 10px rgba(16,56,25,.12) !important; }
+html.paper body.f1p #sumGrid .rule .rn:not(#f1) { width: 153px; height: 82px; background-color: transparent !important; background-size: contain !important; border-radius: 10px; }
+html.paper body.f1p #sumGrid .rule:nth-child(4) .rn:not(#f1) { height: 94px; }
+html.paper body.f1p #sumGrid .rule .rl:not(#f1) { font: 900 21.5px/1.02 "Nunito F1", sans-serif !important; letter-spacing: -0.025em !important; margin: 0 0 3px; }
+html.paper body.f1p #sumGrid .rule span:not(#f1) { font: 800 13.5px/1.12 "Nunito F1", sans-serif !important; letter-spacing: -0.025em !important; }
+html.paper body.f1p .sitecard .sc-r b:not(#f1) { font: 900 19.5px/1.1 "Nunito F1", sans-serif !important; letter-spacing: -0.025em !important; }
+html.paper body.f1p .sitecard #siteCopy:not(#f1) { height: 45px; font: 1000 24px/1 "Nunito F1", sans-serif !important; letter-spacing: -0.03em !important; background: linear-gradient(#17642a, #0d4a1b) !important; box-shadow: 0 3px 0 #073014 !important; }
+html.paper body.f1p .sh-read:not(#f1) { height: 44px; border-radius: 16px; font: 1000 26px/1 "Nunito F1", sans-serif !important; letter-spacing: -0.045em !important; }
+html.paper body.f1p .gn-row > span:not(#f1) { font-size: 24px !important; }
+html.paper body.f1p .gn-row > b:not(#f1) { font-size: 50px !important; }
+html.paper body.f1p .gn-row > img:not(#f1) { height: 62px; max-width: 104px; }
+html.paper body.f1p .gn-row.bat span:not(#f1) { font-size: 22px !important; }
+html.paper body.f1p .gnav.ride .gn-row > span:not(#f1) { font-size: 22px !important; }
+
+/* F2: paper texture. GPT's cream-paper grain (cut from gpt_F1_sheettextures) over background, cards, buttons and bars. */
+body.f1p:not(#f1)::after { content: ""; position: fixed; inset: 0; z-index: 9990; pointer-events: none; background: url("img/f1/paper-grain.webp"); }
+/* Chu 16 Dec: Wet pill text must fit inside the pill on every phone width */
+body.f1p .f1rules .rc.wet p { min-width: 0; flex: 1; }
+body.f1p .f1rules .rc.wet p b:not(#f1) { white-space: nowrap; font-size: clamp(16px, 5.6vw, 26px) !important; letter-spacing: -.03em !important; }
+body.f1p .f1rules .rc.wet img:not(#f1) { width: clamp(44px, 14vw, 64px) !important; height: auto !important; flex: none; }
+
+/* F2: riders (gpt_F1_grouprules): GPT hills with the orange trail, tab bar on it, title and cards at GPT's positions */
+body.f1p.riders .rdh { height: 108px; background-image: url("img/f1/riders-hills.webp"); }
+body.f1p.riders .f1rules h1:not(#f1) { margin: 10px 0 14px !important; font-size: 40px !important; white-space: nowrap; }
+body.f1p.riders .f1rules .rc:not(.wet):not(#f1) { gap: 6px; padding: 0 6px 6px 4px !important; }
+body.f1p.riders .f1rules .rc:not(.wet) img:not(#f1) { width: 122px !important; }
+body.f1p.riders .f1rules .rc:not(.wet) p b:not(#f1) { font-size: 22px !important; }
+body.f1p.riders .rdh { height: 116px; }
+body.f1p.riders .f1rules h1:not(#f1) { margin: 17px 0 24px !important; font-size: 45.5px !important; }
+body.f1p.riders .f1rules .rc:not(.wet):not(#f1) { gap: 14px; padding: 0 2px 0 8px !important; min-height: 86px; }
+body.f1p.riders .f1rules .rc:not(.wet) img:not(#f1) { width: 132px !important; }
+body.f1p.riders .f1rules .rc:not(.wet) p b:not(#f1) { font-size: clamp(22px, 6.9vw, 27px) !important; line-height: 1.1 !important; }
+body.f1p.riders .f1rules .rc.wet p b:not(#f1) { font-size: clamp(16px, 6.35vw, 26px) !important; letter-spacing: -.04em !important; }
+/* F2: riders, join, privacy: tab bar and title fit at 360 px */
+body.f1p.gh .jtabs .card:not(#f1) { min-width: 0; padding: 0 clamp(3px, 1.6vw, 8px) !important; }
+body.f1p.gh .jtabs .card b:not(#f1) { font-size: clamp(13px, 4.3vw, 17px) !important; }
+body.f1p.gj h1:not(#f1) { font-size: min(44.5px, 11vw) !important; }
+body.f1p.gj h1 .jbike { width: min(104px, 25.5vw); }
+/* F2: leaders (same GPT frame as Riders) */
+body.f1p.riders #slides { margin-top: 18px; }

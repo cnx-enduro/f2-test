@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" class="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Difficulty levels | Chiang Mai Enduro Riders</title>
+<meta name="description" content="Trail difficulty levels L0 to L4 for Chiang Mai Enduro Riders.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M5 24 L12 12 L17 19 L21 14 L27 24 Z' fill='%23f5a524'/%3E%3C/svg%3E">
+<!-- Levels page in the F1 Paper Hills design (gpt_F1_levels, Chu 12/14). The site's own level words (Jul's guide).
+     Jul's original page with the photos: difficulty/photos/ (the big card at the end). Pictures in f1/ cut from the mockup. -->
+<style>
+@font-face { font-family: "Nunito F1"; src: url("../fonts/nunito-800.woff2") format("woff2"); font-weight: 500 850; font-display: swap; }
+@font-face { font-family: "Nunito F1"; src: url("../fonts/nunito-900.woff2") format("woff2"); font-weight: 851 900; font-display: swap; }
+@font-face { font-family: "Barlow Cond F1"; src: url("../fonts/nunito-900.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+:root { --ink: #133d24; --muted: #4c6b55; --card: #fbf3d6; --edge: #e2d3a4; --green: #1f7a3a; --mint: #bef3d0; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 800 16px/1.35 "Nunito F1", ui-rounded, system-ui, sans-serif;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"), #dff3df; }
+main { max-width: 620px; margin: 0 auto; padding: 0 12px 28px; }
+a { color: inherit; }
+/* header: mint paper, title, hills band with the pin and trail */
+.top { position: relative; margin: 0 -12px 14px; padding: 14px 16px 74px; background: url("../img/f1/hills-footer.webp") center bottom / 100% 66px no-repeat, var(--mint); overflow: hidden; }
+.back { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: var(--card); text-decoration: none; font-size: 16px;
+  box-shadow: 0 3px 0 #cdbf8e, 0 4px 10px rgba(19,61,36,.12); }
+h1 { margin: 12px 0 2px; font-size: 34px; line-height: 1.05; letter-spacing: -.01em; }
+.sub { margin: 0; font-size: 18px; }
+.pin { position: absolute; right: 26px; top: 26px; width: 34px; height: 46px; }
+/* level cards */
+.lv { position: relative; display: grid; grid-template-columns: 70px 1fr 41%; align-items: center; gap: 10px; margin: 0 0 10px; padding: 10px 10px 10px 10px;
+  background: var(--card); border-radius: 18px; box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.12); scroll-margin-top: 10px; }
+.lv:target { outline: 3px solid var(--c); outline-offset: 2px; }
+.badge { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: var(--t, #fffdf6);
+  font: 900 32px/1 "Barlow Cond F1", "Arial Narrow", sans-serif; letter-spacing: .01em; box-shadow: inset 0 -4px 0 rgba(0,0,0,.18), 0 2px 4px rgba(0,0,0,.25); }
+.lv h2 { margin: 0; font-size: 27px; line-height: 1.05; }
+.lv .tag { margin: 3px 0 0; font-size: 13.5px; line-height: 1.25; }
+.lv > img { width: 100%; height: 92px; min-width: 0; object-fit: cover; border-radius: 14px; display: block; }
+.lv details { grid-column: 1 / -1; margin: 0 2px; }
+.lv summary { cursor: pointer; font-size: 13px; color: var(--green); list-style: none; padding: 2px 0; }
+.lv summary::-webkit-details-marker { display: none; }
+.lv summary::after { content: " ›"; }
+.lv details[open] summary::after { content: " ⌄"; }
+.lv dl { display: grid; grid-template-columns: 62px 1fr; gap: 4px 10px; margin: 6px 0 2px; font-size: 14px; }
+.lv dt { font: 900 13px/1.5 "Barlow Cond F1", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.lv dd { margin: 0; color: var(--muted); }
+/* wet + bike */
+.wet { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 10px; padding: 10px 14px; border-radius: 18px; background: #fbf2a6;
+  box-shadow: 0 3px 0 #d8c660, 0 6px 14px rgba(19,61,36,.1); font-size: 24px; }
+.wet img { width: 62px; height: auto; }
+.bike { display: grid; grid-template-columns: 1fr 42%; align-items: center; gap: 8px; margin: 0 0 18px; padding: 12px 10px 12px 16px; border-radius: 18px; background: var(--card);
+  box-shadow: 0 3px 0 #d6c48f, 0 6px 14px rgba(19,61,36,.12); }
+.bike h2 { margin: 0 0 4px; font-size: 27px; }
+.bike p { margin: 0; font-size: 15px; line-height: 1.35; }
+.bike img { width: 100%; height: auto; }
+/* Jul's guide: the best one, with the photos */
+.jul { margin: 0 0 18px; padding: 16px; border-radius: 22px; background: linear-gradient(160deg, #fff6d9, #fbe7b0); border: 2px solid #e0b860;
+  box-shadow: 0 4px 0 #d3a446, 0 10px 22px rgba(120,80,10,.18); text-align: center; }
+.jul .ph { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.jul .ph img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 3px solid #fffdf6; box-shadow: 0 3px 8px rgba(80,50,10,.25); }
+.jul .ph img:nth-child(1) { transform: rotate(-3deg); } .jul .ph img:nth-child(3) { transform: rotate(3deg); }
+.jul p { margin: 0 0 12px; font-size: 18px; line-height: 1.3; }
+.jul p b { color: #b45309; }
+.jul a { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: var(--green); color: #fffdf6; text-decoration: none;
+  font-size: 21px; box-shadow: 0 4px 0 #0f4a22, 0 6px 14px rgba(19,61,36,.25); }
+footer { text-align: center; color: var(--muted); font-size: 13px; }
+@media (max-width: 370px) { .lv { grid-template-columns: 58px 1fr 38%; } .badge { width: 56px; height: 56px; font-size: 27px; } .lv h2 { font-size: 23px; } .wet { font-size: 20px; } }
+/* Round 2 (Chu 15 Dec): heavier title and dark-green text, as in gpt_F1_levels */
+html.paper .top h1 { font-weight: 900 !important; } html.paper dd { color: #2c4a33 !important; }
+/* compact rows like the picture: badge and picture span both lines, "Terrain · Skills · Bike" sits under the words */
+.lv { grid-template-columns: 60px 1fr 38%; row-gap: 0; padding: 8px 8px 8px 8px; }
+.lv > .badge { grid-row: 1 / span 2; width: 58px; height: 58px; }
+.lv > img { grid-column: 3; grid-row: 1 / span 2; height: 84px; }
+.lv details { grid-column: 2; grid-row: 2; margin: 0; } .lv details[open] { grid-column: 1 / -1; grid-row: 3; }
+.lv h2 { font-size: 28px; }
+.lv .tag { font-size: 13px; line-height: 1.2; }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <a class="back" href="../">← All tracks</a>
+  <h1>Difficulty levels</h1>
+  <p class="sub">Every ride has a level.</p>
+  <svg class="pin" viewBox="0 0 34 46" aria-hidden="true"><path d="M17 45C17 45 2 28 2 16a15 15 0 0 1 30 0c0 12-15 29-15 29Z" fill="#1f6f35"/><circle cx="17" cy="16" r="6" fill="#bef3d0"/></svg>
+</header>
+
+<section class="lv" id="l0" style="--c:#c4c4c4;--t:#1a1a1a">
+  <div class="badge">L0</div>
+  <div><h2>Paved</h2><p class="tag">Sightseeing on concrete or tarmac.</p></div>
+  <img src="f1/l0.webp" alt="" width="576" height="196">
+  <details><summary>Terrain · Skills · Bike</summary><dl>
+    <dt>Terrain</dt><dd>Relaxing mountain and village roads.</dd>
+    <dt>Skills</dt><dd>Open to all.</dd>
+    <dt>Bike</dt><dd>Any.</dd></dl></details>
+</section>
+<section class="lv" id="l1" style="--c:#1e9e4a">
+  <div class="badge">L1</div>
+  <div><h2>Easy</h2><p class="tag">Flowing dirt double track or wide single track.</p></div>
+  <img src="f1/l1.webp" alt="" width="572" height="200">
+  <details><summary>Terrain · Skills · Bike</summary><dl>
+    <dt>Terrain</dt><dd>Any line, mostly flat, shallow ruts, no obstacles.</dd>
+    <dt>Skills</dt><dd>Beginner-friendly, seated riding.</dd>
+    <dt>Bike</dt><dd>ADV, CRF, or lighter. 50/50 tyres ok.</dd></dl></details>
+</section>
+<section class="lv" id="l2" style="--c:#1f5fbf">
+  <div class="badge">L2</div>
+  <div><h2>Narrow</h2><p class="tag">Flowing single track.</p></div>
+  <img src="f1/l2.webp" alt="" width="512" height="208">
+  <details><summary>Terrain · Skills · Bike</summary><dl>
+    <dt>Terrain</dt><dd>Deeper ruts, small up/downhills, some cliff exposure.</dd>
+    <dt>Skills</dt><dd>Beginner-friendly, standing riding, slow-speed balance, U-turns, line selection.</dd>
+    <dt>Bike</dt><dd>CRF, or lighter. 50/50 tyres ok.</dd></dl></details>
+</section>
+<section class="lv" id="l3" style="--c:#d32f2f">
+  <div class="badge">L3</div>
+  <div><h2>Steep</h2><p class="tag">Slow single track with climbs.</p></div>
+  <img src="f1/l3.webp" alt="" width="516" height="196">
+  <details><summary>Terrain · Skills · Bike</summary><dl>
+    <dt>Terrain</dt><dd>Loose and rocky uphills, steep descents, more cliff exposure, small obstacles.</dd>
+    <dt>Skills</dt><dd>Clutch control, climb recovery, steep descents, traction control, stamina.</dd>
+    <dt>Bike</dt><dd>CRF, or lighter. 100% off-road tyres + rim locks + pull strap.</dd></dl></details>
+</section>
+<section class="lv" id="l4" style="--c:#111111">
+  <div class="badge">L4</div>
+  <div><h2>Technical</h2><p class="tag">Crawl single track with big obstacles.</p></div>
+  <img src="f1/l4.webp" alt="" width="576" height="212">
+  <details><summary>Terrain · Skills · Bike</summary><dl>
+    <dt>Terrain</dt><dd>Boulders, root steps, big logs, very steep slopes, heavily overgrown trails.</dd>
+    <dt>Skills</dt><dd>Wheel lifts, momentum climbs, walking the bike down, physical fitness.</dd>
+    <dt>Bike</dt><dd>&lt; 120 kg. 100% off-road tyres + rim locks + pull strap.</dd></dl></details>
+</section>
+
+<div class="wet"><img src="f1/rain.webp" alt="" width="168" height="112"><span>Wet: one level harder.</span></div>
+
+<div class="bike">
+  <div><h2>Your bike</h2>
+    <p>Rally/ADV: max L1.<br>50/50 tyres: max L2.<br>Dual sport (CRF): max L3.<br>Leader can make exceptions.</p></div>
+  <img src="f1/bike.webp" alt="" width="550" height="288">
+</div>
+
+<div class="jul">
+  <div class="ph"><img src="img/l1-1.jpg" alt="" loading="lazy" width="720" height="900"><img src="img/l3-2.jpg" alt="" loading="lazy" width="720" height="900"><img src="img/l4-1.jpg" alt="" loading="lazy" width="720" height="900"></div>
+  <p>The best way to judge a level: <b>see it.</b> Jul's guide has real photos of every one.</p>
+  <a href="photos/">Jul's photo guide →</a>
+</div>
+
+<footer>Last updated November 2026</footer>
+</main>
+<script>
+// Coming from a track's level badge (difficulty/#l2): open that level's details.
+(() => { const open = () => { const s = location.hash && document.querySelector(location.hash + " details"); if (s) s.open = true; };
+  open(); addEventListener("hashchange", open); })();
+</script>
+<div style="position:fixed;left:6px;bottom:6px;z-index:99999;background:#d0342c;color:#fff;font:700 11px system-ui;padding:3px 7px;border-radius:6px;pointer-events:none">TEST SITE</div></body>
+</html>

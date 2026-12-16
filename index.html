@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chiang Mai Enduro Riders Tracks</title>
+<meta name="description" content="Beginner-friendly enduro GPX routes around Chiang Mai, with notes and downloads.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M5 24 L12 12 L17 19 L21 14 L27 24 Z' fill='%23f5a524'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet.min.css">
+<script>
+// Paper look = the site's look for everyone (Chu 11/26). (The old dark look and its ?beta=0 switch were removed 11/27.)
+(() => { try { const q = new URLSearchParams(location.search);
+  localStorage.removeItem("cnx-look");  // the old dark look is gone (Chu 11/27): Paper for everyone, Night on phones in dark mode
+  document.documentElement.classList.add("paper");
+  // 🌙 Night look: only while Navigate runs, from 30 min before sunset to 30 min after sunrise where you are (Chu 11/28:
+  // the mountains get dark early; the phone's own dark mode no longer counts: it gave Night at noon). app.js switches it.
+  // Test switch: ?night=1 on everywhere · ?night=0 never · ?night=auto (normal)
+  if (q.has("night")) localStorage.setItem("cnx-night", q.get("night") || "1");
+  if ((localStorage.getItem("cnx-night") || "auto") === "1") document.documentElement.classList.add("night");
+  // F1 button layout (Chu 12/14: buttons where the ChatGPT mockups put them). ?layout=old brings back the old places,
+  // ?layout=f1 the new ones (remembered on this phone).
+  if (q.has("layout")) localStorage.setItem("cnx-layout", q.get("layout") || "f1");
+  if (localStorage.getItem("cnx-layout") !== "old") document.documentElement.classList.add("f1lay");
+  } catch (e) {} })();
+</script>
+<link rel="stylesheet" href="style.css?v=4ac2e3d2">
+<link rel="stylesheet" href="night.css?v=1f0040d5">
+<link rel="stylesheet" href="f1.css?v=beec6a25">
+<link rel="stylesheet" href="f1-sos.css?v=929ba3b2">
+<link rel="stylesheet" href="f1-nav.css?v=8ece4b16">
+<link rel="stylesheet" href="f1-ride.css?v=13512473">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1 id="title">Chiang Mai Enduro Riders Tracks</h1>
+    <p id="subtitle" class="muted"></p>
+  </div>
+  <nav class="toplinks" id="topLinks" aria-label="Rules and guides">
+    <a href="rules/">Rules</a><a href="difficulty/">Levels</a><a href="navigate/">Navigate</a><a href="ride-together/">Ride together</a><a href="#" id="siteShare">Share</a>
+  </nav>
+  <nav class="secnav" id="secNav" aria-label="Sections" hidden>
+    <div class="seg" id="secTabs"></div>
+    <select id="secPick" aria-label="Choose a section"></select>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="mapwrap">
+    <div id="map" role="region" aria-label="Map of the tracks"></div>
+    <div id="profile" hidden></div>
+  </section>
+
+  <aside class="panel">
+    <div id="overview">
+      <a class="back" id="toMain" href="#" hidden>← Easy enduro tracks</a>
+      <!-- Top-bar links open these (Chu 11/25: everything on top, no Menu). The tiles stay hidden; they hold the open/close logic. -->
+      <button class="readfirst" id="readFirst" type="button" aria-expanded="false"><span class="rf-i" aria-hidden="true">⚠️</span><b>Read before you ride</b><span class="rf-a" aria-hidden="true">›</span></button>
+      <details class="guidemenu" id="guideMenu"><summary><span class="gm-i" aria-hidden="true">☰</span>Rules &amp; guides</summary>
+      <div class="notice">
+        <p id="intro"></p>
+        <p id="restricted" class="strong"></p>
+        <p id="noRide" class="noride"><i></i><span></span></p>
+        <p id="shareNotice" class="share" hidden></p>
+        <p id="riskNotice" class="share" hidden></p>
+        <div id="noticeRows" hidden></div>
+      </div>
+      <nav class="guides" id="guides" aria-label="Guides">
+        <a href="rules/"><span class="gic" style="--c:#f5a524">📜</span><b>Community rules</b><small>Read before joining →</small></a>
+        <a href="riders/"><span class="gic" style="--c:#14b8a6">🏍️</span><b>Group ride rules</b><small>Corner man, hand signals →</small></a>
+        <a href="leaders/"><span class="gic" style="--c:#e05d2f">🧭</span><b>Leading a ride</b><small>Rules for ride leaders →</small></a>
+        <button type="button" data-open="rules"><span class="gic" style="--c:#e0a020">📋</span><b>Before you ride</b><small>Gear and supplies</small></button>
+        <a href="difficulty/"><span class="gic" style="--c:#2f9e6e">📶</span><b>Difficulty</b><small>L0–L4, with photos →</small></a>
+      </nav>
+      <details class="rules" id="rules">
+        <summary id="rulesSummary">Read before riding</summary>
+        <div id="rulesBody"></div>
+      </details>
+      </details>
+      <div id="levelsBox" hidden></div>  <!-- difficulty levels, right above the tracks (Chu 11/19) -->
+      <h2 class="section" id="listHead">Tracks</h2>
+      <ol id="list" class="list"></ol>
+      <details class="updates" id="changesHead"><summary class="section">Recent updates</summary>
+        <ul id="changes" class="changes"></ul>
+      </details>
+      <p id="contribute" class="muted small"></p>
+    </div>
+    <article id="detail" hidden></article>
+    <footer class="sitefoot" id="siteFoot" hidden></footer>
+  </aside>
+</main>
+<dialog class="qrbox" id="qrBox" aria-labelledby="qrTitle">
+  <h2 id="qrTitle">Share this track</h2>
+  <p class="qrtrack" id="qrTrackName" hidden></p>
+  <div class="qrimg" id="qrImg"></div>
+  <p class="muted small" id="qrUrl"></p>
+  <p class="muted small qrhint">Standing together? Let them scan the code.</p>
+  <div class="qracts">
+    <button class="btn" id="qrCopy" type="button">Copy link</button>
+    <button class="btn" id="qrSend" type="button" hidden>Send in a chat</button>
+  </div>
+  <button class="btn" id="qrClose" type="button">Close</button>
+</dialog>
+
+<script src="vendor/leaflet.min.js"></script>
+<script src="vendor/leaflet-rotate.js"></script>
+<script src="common.js?v=6823e12f"></script>
+<script src="nav.js?v=c1d73eb6"></script>
+<script src="firebase-config.js?v=6fb37bcf"></script>
+<script src="ride.js?v=33c952c0"></script>
+<script src="sos.js?v=2ef6325b"></script>
+<script src="app.js?v=c8a48c71"></script>
+<div style="position:fixed;left:6px;bottom:6px;z-index:99999;background:#d0342c;color:#fff;font:700 11px system-ui;padding:3px 7px;border-radius:6px;pointer-events:none">TEST SITE</div></body>
+</html>

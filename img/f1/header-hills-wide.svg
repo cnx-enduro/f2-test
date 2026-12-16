@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 150" width="1600" height="150" preserveAspectRatio="xMinYMax slice">
+<defs><filter id="s" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="-1.5" stdDeviation="1.6" flood-color="#0d3a1c" flood-opacity=".28"/></filter></defs>
+<path filter="url(#s)" fill="#a9dc86" d="M300 96C420 70 560 64 700 80S960 92 1100 70 1400 56 1600 74V150H300Z"/>
+<path filter="url(#s)" fill="#3e8f43" d="M1150 98C1260 84 1400 78 1600 90V150H1150Z"/>
+<path filter="url(#s)" fill="#2f8a41" d="M0 70C14 56 34 50 56 54C100 62 150 92 220 102C300 112 380 108 460 104V150H0Z"/>
+<path fill="#f6e7bf" d="M33 48C28 62 20 70 24 80C30 92 56 94 70 104C78 110 82 118 80 126H104C106 114 100 104 88 96C72 86 48 84 40 76C36 68 39 60 39 48Z"/>
+<path filter="url(#s)" fill="#8ccb58" d="M0 106C60 96 110 106 170 112C300 124 500 110 700 108S1100 114 1300 104 1500 100 1600 106V150H0Z"/>
+<path filter="url(#s)" fill="#7cc243" d="M0 126C200 118 400 124 700 128S1200 122 1600 126V150H0Z"/>
+</svg>

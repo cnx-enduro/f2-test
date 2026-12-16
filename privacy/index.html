@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Privacy | CNX Enduro Tracks</title>
+<meta name="description" content="What the CNX Enduro Tracks app and site keep, and what they never do.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M5 24 L12 12 L17 19 L21 14 L27 24 Z' fill='%23f5a524'/%3E%3C/svg%3E">
+<!-- Privacy page for Google Play (Chu 12/8). Wording approved by Chu 12/8. -->
+<style>
+:root { --bg:#f3eee3; --card:#fbf8f1; --line:#d9cfbb; --ink:#16140f; --muted:#5e574a; --gold:#8a5a00; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+.back { display: inline-block; color: var(--gold); text-decoration: none; font-weight: 700; margin: 0 0 14px; }
+h1, h2 { font-family: "Iowan Old Style", "Palatino", Georgia, serif; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; }
+.lead { font-size: 17px; margin: 0 0 22px; }
+h2 { font-size: 21px; margin: 0 0 10px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; }
+.row { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.row:first-of-type { border-top: 0; }
+.row i { font-style: normal; font-size: 20px; text-align: center; }
+.row b { display: block; }
+.row span { color: var(--muted); font-size: 15px; }
+.small { color: var(--muted); font-size: 14px; }
+a { color: var(--gold); }
+</style>
+<link rel="stylesheet" href="../f1-pages.css">
+</head>
+<body class="f1p privacy gh">
+<main>
+<header class="jhead pvh"><a class="back" href="../">← All tracks</a></header>
+<nav class="cards4 topnav jtabs" aria-label="Rules"><a class="card" href="../riders/"><b>Riders</b></a><a class="card" href="../leaders/"><b>Leaders</b></a><a class="card" href="../sharing/"><b>Sharing GPX</b></a><a class="card" href="../rules/"><b>Community</b></a><a class="card on" href="../privacy/" aria-current=page><b>Privacy</b></a></nav>
+<h1>Privacy</h1>
+<p class="lead">Free. No ads, no tracking, no account.</p>
+
+<section class="pv pv-phone">
+<h2>Stays on your<br> phone only</h2>
+<div class="row"><i>📍</i><div><b>Your position</b><span>While you use the map or Navigate, to show where you are on the track. In the Android app, GPS keeps working with the screen off while your location is on; a notification shows while it does.</span></div></div>
+<div class="row"><i>💾</i><div><b>Rides, saved maps, your first name, settings</b><span>Kept on the phone. Delete the app or clear the site's data to remove them.</span></div></div>
+</section>
+
+<section class="pv pv-share">
+<h2>Shared only when you tap a button</h2>
+<div class="row"><i>💬</i><div><b>Track report</b><span>"How was the track?" or "Report a change": your first name, the track, the km and your note, and a photo if you add one. Shown to other riders for 14 days.</span></div></div>
+<div class="row"><i>🏠</i><div><b>Tell home / Send my location</b><span>Your position or finished ride, on a private link that only the people you send it to can open.</span></div></div>
+<div class="row"><i>👥</i><div><b>Ride together</b><span>Your position, shared live with your group while it's on.</span></div></div>
+<p class="small">These are stored in Google Firebase with an anonymous sign-in (no email, no phone number). We never sell or share them.</p>
+<div class="row"><i>📊</i><div><b>Visit count</b><span>We count visits with GoatCounter (no cookies, no personal data), so we know how many riders use the site.</span></div></div>
+</section>
+
+
+<section class="pv pv-trash">
+<h2>Delete or ask</h2>
+<p class="small" style="margin:0">Write to <a href="mailto:chiangmaienduro@gmail.com"><b>chiangmaienduro@gmail.com</b></a> and we remove your reports or links.</p>
+</section>
+</main>
+<script>/* Paper hills (gpt_F1_privacy, Chu 16 Dec): three big cards; tap one to read what's in it */
+document.querySelectorAll("section.pv").forEach(c => c.addEventListener("click", e => { if (!e.target.closest("a")) c.classList.toggle("open"); }));</script>
+<div style="position:fixed;left:6px;bottom:6px;z-index:99999;background:#d0342c;color:#fff;font:700 11px system-ui;padding:3px 7px;border-radius:6px;pointer-events:none">TEST SITE</div></body>
+</html>

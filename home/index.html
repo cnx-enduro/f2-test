@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" class="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Riding · CNX Enduro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M5 24 L12 12 L17 19 L21 14 L27 24 Z' fill='%23f5a524'/%3E%3C/svg%3E">
+<!-- 🏠 What family see from "Send home a link" (Chu 11/28). Opened from the link the rider sends: home/?id=<long random id>.
+     Reads Firebase home/<id> with a plain web address every 30 s (no sign-in). States: Live · No signal (nothing new for 3 min)
+     · Ride ended (the rider stopped NAV, or sent the finished ride). Rider side: site/app.js "🏠 Send home a link". -->
+<link rel="stylesheet" href="../vendor/leaflet.min.css">
+<style>
+:root { --paper: #f3eee3; --card: #fbf8f1; --ink: #16140f; --muted: #5e574a; --line: #d9cfbb; --blue: #1446c8; --green: #1e9e4a; --amber: #d96c00;
+  --serif: "Iowan Old Style", "Palatino", Georgia, serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font: 15px/1.4 -apple-system, system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+header { padding: 12px 16px 10px; background: var(--card); border-bottom: 1px solid var(--line); }
+.who { display: flex; align-items: center; gap: 10px; }
+.who h1 { margin: 0; font: 700 22px/1.1 var(--serif); }
+.who .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.ava { width: 42px; height: 42px; border-radius: 10px; border: 2px solid var(--ink); background: #ffc92e; display: grid; place-items: center; font: 700 20px var(--serif); flex: none; }
+.live { margin-left: auto; font: 700 13px var(--serif); padding: 5px 10px; border-radius: 8px; border: 2px solid var(--ink); white-space: nowrap; }
+.live.on { background: var(--green); color: #fff; } .live.lost { background: #fbf3dc; color: #5a3d00; border-color: var(--amber); } .live.ended { background: var(--card); }
+.live i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #fff; margin-right: 6px; vertical-align: 1px; animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+#map { flex: 1; min-height: 240px; background: #efe8da; }
+.leaflet-tile-pane { filter: grayscale(.7) sepia(.22) contrast(1.06) brightness(1.03); }
+.card { background: var(--card); border-top: 1px solid var(--line); padding: 12px 16px 18px; }
+.big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.big b { font: 700 32px/1.05 var(--serif); } .big span { color: var(--muted); font: 600 15px var(--serif); }
+.bar { height: 10px; border-radius: 5px; background: #e5dccb; margin: 10px 0 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--blue); border-radius: 5px; }
+.foot { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 14px; }
+.foot b { color: var(--ink); font-family: var(--serif); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.chip { font: 600 13px var(--serif); padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line); background: #fff; }
+.btn { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; border: 2px solid var(--ink);
+  font: 700 16px var(--serif); background: #ffc92e; color: var(--ink); text-decoration: none; }
+.note { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; }
+.lostbox { margin: 0 0 10px; padding: 9px 11px; border-radius: 10px; border: 2px solid var(--amber); background: #fbf3dc; font: 600 14px var(--serif); color: #5a3d00; }
+.dot { width: 22px; height: 22px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--ink), 0 0 0 10px rgba(20,70,200,.18); }
+.dot.lost { background: #8a8f98; box-shadow: 0 0 0 2px var(--ink); } .dot.end { background: var(--green); }
+.tag { position: absolute; left: 18px; top: -8px; white-space: nowrap; background: var(--card); border: 2px solid var(--ink); border-radius: 7px; padding: 1px 7px; font: 700 13px var(--serif); }
+.flag { font-size: 20px; }
+.empty { margin: auto; padding: 40px 20px; text-align: center; font: 600 17px var(--serif); color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #121110; --card: #1b1916; --ink: #ece4d4; --muted: #a99f8c; --line: #38332b; }
+  .chip { background: #24211c; } .bar { background: #2e2a23; } .leaflet-tile-pane { filter: grayscale(.6) invert(.9) hue-rotate(180deg) brightness(.85); }
+  .lostbox, .live.lost { background: #2a2213; color: #ebc97c; } .tag { background: #1b1916; } .btn { color: #16140f; border-color: #ffc92e; }
+}
+
+/* F1 Paper Hills look (Chu 12/14): mint paper, cream cards, dark-green rounded type, green buttons. Light only; dark mode keeps its colours. */
+@font-face { font-family: "Nunito F1"; src: url("../fonts/nunito-800.woff2") format("woff2"); font-weight: 500 850; font-display: swap; }
+@font-face { font-family: "Nunito F1"; src: url("../fonts/nunito-900.woff2") format("woff2"); font-weight: 851 900; font-display: swap; }
+@media (prefers-color-scheme: light) {
+  :root { --paper: #dff3df; --card: #fbf3d6; --ink: #133d24; --muted: #4c6b55; --line: #e2d3a4; --serif: "Nunito F1", ui-rounded, system-ui, sans-serif; }
+  html, body { font-family: "Nunito F1", ui-rounded, system-ui, sans-serif; font-weight: 800; }
+  header { background: #bef3d0; border: 0; box-shadow: 0 3px 0 rgba(19,61,36,.08); }
+  .ava { border: 0; background: #1f7a3a; color: #fffdf6; border-radius: 50%; }
+  .live { border: 0; border-radius: 999px; padding: 6px 12px; }
+  .live.ended { background: #fbf3d6; }
+  .card { border: 0; border-radius: 22px 22px 0 0; box-shadow: 0 -4px 16px rgba(19,61,36,.12); margin-top: -14px; position: relative; z-index: 500; }
+  .bar { background: #efe3bd; }
+  .chip { border: 0; background: #fffdf6; border-radius: 999px; padding: 4px 11px; box-shadow: 0 2px 0 #e2d3a4; }
+  .btn { border: 0; border-radius: 999px; background: #1f7a3a; color: #fffdf6; box-shadow: 0 4px 0 #0f4a22; min-height: 54px; font-size: 18px; }
+  .lostbox { border-radius: 16px; }
+  .tag { border: 0; border-radius: 999px; background: #fffdf6; box-shadow: 0 2px 4px rgba(19,61,36,.25); }
+  .leaflet-tile-pane { filter: saturate(1.1) hue-rotate(-8deg) brightness(1.02); }
+  /* match pass #23 (gpt_F1_homeview): big title on hills, the route orange on a cream casing, greener map */
+  header { padding-bottom: 34px; background: url("../img/f1/hills-footer.webp") center bottom / 100% 30px no-repeat, #bef3d0; }
+  header h1 { font-size: 28px; line-height: 1.05; font-weight: 900; }
+  .leaflet-overlay-pane path[stroke="#1446c8"] { stroke: #f0961c; }
+  .leaflet-overlay-pane path[stroke="#fbf8f1"] { stroke: #fdf3cf; }
+  .leaflet-tile-pane { filter: saturate(1.35) hue-rotate(-12deg) brightness(.97); }
+}
+</style></head><body>
+<header><div class="who"><div class="ava" id="ava">·</div><div><h1 id="h1">Loading…</h1><div class="sub" id="sub"></div></div><span class="live" id="live" hidden></span></div></header>
+<div id="map"></div>
+<section class="card" id="card"></section>
+<script src="../vendor/leaflet.min.js"></script>
+<script src="../firebase-config.js"></script>
+<script>
+(() => {
+  const id = (new URLSearchParams(location.search).get("id") || "").replace(/[^a-z0-9]/gi, "");
+  const $ = x => document.getElementById(x), esc = s => String(s ?? "").replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+  const hhmm = t => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const LOST_MS = 3 * 60000, POLL_MS = 30000;
+  const pin = `<svg viewBox="0 0 24 34" width="15" height="21" aria-hidden="true"><path d="M12 0C5.4 0 0 5.3 0 11.9 0 20.8 12 34 12 34s12-13.2 12-22.1C24 5.3 18.6 0 12 0z" fill="#ea4335"/><circle cx="12" cy="11.6" r="4.4" fill="#fff"/></svg>`;
+  let map = null, trackLine = null, layers = [], fitted = false, tracks = null;
+  const empty = msg => { $("h1").textContent = "CNX Enduro"; $("card").innerHTML = ""; $("map").outerHTML = `<p class="empty">${msg}</p>`; };
+  if (id.length < 16) return empty("This link isn't complete. Ask the rider to send it again.");
+  const getTracks = async () => tracks || (tracks = await fetch("../data/tracks.json").then(r => r.json()).then(d => d.tracks).catch(() => []));
+  async function load() {
+    let d = null;
+    try { const r = await fetch(`${window.CNX_FIREBASE.databaseURL}/home/${id}.json`, { cache: "no-store" }); if (r.ok) d = await r.json(); } catch (e) {}
+    if (!d) { if (!map) empty("Nothing here yet. If the rider has no signal, it shows up when they do."); return; }
+    const name = d.n || "Rider", ended = !!d.ended, t = d.track ? (await getTracks()).find(x => x.id === d.track) : null;
+    const lastAt = d.t || 0, lost = !ended && Date.now() - lastAt > LOST_MS, km = t ? t.km : d.km;
+    document.title = `${name} ${ended ? "· ride ended" : "is riding"} · CNX Enduro`;
+    $("ava").textContent = name.slice(0, 1).toUpperCase();
+    $("h1").textContent = ended ? `${name}'s ride` : `${name} is riding`;
+    $("sub").textContent = [d.track ? `Track ${d.track}` : "", d.tn || "", km ? `${(+km).toFixed(1)} km` : ""].filter(Boolean).join(" · ");
+    const live = $("live"); live.hidden = false;
+    live.className = "live " + (ended ? "ended" : lost ? "lost" : "on");
+    live.innerHTML = ended ? "Ride ended" : lost ? "No signal" : "<i></i>Live";
+    // map
+    if (!map) {
+      map = L.map("map", { zoomControl: false, attributionControl: true });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+    }
+    layers.forEach(l => l.remove()); layers = [];
+    const add = l => { layers.push(l.addTo(map)); return l; };
+    const icon = (h, s = [22, 22]) => L.divIcon({ className: "", html: h, iconSize: s });
+    const me = d.lat != null ? [d.lat, d.lng] : d.line && d.line.length ? d.line[d.line.length - 1] : null;
+    if (t) {
+      add(L.polyline(t.line, { color: "#fbf8f1", weight: 9, opacity: .9 }));
+      add(L.polyline(t.line, { color: ended && d.line ? "#8a8f98" : "#1446c8", weight: 5, opacity: ended && d.line ? .6 : 1 }));
+      add(L.marker(t.line[t.line.length - 1], { icon: icon('<div class="flag">🏁</div>', [24, 24]) }));
+    }
+    if (d.line && d.line.length > 1) add(L.polyline(d.line, { color: "#1446c8", weight: 5 }));
+    if (me) add(L.marker(me, { icon: icon(`<div style="position:relative"><div class="dot ${ended ? "end" : lost ? "lost" : ""}"></div><span class="tag">${esc(name)} · ${ended ? "done ✓" : lost ? hhmm(lastAt) : "now"}</span></div>`) }));
+    if (!fitted) {
+      const pts = [...(t ? t.line : []), ...(d.line || []), ...(me ? [me] : [])];
+      if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [24, 24] }); else map.setView([18.79, 98.98], 10);
+      fitted = true;
+    }
+    // card
+    const gm = me ? `https://www.google.com/maps?q=${(+me[0]).toFixed(5)},${(+me[1]).toFixed(5)}` : null;
+    const pct = km && d.done != null ? Math.max(0, Math.min(100, Math.round(d.done / km * 100))) : null;
+    const back = d.arr ? `<div class="big"><b>Back ≈ ${hhmm(d.arr)}</b><span>${lost ? "expected" : "today"}</span></div>` : "";
+    const barRow = pct != null ? `<div class="bar"><i style="width:${pct}%"></i></div><div class="foot"><span><b>${(+d.done).toFixed(1)} km</b> ridden</span><span><b>${Math.max(0, km - d.done).toFixed(1)} km</b> to go</span></div>` : "";
+    const ago = Math.max(1, Math.round((Date.now() - lastAt) / 60000));
+    if (ended) {
+      const mins = d.start ? Math.round((d.ended - d.start) / 60000) : null;
+      $("card").innerHTML = `<div class="big"><b>Finished ✓ ${hhmm(d.ended)}</b></div>
+        <div class="foot" style="margin-top:8px"><span><b>${(+(d.done ?? d.km ?? 0)).toFixed(1)} km</b>${mins ? ` · ${Math.floor(mins / 60)} h ${mins % 60} min` : ""}</span><span>${esc(name)}</span></div>
+        <p class="note">This ride is over. Nothing more is shared.</p>`;
+    } else if (lost) {
+      $("card").innerHTML = `<div class="lostbox">No signal since ${hhmm(lastAt)}. Normal in the hills: the dot moves again when ${esc(name)} has signal.</div>
+        ${back}${barRow}${gm ? `<a class="btn" style="margin-top:12px" href="${gm}" target="_blank" rel="noopener">${pin} Last spot in Google Maps</a>` : ""}`;
+    } else {
+      $("card").innerHTML = `${back}${barRow}
+        <div class="chips">${d.bat != null ? `<span class="chip">🔋 ${d.bat}%</span>` : ""}<span class="chip">Updated ${ago} min ago</span></div>
+        ${gm ? `<a class="btn" href="${gm}" target="_blank" rel="noopener">${pin} Open in Google Maps</a>` : ""}
+        <p class="note">Updates about once a minute while ${esc(name)} has signal. It stops when the ride ends.</p>`;
+    }
+    if (ended) clearInterval(timer);
+  }
+  const timer = setInterval(load, POLL_MS);
+  load();
+})();
+</script>
+<div style="position:fixed;left:6px;bottom:6px;z-index:99999;background:#d0342c;color:#fff;font:700 11px system-ui;padding:3px 7px;border-radius:6px;pointer-events:none">TEST SITE</div></body></html>

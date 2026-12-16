@@ -1,0 +1,214 @@
+/* ===== Navigate like gpt_F1_navigating2 (MATCH_LIST #1–2, Chu 15 Dec). Same buttons, same words.
+   Cream top card (big dark-green arrow | big distance + what to do), also while riding to the track;
+   clock chip under it on the left, SOS on the right (f1-sos.css); right column of cream circles
+   (compass, +, −, location; on = dark green); bottom bar Arrive | km to go | % over a green bar; big dark-green NAV.
+   LOCK and WALK stay on the left, ☰ stays top right (features the mockup doesn't show). ===== */
+.nm-cells, .navclock { display: none; }
+html.f1lay body.navmode {
+  --nv-cream: #f6ecc8; --nv-ink: #103819; --nv-green: #1f6f35; --nv-shadow: 0 3px 0 rgba(19,61,36,.28), 0 4px 12px rgba(0,0,0,.18);
+}
+
+/* --- top card: turn ahead, and riding to the track (same card) --- */
+html.f1lay body.navmode .navahead .na.turn, html.f1lay body.navmode .navoff .no-go {
+  display: flex; align-items: center; gap: 0; padding: 8px 14px 8px 10px; border: 0; border-radius: 22px;
+  background: var(--nv-cream); color: var(--nv-ink); box-shadow: var(--nv-shadow); }
+html.f1lay body.navmode .navahead .na.turn svg, html.f1lay body.navmode .navoff .no-go svg {
+  flex: none; width: 58px; height: 58px; color: var(--nv-ink); margin-right: 12px; }
+html.f1lay body.navmode .navahead .na.turn > span, html.f1lay body.navmode .navoff .no-go > span { display: flex; flex-direction: column; align-items: flex-start; min-width: 0;
+  padding-left: 14px; border-left: 3px solid var(--nv-ink); }
+html.f1lay body.navmode .navahead .na.turn b, html.f1lay body.navmode .navoff .no-go b {
+  font: 900 44px/.95 var(--f1-disp) !important; color: var(--nv-ink); letter-spacing: -.01em; white-space: nowrap; }
+html.f1lay body.navmode .navahead .na.turn small, html.f1lay body.navmode .navoff .no-go small {
+  font: 800 21px/1.1 "Nunito F1", system-ui, sans-serif !important; color: var(--nv-ink); max-width: none; }
+html.f1lay body.navmode .navoff.right .no-go { flex-direction: row; justify-content: flex-start; }
+html.f1lay body.navmode .navoff .no-go { justify-content: flex-start; }
+
+/* --- clock chip under the card, left (SOS sits right at the same height) --- */
+html.f1lay body.navmode .navclock { display: flex; align-items: center; gap: 6px; position: absolute; z-index: 950; left: 8px; top: 92px;
+  padding: 5px 12px 5px 9px; border-radius: 999px; background: var(--nv-cream); color: var(--nv-ink); box-shadow: var(--nv-shadow); pointer-events: none; }
+html.f1lay body.navmode .navclock b { font: 800 19px/1 var(--f1-disp) !important; }
+html.f1lay body.navmode .navsos { top: 88px; }
+/* OFF TRACK label on top of the card: both move down under it */
+html.f1lay body.navmode .navui:has(.navoff:not([hidden]) .no-lbl) .navclock { top: 150px; }
+html.f1lay body.navmode .navui:has(.navoff:not([hidden]) .no-lbl) .navsos { top: 146px; }
+
+/* --- right column: cream circles, stacked; on = dark green --- */
+html.f1lay body.navmode .leaflet-bottom.leaflet-right .leaflet-bar { border: 0 !important; box-shadow: none !important; background: transparent; margin-right: 10px; }
+html.f1lay body.navmode .leaflet-control-zoom.navzoom { display: block !important; margin-bottom: 10px; }
+html.f1lay body.navmode .leaflet-bottom.leaflet-right .leaflet-bar a {
+  display: flex !important; align-items: center; justify-content: center; width: 52px !important; height: 52px !important; line-height: 52px;
+  border: 0 !important; border-radius: 50% !important; background: var(--nv-cream) !important; color: var(--nv-ink) !important; box-shadow: var(--nv-shadow); }
+html.f1lay body.navmode .leaflet-control-zoom.navzoom a + a { margin-top: 10px; }
+html.f1lay body.navmode .leaflet-control-zoom.navzoom a span { font: 900 30px/1 "Nunito F1", system-ui, sans-serif; }
+html.f1lay body.navmode .leaflet-bar.locate a.on, html.f1lay body.navmode .leaflet-bar.compass a.route {
+  background: var(--nv-green) !important; color: #fffdf6 !important; box-shadow: 0 0 0 3px var(--nv-cream), var(--nv-shadow); }
+html.f1lay body.navmode .leaflet-bar.compass svg .n { fill: #d32f2f; }
+html.f1lay body.navmode .leaflet-bar.compass svg .s { fill: var(--nv-ink); }
+html.f1lay body.navmode .leaflet-bar.compass a.route svg .s, html.f1lay body.navmode .leaflet-bar.compass a.route svg .c { fill: #fffdf6; }
+html.f1lay body.navmode .leaflet-bar.locate { margin-top: 24px !important; }
+html.f1lay body.navmode .leaflet-bar.locate .locsign { background: var(--nv-green); color: #fffdf6; border: 2px solid var(--nv-cream); }
+
+/* --- bottom bar: Arrive | km to go | %, green bar under it --- */
+html.f1lay body.navmode .navmini { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 12px 9px; border: 0; border-radius: 18px;
+  background: var(--nv-cream); color: var(--nv-ink); box-shadow: var(--nv-shadow); }
+html.f1lay body.navmode .navmini .nm-eta { display: none; }
+html.f1lay body.navmode .navmini .nm-cells { display: flex; align-items: baseline; justify-content: space-between; }
+html.f1lay body.navmode .navmini .nm-cells > * { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 5px; white-space: nowrap;
+  font: 800 20px/1 var(--f1-disp) !important; color: var(--nv-ink); }
+html.f1lay body.navmode .navmini .nm-cells > * + * { border-left: 2px solid var(--nv-ink); }
+html.f1lay body.navmode .navmini .nm-cells > :first-child { justify-content: flex-start; }
+html.f1lay body.navmode .navmini .nm-cells > :last-child { justify-content: flex-end; flex: 0 0 auto; padding-left: 12px; }
+html.f1lay body.navmode .navmini .nm-cells b { font: 900 21px/1 var(--f1-disp) !important; color: var(--nv-ink); }
+html.f1lay body.navmode .navmini .nm-cells small { font: 800 17px/1 var(--f1-disp) !important; color: var(--nv-ink); }
+html.f1lay body.navmode .navmini .nmc-arr small { text-transform: uppercase; }
+html.f1lay body.navmode .navmini .nm-bar { height: 12px; border-radius: 6px; background: #cfe5b0; }
+html.f1lay body.navmode .navmini .nm-bar i { background: var(--nv-green); border-radius: 6px; }
+html.f1lay body.navmode .navbig { bottom: 82px; }
+
+/* --- big dark-green NAV (the stop button: same job, same word) --- */
+html.f1lay body.navmode .navstop { height: 58px; border: 0 !important; border-radius: 20px; background: var(--nv-green) !important; color: #fffdf6 !important;
+  box-shadow: 0 4px 0 #0f4220, 0 5px 14px rgba(0,0,0,.25); }
+html.f1lay body.navmode .navstop span { font: 900 28px/1 var(--f1-disp) !important; letter-spacing: .06em; color: #fffdf6; }
+html.f1lay body.navmode .navstop i { background: #fffdf6 !important; border-radius: 4px; }
+html.f1lay body.navmode .navmini { bottom: 80px; }
+html.f1lay body.navmode .leaflet-bottom { bottom: 146px; }
+/* no turn close yet and on the track: no card, so the clock chip moves up to the top */
+html.f1lay body.navmode .navui:has(.navahead:empty):has(.navoff[hidden]) .navclock { top: 8px; }
+
+/* ===== #3 Off track (gpt_F1_offtrack): a big OFF TRACK banner with the warning sign over the cream "back to the track"
+   card. Kept red, not the mockup's yellow: red = off track is the site's safety colour (orange = late). ===== */
+html.f1lay body.navmode .navoff .no-lbl { display: flex !important; align-items: center; justify-content: center; gap: 12px; padding: 10px 14px;
+  border-radius: 20px; border: 0; background: #d32f2f; color: #fffdf6; box-shadow: 0 3px 0 #8e1b1b, 0 4px 12px rgba(0,0,0,.25);
+  font: 900 40px/1 var(--f1-disp) !important; letter-spacing: .02em; }
+html.f1lay body.navmode .navoff .no-lbl b[data-ic], html.f1lay body.navmode .navoff .no-lbl .f1ic { width: 40px; height: 40px; flex: none;
+  filter: brightness(0) invert(1); }
+
+/* ===== #4 Tap the time: big box (gpt_F1_bigtime): a cream sheet at the bottom, huge arrival time, three cells,
+   the track's name, Close. Same facts as before (Dark time instead of the mockup's time left). ===== */
+.nb-f1 { display: none; }
+html.f1lay body.navmode .navbig { top: auto !important; bottom: 10px !important; left: 10px; right: 10px; max-width: 520px; margin: 0 auto; padding: 14px 14px 12px;
+  border: 0; border-radius: 26px; background: #f6ecc8; color: var(--nv-ink); box-shadow: 0 -4px 20px rgba(0,0,0,.25); }
+html.f1lay body.navmode .navbig .nb-row, html.f1lay body.navmode .navbig .nb-bar, html.f1lay body.navmode .navbig .nb-foot { display: none; }
+html.f1lay body.navmode .navbig .nb-f1 { display: block; text-align: center; }
+html.f1lay body.navmode .nbf-time { display: flex; flex-direction: column; align-items: center; }
+html.f1lay body.navmode .nbf-time b { font: 900 86px/.9 var(--f1-disp) !important; color: var(--nv-ink); letter-spacing: -.01em; }
+html.f1lay body.navmode .nbf-time small { font: 800 30px/1.1 "Nunito F1", system-ui, sans-serif !important; color: var(--nv-ink); }
+html.f1lay body.navmode .nbf-cells { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 12px 0 8px; }
+html.f1lay body.navmode .nbf-cells > span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 6px 4px;
+  border-radius: 16px; background: #fbf3d6; box-shadow: 0 2px 0 rgba(19,61,36,.18), 0 3px 8px rgba(0,0,0,.08); }
+html.f1lay body.navmode .nbf-cells b { font: 900 26px/1 var(--f1-disp) !important; color: var(--nv-ink); }
+html.f1lay body.navmode .nbf-cells small { font: 800 17px/1 "Nunito F1", system-ui, sans-serif !important; color: var(--nv-ink); }
+html.f1lay body.navmode .nbf-bar { position: relative; display: block; width: 80%; height: 10px; border-radius: 5px; background: #cfe5b0; overflow: hidden; }
+html.f1lay body.navmode .nbf-bar i { position: absolute; inset: 0 auto 0 0; background: var(--nv-green); border-radius: 5px; }
+/* F2: #4 Tap the time (gpt_F1_bigtime): km left, time left tile; Dark tile only when dark comes first */
+html.f1lay body.navmode .nb-f1:not(.dark-first) .nbf-dark, html.f1lay body.navmode .nb-f1.dark-first .nbf-dur { display: none; }
+html.f1lay body.navmode .nbf-dur b { text-align: center; line-height: 1.05 !important; }
+html.f1lay body.navmode .nbf-dark svg { margin-bottom: -2px; }
+html.f1lay body.navmode .navui[data-sun=amber] .nbf-dark { box-shadow: inset 0 0 0 3px #e0a020; }
+html.f1lay body.navmode .navui[data-sun=red] .nbf-dark { box-shadow: inset 0 0 0 3px #d32f2f; }
+html.f1lay body.navmode .nbf-name { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 10px; color: var(--nv-ink);
+  font: 800 20px/1.1 "Nunito F1", system-ui, sans-serif; }
+html.f1lay body.navmode .nbf-name svg { flex: none; color: var(--nv-green); }
+html.f1lay body.navmode .nbf-close { display: block; padding: 12px; border-radius: 18px; background: #fbf3d6; box-shadow: 0 3px 0 rgba(19,61,36,.25);
+  font: 900 26px/1 var(--f1-disp) !important; color: var(--nv-ink); }
+/* while the big box is open, the map's side buttons step aside (it covers the bottom of the screen) */
+html.f1lay body.navmode:has(.navbig:not([hidden])) .leaflet-bottom { display: none; }
+
+/* ===== Round 2 (Chu's review 15 Dec, #1–#4, #12) =====
+   Rounded heavy font, the bigger GPT turn card across the whole top, ☰ moved under WALK, no location button or ON chip
+   (location is always on while navigating; a tap there would only turn it off), "End" (Chu's word) with no square,
+   the arrive bar off-yellow. Off track as in gpt_F1_offtrack: a yellow OFF TRACK banner over a dark-green "back to the
+   track" bar (Chu: same as GPT; overrides the old "red stays" exception). */
+html.f1lay body.navmode .navahead, html.f1lay body.navmode .navoff { right: 8px !important; }
+html.f1lay body.navmode .navahead .na.turn { padding: 10px 16px 10px 12px; border-radius: 24px; min-height: 96px; }
+html.f1lay body.navmode .navahead .na.turn svg { width: 76px; height: 76px; margin-right: 12px; }
+html.f1lay body.navmode .navahead .na.turn svg:not(.f1turn) path { stroke-width: 5.2; }
+html.f1lay body.navmode .cnxtoast { top: max(176px, var(--nav-below, 0px)); }
+html.f1lay body.navmode .navahead .na.turn > span { padding-left: 14px; border-left-width: 4px; }
+html.f1lay body.navmode .navahead .na.turn b { font-size: 50px !important; line-height: .95 !important; letter-spacing: -.01em; }
+html.f1lay body.navmode .navahead .na.turn small { font: 900 26px/1.05 var(--f1-disp) !important; white-space: normal; }
+html.f1lay body.navmode .navclock { top: 116px; }
+html.f1lay body.navmode .navclock b { font-size: 20px !important; }
+html.f1lay body.navmode .navsos { top: 112px; }
+html.f1lay body.navmode .navui:has(.navahead:empty):has(.navoff[hidden]) .navsos { top: 8px; }
+/* no location button in Navigate */
+html.f1lay body.navmode .leaflet-bar.locate { display: none !important; }
+/* ☰ under WALK, a cream circle like the others */
+html.f1lay body.navmode .leaflet-bottom.leaflet-left { bottom: 214px; }
+html.f1lay body.navmode .navui .navmenu { top: auto !important; right: auto !important; left: 10px; bottom: 152px; width: 54px; height: 54px; border-radius: 50%;
+  border: 0 !important; background: var(--nv-cream) !important; color: var(--nv-ink) !important; box-shadow: var(--nv-shadow); font: 900 26px/54px system-ui, sans-serif; padding: 0; }
+/* arrive bar, off-yellow (#4) */
+html.f1lay body.navmode .navmini { background: #f9eaa4 !important; border-radius: 20px; padding: 10px 14px 11px; }
+html.f1lay body.navmode .navmini .nm-cells > * { font-size: 21px !important; }
+html.f1lay body.navmode .navmini .nm-cells b { font-size: 22px !important; }
+html.f1lay body.navmode .navmini .nm-cells small { font-size: 19px !important; font-weight: 900 !important; }
+html.f1lay body.navmode .navmini .nm-bar { height: 14px; border-radius: 7px; background: #fdf7dc; box-shadow: inset 0 1px 2px rgba(0,0,0,.15); }
+html.f1lay body.navmode .navmini .nm-bar i { border-radius: 7px; background: linear-gradient(#2f8a3e, #1f6f35); }
+/* End */
+html.f1lay body.navmode .navstop { height: 60px; border-radius: 22px; background: linear-gradient(#2a7f3e, #1b6530) !important; }
+html.f1lay body.navmode .navstop i { display: none; }
+html.f1lay body.navmode .navstop span { font-size: 34px !important; letter-spacing: 0 !important; }
+/* off track (#3) */
+html.f1lay body.navmode .navoff .no-lbl { background: linear-gradient(#ffc93c, #f4ad16) !important; color: var(--nv-ink) !important; box-shadow: 0 3px 0 #b97f0c, 0 4px 12px rgba(0,0,0,.25) !important;
+  font: 900 44px/1 var(--f1-disp) !important; padding: 8px 14px !important; border-radius: 22px !important; letter-spacing: 0 !important; }
+html.f1lay body.navmode .navoff .no-lbl b[data-ic], html.f1lay body.navmode .navoff .no-lbl .f1ic { filter: none !important; width: 46px; height: 46px; }
+html.f1lay body.navmode .navoff:has(.no-lbl) .no-go { background: linear-gradient(#2a7f3e, #1b6530) !important; color: #fffdf6 !important; border-radius: 22px !important; justify-content: center;
+  box-shadow: 0 3px 0 #0f4220, 0 4px 12px rgba(0,0,0,.25) !important; }
+html.f1lay body.navmode .navoff:has(.no-lbl) .no-go svg { color: #fffdf6 !important; }
+html.f1lay body.navmode .navoff:has(.no-lbl) .no-go > span { border-left-color: #fffdf6 !important; }
+html.f1lay body.navmode .navoff:has(.no-lbl) .no-go :is(b, small) { color: #fffdf6 !important; }
+html.f1lay body.navmode .navoff .no-go small { font: 900 22px/1.05 var(--f1-disp) !important; }
+html.f1lay body.navmode .navui:has(.navoff:not([hidden]) .no-lbl) .navclock { top: 176px; }
+html.f1lay body.navmode .navui:has(.navoff:not([hidden]) .no-lbl) .navsos { top: 172px; }
+html.f1lay body.navmode .navglow { box-shadow: inset 0 0 0 5px #f4ad16, inset 0 0 40px 14px rgba(244,173,22,.5); }
+/* sun advice lines, as the picture's two bars: Turn back = dark green, Keep going = cream */
+html.f1lay body.navmode .navsun .ns-l.big { border-radius: 20px; padding: 12px 14px; background: linear-gradient(#2a7f3e, #1b6530); color: #fffdf6; font: 900 24px/1.1 var(--f1-disp); }
+html.f1lay body.navmode .navui:has(.navbig:not([hidden])) .navmenu { display: none; }
+html.f1lay body.navmode .navbig { background: linear-gradient(#fbf1cf, #f4e4b0) !important; }
+
+/* Round 2b (Chu 16 Dec): every Navigate circle 58 px, 22 px apart, right column on the same rows as the left
+   (LOCK / compass, WALK / +, ☰ / −); the scale bar is hidden (f1.css) */
+html.f1lay body.navmode .leaflet-bottom.leaflet-left { bottom: 224px; }
+html.f1lay body.navmode .navui .navmenu { width: 58px !important; height: 58px !important; bottom: 166px !important; }
+html.f1lay body.navmode .leaflet-bottom.leaflet-right .leaflet-bar a { width: 58px !important; height: 58px !important; line-height: 58px !important; }
+html.f1lay:root.paper:not(.night) body.navmode .leaflet-bottom.leaflet-right > .leaflet-control-zoom.navzoom { margin-bottom: 3px !important; }
+html.f1lay body.navmode .leaflet-control-zoom.navzoom a + a { margin-top: 22px !important; }
+
+/* Turn card as gpt_F1_navigating2 (Chu 16 Dec "same colour, same size, same font"): sizes measured off the picture
+   (540 px wide = our 390): card 12 px from the edges, 107 tall, cream #fcefc0, arrow 78×80, a thin divider,
+   "200 m" and "Turn right" in GPT's dark greens */
+html.f1lay body.navmode .navahead { left: 12px !important; right: 14px !important; top: 12px !important; }
+html.f1lay body.navmode .navahead .na.turn { min-height: 107px; padding: 8px 14px 8px 21px; border-radius: 18px;
+  background: linear-gradient(#fdf2c9, #fbecba); box-shadow: 0 3px 0 #d9c58f, 0 6px 14px rgba(19,61,36,.25); }
+html.f1lay body.navmode .navahead .na.turn svg.gpt { width: 78px; height: 80px; margin-right: 16px; color: #03570f; }
+html.f1lay body.navmode .navahead .na.turn > span { padding-left: 16px; border-left: 2px solid #255918; }
+html.f1lay body.navmode .navahead .na.turn b { font-size: var(--gpt-b, 66px) !important; line-height: .9 !important; color: #015911 !important; letter-spacing: -.045em; }
+html.f1lay body.navmode .navahead .na.turn small { font: 900 var(--gpt-s, 29px)/1.05 var(--f1-disp) !important; color: #0f470c !important; margin-top: 4px; }
+html.f1lay body.navmode .navui:has(.navahead .na.turn) .navclock { top: 129px; }
+html.f1lay body.navmode .navui:has(.navahead .na.turn) .navsos { top: 125px; }
+/* GPT circles 5 px apart in Navigate too; rows: LOCK / compass, WALK / +, ☰ / −; the © chip sits left of − */
+html.f1lay:root.paper:not(.night) body.navmode .leaflet-control-zoom.navzoom a + a { margin-top: 8px !important; }
+html.f1lay:root.paper:not(.night) body.navmode .leaflet-bottom.leaflet-right > .leaflet-control-zoom.navzoom { margin-bottom: 20px !important; }
+html.f1lay:root.paper:not(.night) body.navmode .leaflet-bottom.leaflet-right > .leaflet-control-attribution { position: absolute !important; right: 76px; bottom: 0; }
+/* the route's darker paper shadow, down-right (nav.js puts the shadow lines in this layer) */
+html.f1lay .leaflet-pane.navshadow { transform: translate(2px, 4px); filter: blur(1.6px); pointer-events: none; }
+
+/* F2: Navigating (gpt_F1_navigating2): one column of four cream buttons on the right (compass, +, −, menu), Lock and Walk
+   move into the menu, thick green progress bar */
+/* F2 #1 (Chu 16 Dec): Lock and Walk back on the map, out of the menu; Apps and 1669 out of the menu */
+html.f1lay:root.paper:not(.night) body.navmode:not(.walkguide) /* F2 #1 fix: even 8 px gaps, compass no longer over + */ .leaflet-bar.compass { position: fixed !important; right: 9px !important; left: auto !important; top: auto !important; bottom: 379px !important; margin: 0 !important; }
+html.f1lay:root.paper:not(.night) body.navmode:not(.walkguide) .leaflet-control-zoom.navzoom { position: fixed !important; right: 9px !important; left: auto !important; top: auto !important; bottom: 243px !important; margin: 0 !important; }
+html.f1lay:root.paper:not(.night) body.navmode:not(.walkguide) .navmenu { position: fixed !important; right: 9px !important; left: auto !important; top: auto !important; bottom: 205px !important; margin: 0 !important; }
+html.f1lay:root.paper:not(.night) body.navmode:not(.walkguide) :is(.leaflet-bar.compass a, .leaflet-control-zoom.navzoom a, .navmenu) { width: 50px !important; height: 50px !important; min-height: 0 !important; line-height: 48px !important; }
+html.f1lay:root.paper:not(.night) body.navmode:not(.walkguide) .leaflet-control-zoom.navzoom a + a { margin-top: 8px !important; }
+html.f1lay:root.paper:not(.night) body.navmode .nm-row :is(svg, .nm-dot) { display: none !important; }
+html.f1lay:root.paper:not(.night) body.navmode .nm-bar { width: 100% !important; flex: 1 !important; height: 12px !important; border-radius: 999px !important; background: #cfe8a8 !important; box-shadow: none !important; overflow: hidden; }
+html.f1lay:root.paper:not(.night) body.navmode .nm-bar > i { height: 100% !important; border-radius: 999px 0 0 999px !important; background: #1f8a2e !important; box-shadow: none !important; border: 0 !important; }
+/* F2 #1: Lock and Walk on the left, bottoms in line with the right column (8 px gap) */
+html.f1lay:root.paper:not(.night) body.navmode:not(.walkguide) .leaflet-bar.walkbtn { position: fixed !important; left: 9px !important; right: auto !important; top: auto !important; bottom: 205px !important; margin: 0 !important; }
+html.f1lay:root.paper:not(.night) body.navmode:not(.walkguide) .leaflet-bar.rainlock { position: fixed !important; left: 9px !important; right: auto !important; top: auto !important; bottom: 271px !important; margin: 0 !important; }
+/* F2 #1: menu lines in the exact centre of the circle (SVG, not the ☰ glyph) */
+html.f1lay body.navmode .navui .navmenu { display: grid !important; place-items: center !important; padding: 0 !important; line-height: 0 !important; }
+html.f1lay body.navmode .navui .navmenu svg { display: block; }
+/* F2 #4 (Chu): while the big time box is open the menu button hides too (it closes by itself after 8 s or on a tap, so no Close) */
+html.f1lay body.navmode .navui:has(.navbig:not([hidden])) .navmenu { display: none !important; }

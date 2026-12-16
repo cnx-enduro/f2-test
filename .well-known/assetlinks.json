@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.cnx_enduro.tracks",
+      "sha256_cert_fingerprints": [
+        "5A:B5:ED:65:F7:A0:F1:4C:1E:D4:23:87:E8:82:B4:46:14:46:51:D5:80:5F:77:F8:3A:F0:B3:57:7F:20:92:CC",
+        "4F:86:9B:A9:32:8A:91:B2:09:6D:D3:AF:6B:46:AE:F1:B9:EB:C2:0C:F5:84:7A:B6:ED:72:93:35:4C:71:61:32"
+      ]
+    }
+  }
+]
