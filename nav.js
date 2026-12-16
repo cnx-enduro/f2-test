@@ -92,8 +92,8 @@ function startNavigate(o) {
   ui.innerHTML = `
     <button type="button" class="navmini" aria-label="Arrival time. Tap for more"><b class="nm-eta">🏁 --:--</b>
       <span class="nm-cells"><span class="nmc-arr"><small>Arrive</small><b>–</b></span><span class="nmc-left"><b>${t.km} km</b><small>${document.documentElement.classList.contains("f1lay") ? "left" : "to go"}</small></span><b class="nmc-pct">–</b></span>
-      <span class="nm-row"><span class="nm-bar"><i></i></span>${SUN(16)}<i class="nm-dot"></i></span></button>
-    <div class="navclock" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 7v5.5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b></b></div>
+      <span class="nm-row"><span class="nm-prof" hidden></span><span class="nm-bar"><i></i></span>${SUN(16)}<i class="nm-dot"></i></span></button>
+    <div class="navclock" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 7v5.5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b></b><span class="nc-alt" hidden><svg viewBox="0 0 24 18" width="20" height="15" aria-hidden="true"><path d="M1 17 L8.5 5 L12.5 11 L15.5 7 L23 17 Z" fill="currentColor"/><path d="M8.5 5 L6.8 7.8 L10.3 7.8 Z" fill="#fff"/></svg><b class="na-m">–</b></span></div>
     <div class="navbig" hidden>
       <div class="nb-row"><span class="nb-eta"><small>Arrive</small><b>🏁 --:--</b></span>
         <span class="nb-sun">${SUN(26)}<span><small>Dark</small><b class="nb-dark">--:--</b></span><i class="nb-dot">✓</i></span></div>
@@ -106,6 +106,7 @@ function startNavigate(o) {
     <button type="button" class="navmenu" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <button type="button" class="navsos" aria-label="SOS: get help">SOS</button>
     <div class="navsun" hidden><button type="button" class="ns-x" aria-label="Close">✕</button><div class="ns-body"></div></div>
+    <div class="navprof" hidden></div>
     <div class="navahead"></div>
     <div class="navoff" hidden></div>
     <div class="navglow" hidden></div>
@@ -251,6 +252,35 @@ function startNavigate(o) {
     for (let i = 1; i < p.length; i++) if (p[i][0] > km0 && p[i][0] <= km1 && p[i][1] > p[i - 1][1]) up += p[i][1] - p[i - 1][1];
     return up;
   };
+  // ⛰ Height (Chu 17 Dec): from the track's own height profile at the km you're at (phone GPS height is often 10-30 m off),
+  // the climbing still to come, and a small profile of the whole track with what's ridden filled in.
+  const prof = t.profile || [];
+  const eleAt = km => { if (!prof.length) return null; let i = prof.findIndex(p => p[0] >= km); if (i <= 0) return prof[i < 0 ? prof.length - 1 : 0][1];
+    const a = prof[i - 1], b = prof[i], f = (km - a[0]) / ((b[0] - a[0]) || 1); return a[1] + (b[1] - a[1]) * f; };
+  const profSvg = (() => {
+    if (prof.length < 2) return "";
+    const lo = Math.min(...prof.map(p => p[1])), hi = Math.max(...prof.map(p => p[1])), K = prof[prof.length - 1][0] || t.km;
+    const pts = prof.map(p => [(p[0] / K * 100).toFixed(2), (96 - (p[1] - lo) / ((hi - lo) || 1) * 90).toFixed(2)]);
+    const line = pts.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" "), area = line + " L100 100 L0 100 Z";
+    return { K, hi, svg: `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="npdone"><rect class="np-clip" x="0" y="0" width="0" height="100"/></clipPath></defs>
+      <path class="np-all" d="${area}"/><path class="np-done" d="${area}" clip-path="url(#npdone)"/><path class="np-line" d="${line}" vector-effect="non-scaling-stroke"/>
+      <line class="np-you" x1="0" x2="0" y1="0" y2="100" vector-effect="non-scaling-stroke"/></svg>` };
+  })();
+  if (profSvg) {
+    const labels = `<span class="np-lbl"><b class="np-alt"></b><b class="np-up"></b><b class="np-top">top ${Math.round(profSvg.hi)} m</b></span>`;
+    [q(".nm-prof"), q(".navprof")].forEach((e, k) => { e.innerHTML = labels + `<span class="np-box">${profSvg.svg.replace(/npdone/g, "npdone" + k)}</span>`; e.hidden = false; });
+    ui.classList.add("hasprof");
+  }
+  const paintHeight = (km, onTrack) => {
+    const e = onTrack ? eleAt(km) : null;
+    q(".nc-alt").hidden = e == null; if (e != null) q(".na-m").textContent = Math.round(e) + " m";
+    ui.querySelectorAll(".np-alt").forEach(b => { b.textContent = e == null ? "" : `⛰ ${Math.round(e)} m`; });
+    if (!profSvg) return;
+    const x = onTrack ? Math.max(0, Math.min(100, km / profSvg.K * 100)) : 0, up = Math.round(climbFrom(km, t.km) / 10) * 10;
+    ui.querySelectorAll(".np-clip").forEach(r => r.setAttribute("width", x));
+    ui.querySelectorAll(".np-you").forEach(l => { l.setAttribute("x1", x); l.setAttribute("x2", x); l.style.display = onTrack ? "" : "none"; });
+    ui.querySelectorAll(".np-up").forEach(b => { b.textContent = onTrack ? `↑ ${up} m to climb` : `↑ ${Math.round((t.climb || climbFrom(0, t.km)) / 10) * 10} m climb`; });
+  };
   const speedKmh = now => {  // moving speed of the last 15 min, stops left out; the notes' pace until 10 min of riding
     nav.fixes = nav.fixes.filter(f => now - f.t <= NAV.SPEED_WINDOW_MIN * 60000);
     let md = 0, mt = 0;
@@ -337,6 +367,7 @@ function startNavigate(o) {
     q(".nb-f1").classList.toggle("dark-first", onTrack && state !== "ok");
     q(".nbf-pct").textContent = onTrack ? pct + "%" : "–"; q(".nbf-bar i").style.width = (onTrack ? pct : 0) + "%"; q(".nbf-dark b").textContent = hhmm(dark);
     q(".nb-dark").textContent = hhmm(dark);
+    paintHeight(nav.km, onTrack);
     q(".nb-dot").textContent = state === "ok" ? "✓" : "!";
     ui.dataset.sun = onTrack ? state : "ok";
     if (!onTrack) { q(".nm-bar i").style.width = q(".nb-bar i").style.width = "0%"; q(".nb-pct").textContent = "–"; }
@@ -416,7 +447,7 @@ function startNavigate(o) {
 
   // ---- go ----
   document.body.classList.add("navmode");
-  map.cnxLead = 0.29;  // your dot 79% down the screen: more of the way ahead (Chu 11/21)
+  map.cnxLead = document.documentElement.classList.contains("f1lay") && prof.length > 1 ? 0.24 : 0.29;  /* F2: height profile makes the bottom bar taller, dot a bit higher (74%) */  // your dot 79% down the screen: more of the way ahead (Chu 11/21)
   loc.on(); loc.routeUp();
   // Offline map: saved by itself, no question (Chu 11/21). "✓ Offline map saved" for 3 s; a failure stays up
   // as "⚠ Offline map not saved" and keeps retrying every minute while there's signal.
