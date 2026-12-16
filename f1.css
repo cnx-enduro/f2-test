@@ -398,7 +398,7 @@ html.f1lay body.navmode.inride .navtoast, html.f1lay body.navmode.inride .navmap
 .cnxtoast .twalk svg { width: 20px; height: 20px; vertical-align: -4px; color: #d96c00; }
 
 /* ===== in-page confirm card (cnxAsk, common.js): replaces the phone's grey confirm() ===== */
-.cnxask { position: fixed; inset: 0; z-index: 5000; display: grid; place-items: center; padding: 20px; background: rgba(19,40,24,.45); }
+.cnxask { position: fixed; inset: 0; z-index: 200000; /* F2: above every sheet (Save your ride is 20000, SOS 100000), else "Delete ride" looked dead */ display: grid; place-items: center; padding: 20px; background: rgba(19,40,24,.45); }
 .cnxask .ca-card { width: min(340px, 100%); padding: 20px 18px 16px; border-radius: 22px; background: #fbf3d6; color: #103819;
   box-shadow: 0 4px 0 #d6c48f, 0 14px 40px rgba(0,0,0,.3); font-family: "Nunito F1", ui-rounded, system-ui, sans-serif; text-align: center; }
 .cnxask h3 { margin: 0 0 6px; font: 900 28px/1.05 "Barlow Cond F1", "Nunito F1", system-ui, sans-serif; }
