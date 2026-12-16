@@ -1064,7 +1064,8 @@ html.f1lay:root.paper body.walkguide:not(.navmode):has(.findbike.on) .leaflet-ba
 
 /* F2: Track page (gpt_F1_track): GPT sizes, cream paper all the way down, OFFLINE button and scale bar back, no GPX notice line */
 @media (max-width: 760px) {
-html.f1lay:root.paper body:not(.navmode):not(.walkguide) .mapwrap.tall:has(#profile:not([hidden])) { height: 462px !important; }
+/* F2 (Chu 17 Dec): track-page map as tall as the live site (live: 613 px map on a 844 px phone; was 462 px to match GPT) */
+html.f1lay:root.paper body:not(.navmode):not(.walkguide) .mapwrap.tall:has(#profile:not([hidden])) { height: calc(100vh - 171px) !important; height: calc(100svh - 171px) !important; }
 }
 html.f1lay:root.paper body:not(.navmode) aside.panel:has(#detail:not([hidden])) { background: var(--f1-grain), #f5edcb !important; }
 html.f1lay:root.paper body:not(.navmode) #detail #back.back { min-height: 0 !important; height: 32px !important; padding: 0 13px !important; font-size: 17px !important; margin: 10px 0 8px !important; }
@@ -1087,11 +1088,11 @@ html.f1lay:root.paper body:not(.navmode):not(.walkguide) #map:not(.ontrack) .lea
 @media (max-width: 760px) {
 html.f1lay:root.paper body:not(.navmode):not(.walkguide) .mapwrap:not(.tall):not(:has(#profile:not([hidden]))) { height: 424px !important; }
 html.f1lay:root.paper body:not(.navmode):not(.walkguide) .top { min-height: 187px; }
-html.f1lay:root.paper body:not(.navmode):not(.walkguide) .mapwrap.tall:has(#profile:not([hidden])) { height: 446px !important; }
+/* (446 px map limit removed, Chu 17 Dec) */
 html.f1lay:root.paper body:not(.navmode):not(.walkguide) .mapwrap.tall #profile { height: 60px !important; min-height: 0 !important; }
 html.f1lay:root.paper body:not(.navmode):not(.walkguide) .mapwrap.tall #profile :is(svg, canvas) { height: 100% !important; }
 }
-html.f1lay:root.paper body:not(.navmode):not(.walkguide) #map .leaflet-bottom.leaflet-left > .leaflet-bar.offsave { margin-bottom: 30px !important; }
+html.f1lay:root.paper body:not(.navmode):not(.walkguide) #map .leaflet-bottom.leaflet-left > .leaflet-bar.offsave { margin-bottom: 46px !important; /* F2: OFFLINE label clears the scale bar */ }
 html.f1lay:root.paper body:not(.navmode):not(.walkguide) #map:not(.ontrack) .leaflet-bottom.leaflet-left > .leaflet-bar.offsave { margin-bottom: 52px !important; }
 /* F2 #5/#7 (Chu): compass with location off = a normal solid cream button (grey needle), no "OFF" pill on the location button */
 html.f1lay:root.paper .leaflet-bar.compass a.off { opacity: 1 !important; }
