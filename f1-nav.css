@@ -212,3 +212,6 @@ html.f1lay body.navmode .navui .navmenu { display: grid !important; place-items:
 html.f1lay body.navmode .navui .navmenu svg { display: block; }
 /* F2 #4 (Chu): while the big time box is open the menu button hides too (it closes by itself after 8 s or on a tap, so no Close) */
 html.f1lay body.navmode .navui:has(.navbig:not([hidden])) .navmenu { display: none !important; }
+/* F2 (Chu, phone at night): Navigate's compass at night = a round button like + and −, no dark square frame from the old night look */
+html.f1lay.paper.night body.navmode .leaflet-bottom.leaflet-right .compass.leaflet-control { border: 0 !important; border-radius: 50% !important; background: transparent !important; box-shadow: none !important; }
+html.f1lay.paper.night body.navmode .leaflet-bar.compass a { border-radius: 50% !important; }
