@@ -809,12 +809,17 @@
 
   // 🗂 Map type inside ☰ while navigating (Chu 11/27): the layers corner button is hidden in Navigate (style.css)
   const mapLayers = () => ((map.cnxLayersCtl && map.cnxLayersCtl._layers) || []).filter(l => !l.overlay);
-  const mapTypeNow = () => { const on = mapLayers().find(l => map.hasLayer(l.layer)); return on ? on.name : ""; };
+  const mapName = n => document.documentElement.classList.contains("f1lay") && n === "Paper hills" ? "Track" : n;  // F2 (Chu 17 Dec): Paper hills is called "Track" in this menu
+  const mapTypeNow = () => { const on = mapLayers().find(l => map.hasLayer(l.layer)); return on ? mapName(on.name) : ""; };
   function mapTypes() {
-    // F2 (Chu 17 Dec): only Paper hills, Streets, Satellite here. Topo and the saved offline map stay on the map
+    // F2 (Chu 17 Dec): only Track (= Paper hills), Streets, Satellite here. Topo and the saved offline map stay on the map
     // (no signal still switches to the saved map by itself); one of them shows here only while it's the one in use.
     const keep = l => !document.documentElement.classList.contains("f1lay") || !/^(Topo|Saved map)/.test(l.name) || map.hasLayer(l.layer);
-    const rows = mapLayers().map((l, k) => keep(l) ? `<button class="rs-b s mchoice" data-k="${k}" type="button"><i>${map.hasLayer(l.layer) ? "✓" : ""}</i><span>${esc(l.name)}</span></button>` : "").join("");
+    // same order and pictures as the map-type picker on the track page: Streets, Satellite, Track
+    const f1 = document.documentElement.classList.contains("f1lay"), PIC = { "Streets": "streets", "Satellite": "sat", "Paper hills": "paper" };
+    const rank = l => f1 ? ({ "Streets": 1, "Satellite": 2, "Paper hills": 3 }[l.name] || 4) : 0;
+    const rows = mapLayers().map((l, k) => [l, k]).filter(([l]) => keep(l)).sort((a, b) => rank(a[0]) - rank(b[0])).map(([l, k]) =>
+      `<button class="rs-b s mchoice" data-k="${k}" type="button"><i>${map.hasLayer(l.layer) ? "✓" : ""}</i>${f1 && PIC[l.name] ? `<img class="mpic" src="img/f1/lay-${PIC[l.name]}.webp" alt="">` : ""}<span>${esc(mapName(l.name))}</span></button>`).join("");
     mbox.innerHTML = `<button class="rs-x" type="button" aria-label="Close">✕</button><h2>🗂 Map type</h2>${rows}`;
     mbox.querySelector(".rs-x").onclick = closeMenu;
     mbox.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {

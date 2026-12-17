@@ -254,3 +254,6 @@ html.f1lay body.navmode .navui .navstop { height: 30px !important; padding: 0 12
 html.f1lay body.navmode .navui .navstop i { width: 14px !important; height: 14px !important; border-radius: 3px !important; }
 html.f1lay body.navmode .navui .navstop span { font: 800 20px/1 var(--f1-disp) !important; }
 html.f1lay body.navmode .navui .navstop span::after { font-size: 20px; margin-left: 5px; }
+/* Navigate ☰ → Map type: little map pictures like the track page's picker (Chu 17 Dec) */
+html.f1lay .navmenusheet .mchoice .mpic { width: 64px; height: 42px; object-fit: cover; border-radius: 8px; flex: none; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+html.f1lay .navmenusheet .mchoice > i { width: 22px; flex: none; text-align: center; }
