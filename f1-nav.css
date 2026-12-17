@@ -249,3 +249,8 @@ html.f1lay:root.paper body.navmode:not(.walkguide) .navmenu { bottom: 137px !imp
 html.f1lay:root.paper body.navmode:not(.walkguide) .leaflet-bar.walkbtn { bottom: 137px !important; }
 html.f1lay:root.paper body.navmode:not(.walkguide) .leaflet-bar.rainlock { bottom: 203px !important; }
 html.f1lay:root.paper body.navmode:not(.walkguide) .leaflet-bar.compass { bottom: 311px !important; }  /* End pill: compass down 68 px with + and − (Chu, phone) */
+/* End pill same size as the clock chip (Chu 17 Dec): 30 px tall, 20 px text */
+html.f1lay body.navmode .navui .navstop { height: 30px !important; padding: 0 12px 0 9px !important; gap: 6px; box-shadow: var(--nv-shadow) !important; }
+html.f1lay body.navmode .navui .navstop i { width: 14px !important; height: 14px !important; border-radius: 3px !important; }
+html.f1lay body.navmode .navui .navstop span { font: 800 20px/1 var(--f1-disp) !important; }
+html.f1lay body.navmode .navui .navstop span::after { font-size: 20px; margin-left: 5px; }
