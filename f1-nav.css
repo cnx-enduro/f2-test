@@ -248,3 +248,4 @@ html.f1lay:root.paper body.navmode:not(.walkguide) .leaflet-control-zoom.navzoom
 html.f1lay:root.paper body.navmode:not(.walkguide) .navmenu { bottom: 137px !important; }
 html.f1lay:root.paper body.navmode:not(.walkguide) .leaflet-bar.walkbtn { bottom: 137px !important; }
 html.f1lay:root.paper body.navmode:not(.walkguide) .leaflet-bar.rainlock { bottom: 203px !important; }
+html.f1lay:root.paper body.navmode:not(.walkguide) .leaflet-bar.compass { bottom: 311px !important; }  /* End pill: compass down 68 px with + and − (Chu, phone) */
