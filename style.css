@@ -1225,3 +1225,39 @@ html.paper .ag-btns button.ok { background: #16140f; color: #fbf8f1; }
 .card-news.closed > span { color: #e5484d; font-weight: 600; }
 html.paper .ver { color: var(--muted); }
 html.paper .card-news.closed > span { color: #b42318; }
+/* ⛰ Navigate height strip (Chu 17 Dec): bottom middle, between the left buttons and the right ones */
+.navprof { position: absolute; z-index: 900; left: 64px; right: 66px; bottom: 14px; height: 58px; box-sizing: border-box; padding: 4px 8px 5px;
+  display: flex; flex-direction: column; gap: 2px; background: #fff; color: #16140f; border: 2px solid #16140f; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.25); pointer-events: none; }
+.navprof[hidden] { display: none; }
+.navprof .np-lbl { display: flex; justify-content: space-between; gap: 6px; font: 800 13px/1.1 system-ui, sans-serif; white-space: nowrap; }
+.navprof .np-up { color: #5e574a; font-weight: 700; }
+.navprof .np-box { flex: 1; min-height: 0; display: block; }
+.navprof svg { display: block; width: 100%; height: 100%; }
+.navprof .np-all { fill: #d9e9d2; } .navprof .np-done { fill: #2f7cf6; } .navprof .np-line { fill: none; stroke: #16140f; stroke-width: 1.2; }
+.navprof .np-you { stroke: #d0342c; stroke-width: 2.5; }
+html.night .navprof { background: #1b1916; color: #ece4d4; border-color: #4a4338; }
+html.night .navprof .np-up { color: #a99f8c; } html.night .navprof .np-all { fill: #3a4a36; } html.night .navprof .np-line { stroke: #ece4d4; }
+
+/* 🔒 My tracks (Chu 12/18): private GPX kept on this phone. The add link is deliberately quiet: same size and grey as
+   "Recent updates" right under it (class "section"), no button look, but a 40 px tap area. */
+.addmine { display: block; width: 100%; min-height: 40px; margin: 14px 0 -6px; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; color: var(--muted); }
+.addmine.section { color: var(--muted); }
+html.paper .addmine.section { color: #5e574a; }
+.addmine[hidden] { display: none; }
+#list .myhead { list-style: none; }
+#list .myhead .section { margin: 14px 0 0; }
+.card.mine .onlyhere { font-style: italic; }
+.card.mine .mylock { font-size: 13px; filter: grayscale(1); }
+html.paper #list .card.mine { grid-template-columns: 3px 1fr; }
+html.paper #list .card.mine .swatch { background: #8e24aa !important; }
+.mytools { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.myabout { margin-top: 14px; }
+/* "+ Add my own GPX" sits tight above "Recent updates", one small list (Chu 18 Dec) */
+.addmine { min-height: 0; margin: 14px 0 0; padding: 6px 0 2px; }
+.addmine + .updates > summary.section, .addmine + * .updates > summary.section { margin-top: 0; padding-top: 2px; }
+.addmine::before { content: "+"; display: inline-block; width: calc(.86em + 1px); margin-left: -2px; }
+/* 40 px tap area kept without moving anything: an invisible strip reaching up into the gap above (not down over "Recent updates") */
+.addmine { position: relative; }
+.addmine::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: -16px; }
+/* "Delete from this phone": 2nd tap confirms, shown in red (Chu 18 Dec) */
+#myDelete.armed { background: #b3261e; border-color: #b3261e; color: #fff; }

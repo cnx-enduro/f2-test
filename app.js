@@ -8,6 +8,10 @@
     return;
   }
   const { site, tracks } = data;
+  // 🔒 My tracks (mytracks.js): the rider's own GPX files, kept only on this phone. They join the track list as
+  // t.mine tracks (id "my-…"), so the track page, Navigate, Ride together and the saved map work the same way.
+  const isMine = id => /^my-/.test(id || "");
+  try { for (const t of await CNXMy.all()) { t.category = site.sections[0].id; tracks.push(t); } } catch (e) {}
 
   $("title").textContent = site.title;
   $("restricted").textContent = site.restricted;
@@ -125,9 +129,11 @@
     const s = document.createElement("script");
     s.async = true; s.src = "https://gc.zgo.at/count.js";
     s.dataset.goatcounter = "https://test-site.invalid/count";
+    const count = () => { if (isMine(location.hash.slice(1))) return;  // 🔒 a private track is never counted, not even its id
+      try { window.goatcounter.count({ path: page(), title: title() }); } catch (e) {} };
     s.onload = () => {
-      try { window.goatcounter.count({ path: page(), title: title() }); } catch (e) {}
-      window.addEventListener("hashchange", () => { try { window.goatcounter.count({ path: page(), title: title() }); } catch (e) {} });
+      count();
+      window.addEventListener("hashchange", count);
     };
     document.head.appendChild(s);
   }
@@ -135,7 +141,7 @@
   // what day", the two kept apart). No place, no rider name: only "Navigate: Mae Wang" or "Ride together: Mae Wang". Navigate = the
   // ▶ Navigate button, a fresh start only (a resume after a reload or the ride-back flip isn't a new ride). Ride together
   // = each rider who starts or joins a ride (ride.js). Shows as event rows on test-site.invalid.
-  const countUse = (kind, id) => { if (liveSite) try { const t = tracks.find(x => x.id === id);
+  const countUse = (kind, id) => { if (liveSite && !isMine(id)) try { const t = tracks.find(x => x.id === id);
     window.goatcounter.count({ path: kind + ": " + (t ? t.name : id), title: "Track " + id, event: true }); } catch (e) {} };
   // The total at the very end of the footer, kept quiet: tiny grey text that appears only once the total reaches 100
   // (Chu 11/24: no tiny numbers). GoatCounter refreshes the total every few hours.
@@ -298,8 +304,10 @@
     const x = Math.cos(from.lat * Math.PI / 180) * Math.sin(to.lat * Math.PI / 180) - Math.sin(from.lat * Math.PI / 180) * Math.cos(to.lat * Math.PI / 180) * Math.cos((to.lng - from.lng) * Math.PI / 180);
     return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
   };
+  // 💾 what the saved-map button needs; a private track brings its own list of map pieces (worked out on the phone)
+  const offDesc = t => ({ id: t.id, name: t.name, file: t.file, ...(t.mine ? { mine: true, tiles: t.tiles } : {}) });
   const map = baseMap("map", { satelliteKey: site.satelliteKey, routeBearing, record: true,
-    offlineTrack: () => { try { return current && { id: current.id, name: current.name, file: current.file }; } catch (e) { return null; } }, whereText: ll => {
+    offlineTrack: () => { try { return current && offDesc(current); } catch (e) { return null; } }, offlineLookup: id => { const t = tracks.find(x => x.id === id); return t && offDesc(t); }, whereText: ll => {
     if (!current) return "";
     const n = nearestOnLine(current.line, [ll.lat, ll.lng]);
     const km = kmAlong(current)(n).toFixed(1);
@@ -322,13 +330,18 @@
     // Paper: L1 stays green, L2 deeper blue, with a light paper edge instead of the dark one
     const paper = document.documentElement.classList.contains("paper");
     const night = paper && document.documentElement.classList.contains("night");  // Night look: lifted colours, dark edge
-    if (paper && lv) color = (night ? { L1: "#35c46b", L2: "#5b8dff" } : { L1: "#1e9e4a", L2: "#1446c8" })[lv.l] || color;  // one green: the darker L1 badge green on lines too
+    if (t.mine) color = night ? "#c77dff" : "#8e24aa";  // 🔒 my tracks: their own violet, never a level colour
+    else if (paper && lv) color = (night ? { L1: "#35c46b", L2: "#5b8dff" } : { L1: "#1e9e4a", L2: "#1446c8" })[lv.l] || color;  // one green: the darker L1 badge green on lines too
     // F1 day map: a cream casing (2.5 px each side) and a thin dark-green rim outside it, so the L1 green doesn't sink into the green hills
     const edge = night ? { color: "#0d0c0b", weight: 8 } : paper ? { color: "#fbf3d6", weight: 10 } : { color: "#000", weight: 7 };
     const rim = paper && !night ? 0.6 : 0;
     return { color, edge, rim, edgeOpacity: night ? 0.85 : paper ? 1 : 0.55, overOpacity: night ? 0.85 : paper ? 1 : 0.55 };
   };
-  tracks.forEach((t, i) => {
+  // 🔒 a small white lock instead of a number on my tracks' start pin
+  const LOCK = `<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="#fff"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="#fff" stroke-width="1.8"/></svg>`;
+  const pinLabel = t => t.mine ? LOCK : Number(t.id);
+  const tipName = t => t.mine ? `🔒 ${esc(t.name)}` : `${t.id} · ${esc(t.name)}`;
+  const addLayers = (t, i) => {
     const look = trackLook(t, i);
     t.color = look.color;
     const drawn = roundPts(t.line);  // 〰 rounded bends on every track (Chu 11/28)
@@ -336,15 +349,16 @@
     const casing = L.polyline(drawn, { ...look.edge, opacity: look.edgeOpacity, interactive: false, lineJoin: "round" });
     const line = L.polyline(drawn, { color: t.color, weight: 5, opacity: 0.95, lineJoin: "round" });
     const start = L.marker(t.start, { icon: L.divIcon({ className: "tstart", iconSize: [24, 24], iconAnchor: [12, 12],
-      html: `<span style="background:${t.color}">${Number(t.id)}</span>` }) });
-    line.bindTooltip(`${t.id} · ${esc(t.name)}`, { sticky: true });
+      html: `<span style="background:${t.color}">${pinLabel(t)}</span>` }) });
+    line.bindTooltip(tipName(t), { sticky: true });
     start.bindTooltip(`Start · ${esc(t.name)}`);
     const g = L.featureGroup([outer, casing, line, start]).addTo(all);
     g.on("click", () => go(t.id));
     g.on("mouseover", () => highlight(t.id, true));
     g.on("mouseout", () => highlight(t.id, false));
     layers[t.id] = { g, line, casing, outer, start };
-  });
+  };
+  tracks.forEach(addLayers);
   // town names on the paper map stay off the pins and lines (thinned lines are plenty for this)
   window.cnxAvoid = Object.assign(window.cnxAvoid || {}, { pins: tracks.map(t => [+(t.start.lat ?? t.start[0]), +(t.start.lng ?? t.start[1])]),
     lines: tracks.map(t => t.line.filter((p, i) => i % 8 === 0 || i === t.line.length - 1).map(p => [p[0], p[1]])) });
@@ -374,13 +388,13 @@
       t.color = look.color;
       l.line.setStyle({ color: look.color }); l.casing.setStyle(look.edge); l.outer.setStyle({ opacity: l.casing.options.opacity ? look.rim : 0 });
       const el = l.start.getElement(); if (el && el.firstElementChild) el.firstElementChild.style.background = look.color;
-      l.start.options.icon.options.html = `<span style="background:${look.color}">${Number(t.id)}</span>`;
+      l.start.options.icon.options.html = `<span style="background:${look.color}">${pinLabel(t)}</span>`;
     });
     setSurfaceColors();
     if (surfaceLayer) surfaceLayer.eachLayer(g => g.eachLayer && g.eachLayer(p => { if (p.options.cls) p.setStyle({ color: surfaceColor[p.options.cls] }); }));
     document.querySelectorAll("[data-surf]").forEach(e => { e.style.background = surfaceColor[e.dataset.surf]; });
   });
-  const boundsOf = sec => L.latLngBounds(tracks.filter(t => t.category === sec).flatMap(t => t.line));
+  const boundsOf = sec => L.latLngBounds(tracks.filter(t => t.category === sec && !t.mine).flatMap(t => t.line));
   // A map fitted while its box still has no size zooms all the way in; wait for layout first.
   let fitTimer = null;
   const fitTo = (bounds, pad) => {
@@ -485,6 +499,22 @@
         <span class="card-news" data-news="${t.id}" hidden></span>
       </span>
     </button></li>`;
+  // 🔒 My tracks: under the last public track, same card look, a lock and "Only on this phone" instead of a level
+  const myCard = t => `
+    <li><button class="card mine" data-id="${t.id}">
+      <span class="swatch" style="background:${t.color}"></span>
+      <span>
+        <h3><span class="num mylock" aria-hidden="true"><svg viewBox="0 0 24 28"><path d="M7 13V8.5a5 5 0 0 1 10 0V13" fill="none" stroke="currentColor" stroke-width="3.4"/><rect x="2.5" y="12" width="19" height="15" rx="3.5" fill="currentColor"/><circle cx="12" cy="18.6" r="2.4" fill="#fbf3d6"/></svg></span>${esc(t.name)}</h3>${thumb(t)}
+        <span class="stats">
+          <span class="onlyhere">Only on this phone</span>
+          ${stat("", t.km + " km")}
+          <span class="nohours"></span>
+          ${stat("↑ ≈", t.climb != null ? t.climb + " m" : null)}
+          ${stat("", t.loop ? "Loop" : "One way")}
+        </span>
+      </span>
+    </button></li>`;
+  const myList = () => { const m = tracks.filter(t => t.mine); return m.length ? `<li class="myhead"><h2 class="section">My tracks</h2></li>` + m.map(myCard).join("") : ""; };
   // Switch the page to one section: header, menu, intro, rules, list, updates and which tracks are on the map.
   function setSection(id) {
     if (section === id) return;
@@ -511,7 +541,8 @@
 
     const others = sections.filter(s => s.id !== id && s.id !== main.id && tracks.some(t => t.category === s.id));
     setTimeout(() => { try { cardNews(); } catch (e) {} }, 0);  // newest rider's report on each card
-    $("list").innerHTML = tracks.filter(t => t.category === id).map(card).join("") +
+    $("addMine").hidden = !isMain;
+    $("list").innerHTML = tracks.filter(t => t.category === id && !t.mine).map(card).join("") + (isMain ? myList() : "") +
       (isMain ? others.map(s => `
         <li><a class="card seclink" href="#${s.id}">
           <span class="swatch"></span>
@@ -595,7 +626,7 @@
       pieces.setTooltipContent(`km ${km.toFixed(1)} · ${surfaceLabel[best.cls]}` +
         (laterite ? `<br>Laterite, slippery when wet` : "") + labels);
     });
-    surfaceTip = () => { line.bindTooltip(`${t.id} · ${esc(t.name)}`, { sticky: true }); surfaceTip = null; };
+    surfaceTip = () => { line.bindTooltip(tipName(t), { sticky: true }); surfaceTip = null; };
   };
   let surfaceLayer = null;
   // Points of interest saved in the GPX (parking, viewpoints, temples): pins on the track page only.
@@ -741,7 +772,7 @@
     const o = { map, t: nt, kmOf: kmAlong(nt), length: field(t, "length"), youAt, restore, beep, say: sayVoice, sayArrival, onMenu: openMenu, onNavBtn: navChoice,
       onExit: () => {
         const nk = nav && nav.info ? nav.info().km : null;  // where the rider stopped (km on the track, its own direction)
-        endTrack = navTrack ? { id: navTrack.id, name: navTrack.name, km: nk == null ? null : navBack ? Math.max(0, navTrack.km - nk) : nk, at: Date.now() } : null;
+        endTrack = navTrack && !navTrack.mine ? { id: navTrack.id, name: navTrack.name, km: nk == null ? null : navBack ? Math.max(0, navTrack.km - nk) : nk, at: Date.now() } : null;
         if (homeStore.get()) homeLiveEnd(map.cnxRecord && map.cnxRecord.line ? map.cnxRecord.line() : []);
         nav = null; navTrack = null; navBack = false; wrap.style.height = ""; nightNav(); showTrack(t); backBar(); navSound(false); cnxAwake.off("nav");
         if (map.cnxRecord) map.cnxRecord.endAuto(); } };  // ■ Stop Navigate also stops the recording → save box
@@ -1016,7 +1047,7 @@
     const t = current;
     mbox.innerHTML = `<button class="rs-x" type="button" aria-label="Close">✕</button><h2>☰ Menu</h2>
       <button class="mrow" data-m="page" type="button"><i>⬅</i><span>Back to track page<small>Navigate keeps running</small></span></button>
-      ${nav ? `<button class="mrow" data-m="rep" type="button"><i>📝</i><span>Report a change<small>sign, closed trail, paved… Navigate keeps running</small></span></button>` : ""}
+      ${nav && !(t && t.mine) ? `<button class="mrow" data-m="rep" type="button"><i>📝</i><span>Report a change<small>sign, closed trail, paved… Navigate keeps running</small></span></button>` : ""}
       ${nav && HOME_LIVE ? `<button class="mrow" data-m="home" type="button"><i>🏠</i><span>${homeStore.get() ? "Home is following" : "Send home a live link"}<small>${homeStore.get() ? "send the link again, or stop sharing" : "family see where you are until you stop NAV"}</small></span></button>` : ""}
       <button class="mrow" data-m="map" type="button"><i>🗂</i><span>Map type<small>${esc(mapTypeNow())}</small></span></button>
       <button class="mrow" data-m="gpx" type="button"><i>📤</i><span>Share GPX</span></button>
@@ -1039,14 +1070,14 @@
       const rec = map.cnxRecord && map.cnxRecord.gpx();
       mbox.innerHTML = `<button class="rs-x" type="button" aria-label="Close">✕</button><h2>📤 Share GPX</h2>
         <button class="rs-b s mchoice" data-g="rec" type="button" ${rec ? "" : "disabled"}><i>⏺</i><span>My ride so far<small>${rec ? "recording keeps going" : "nothing recorded yet: tap ⏺ on the map"}</small></span></button>
-        ${t ? `<button class="rs-b s mchoice" data-g="trk" type="button"><i>🛤</i><span>This track (${esc(t.id)})<small>for a friend to load</small></span></button>` : ""}
+        ${t ? `<button class="rs-b s mchoice" data-g="trk" type="button"><i>🛤</i><span>This track (${t.mine ? "🔒" : esc(t.id)})<small>for a friend to load</small></span></button>` : ""}
         <button class="rs-b s mchoice" data-g="file" type="button"><i>📂</i><span>From my phone<small>pick any GPX file</small></span></button>
         <p class="rs-small">Then: WhatsApp · Messenger · LINE · AirDrop · Files</p>`;
       mbox.querySelector(".rs-x").onclick = closeMenu;
       const r = mbox.querySelector("[data-g=rec]"); if (r && rec) r.onclick = () => { closeMenu(); shareFile(new Blob([rec.text], { type: "application/gpx+xml" }), rec.file); };
       const k = mbox.querySelector("[data-g=trk]"); if (k) k.onclick = async () => {
         closeMenu();
-        try { const b = await (await fetch(`gpx/${encodeURIComponent(t.file)}`)).blob(); shareFile(b, t.file); } catch (e) { cnxToast("Couldn't open the track file", 4000); }
+        try { const b = t.mine ? new Blob([await CNXMy.gpx(t.id)], { type: "application/gpx+xml" }) : await (await fetch(`gpx/${encodeURIComponent(t.file)}`)).blob(); shareFile(b, t.file); } catch (e) { cnxToast("Couldn't open the track file", 4000); }
       };
       mbox.querySelector("[data-g=file]").onclick = () => { closeMenu(); gpxIn.value = ""; gpxIn.click(); };
     };
@@ -1055,6 +1086,7 @@
   // 📷 Camera: the photo goes straight into this track's report, the spot marked where you're standing.
   camIn.onchange = () => {
     const f = camIn.files && camIn.files[0], t = current; if (!f || !t) return;
+    if (t.mine) return cnxToast("Reports are for the site's tracks", 3000);
     if (nav) return navReport(f);  // while riding: the report sheet over Navigate, photo already in it
     pauseNav(); showTrack(t);
     setTimeout(() => {
@@ -1074,6 +1106,7 @@
   function navReport(photo) {
     closeMenu();
     const t = navTrack || current; if (!t) return;
+    if (t.mine) return cnxToast("Reports are for the site's tracks<small>Your own tracks stay on this phone</small>", 3500);
     if (repSheet) repSheet.remove();
     let name = ""; try { name = localStorage.getItem("cnx-repname") || ""; } catch (e) {}
     const s = repSheet = document.createElement("div"); s.className = "navrep"; s.setAttribute("role", "dialog"); s.setAttribute("aria-label", "Report a change");
@@ -1227,7 +1260,7 @@
     const h = latest(t);
     const legalIdx = t.fields.findIndex(f => f[0].toLowerCase() === "legal");
     const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${t.start[0]},${t.start[1]}`;
-    $("detail").innerHTML = `
+    $("detail").innerHTML = t.mine ? myDetail(t, gmaps) : `
       <button class="back" id="back">← All ${t.category === main.id ? "" : esc(sectionOf(t.category).title) + " "}tracks</button>
       <div class="detail-head">
         <div class="muted small">${t.category !== sections[0].id ? esc(sectionOf(t.category).title) + " · " : ""}Track ${t.id} · ${level(t, true) || `${dots(t.difficulty)} ${t.difficulty ? t.difficulty + "/5" : ""}`}</div>
@@ -1290,7 +1323,8 @@
     $("overview").hidden = true;
     $("detail").hidden = false;
     $("back").onclick = () => go(sectionHash(t.category));
-    tnShow(t, tnFresh(tnCache(t.id))); tnLoad(t.id).then(l => tnShow(t, l));  // 📝 riders' reports
+    if (!t.mine) { tnShow(t, tnFresh(tnCache(t.id))); tnLoad(t.id).then(l => tnShow(t, l)); }  // 📝 riders' reports (never asked for a private track)
+    if (t.mine) myTools(t);
     if ($("navGo")) $("navGo").onclick = () => { if (!nav) countUse("Navigate", t.id); startNav(t); };
     if ($("rideGo")) $("rideGo").onclick = () => ride && ride.open();
     if ($("sendForm")) setupSendForm(t);
@@ -1314,6 +1348,79 @@
     }
     fitTo(L.latLngBounds(t.line), 30);
   }
+
+  // 🔒 A private track's page: like a public one, minus notes, warnings, level, surface, history and reports.
+  const myDetail = (t, gmaps) => `
+      <button class="back" id="back">← All tracks</button>
+      <div class="detail-head">
+        <div class="muted small">🔒 Only on this phone</div>
+        <h2>${esc(t.name)}</h2>
+      </div>
+      <div class="actions">
+        ${CNX_BETA ? `<button class="btn navgo" id="navGo" type="button">▶ Navigate</button><button class="btn ridego" id="rideGo" type="button">👥 Ride together</button>` : ""}
+        <a class="btn primary dirgo" href="${gmaps}" target="_blank" rel="noopener">${GMAPS_PIN}Directions to start</a>
+        <button class="btn" id="myGpx" type="button">Share GPX</button>
+      </div>
+      <div class="facts">
+        <div class="fact"><span>Distance</span><b>${t.km} km</b></div>
+        <div class="fact"><span>Climbing (est.)</span><b>${t.climb != null ? "≈" + t.climb + " m" : "—"}</b></div>
+        <div class="fact"><span>Highest</span><b>${t.maxEle != null ? t.maxEle + " m" : "—"}</b></div>
+        <div class="fact"><span>Route</span><b>${t.loop ? "Loop" : "One way"}</b></div>
+      </div>
+      ${t.pois.length ? `<h2 class="section">Stops</h2><ul class="pois">${t.pois.map((p, i) => `
+        <li><button class="poirow" data-i="${i}"><i class="poi ${p.kind}">${POI_GLYPH[p.kind] || "★"}</i>${esc(p.name)} <span class="muted">km ${p.km}</span></button></li>`).join("")}</ul>` : ""}
+      <p class="muted small myabout">Your own GPX (${esc(t.file)}), kept only in this browser on this phone. It's not on the site and is never sent anywhere.
+        Clearing the browser's data deletes it.${t.profile.length ? "" : " This file has no heights, so there's no climb or height chart."}</p>
+      <p class="muted small">👥 Ride together: friends see you on the map. To see this track too, they add the same GPX file on their phone.</p>
+      <div class="mytools"><button class="btn" id="myRename" type="button">Rename</button><button class="btn" id="myDelete" type="button">Delete from this phone</button></div>`;
+  function myTools(t) {
+    $("myGpx").onclick = async () => { const g = await CNXMy.gpx(t.id).catch(() => null); if (g) shareFile(new Blob([g], { type: "application/gpx+xml" }), t.file); };
+    $("myRename").onclick = async () => {
+      const n = (prompt("New name for this track", t.name) || "").trim(); if (!n || n === t.name) return;
+      await CNXMy.rename(t.id, n).catch(() => {}); t.name = n.slice(0, 80);
+      layers[t.id].line.setTooltipContent(tipName(t)); section = null; showTrack(t);
+    };
+    $("myDelete").onclick = async () => {
+      // Two taps, no pop-up box (some app/browser views never show confirm boxes): 1st tap arms, 2nd tap deletes.
+      const b = $("myDelete");
+      if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Tap again to delete"; clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("armed"); b.textContent = "Delete from this phone"; }, 4000); return; }
+      clearTimeout(b._t);
+      await CNXMy.remove(t.id).catch(() => {});
+      all.removeLayer(layers[t.id].g); delete layers[t.id];
+      tracks.splice(tracks.indexOf(t), 1); section = null; go("");
+      cnxToast("Deleted from this phone", 2500);
+    };
+  }
+  // + Add my own GPX: several files at once; each becomes a card under "My tracks". Read and saved on the phone only.
+  const myIn = document.createElement("input");
+  myIn.type = "file"; myIn.multiple = true; myIn.accept = ".gpx,application/gpx+xml,application/octet-stream,text/xml"; myIn.className = "vh-file"; myIn.setAttribute("aria-hidden", "true"); myIn.tabIndex = -1;
+  document.body.appendChild(myIn);
+  $("addMine").onclick = () => { myIn.value = ""; myIn.click(); };
+  myIn.onchange = () => importGpx([...(myIn.files || [])]);
+  async function importGpx(files) {
+    if (!files.length) return;
+    const added = [], bad = []; let dups = 0;
+    cnxToast("Adding…", 1500);
+    for (const f of files) {
+      try {
+        const { track: t, dup } = await CNXMy.add(f);
+        if (dup) { dups++; added.push(tracks.find(x => x.id === t.id) || t); continue; }
+        t.category = main.id; tracks.push(t); addLayers(t, tracks.length - 1); added.push(t);
+      } catch (e) { bad.push(e.message || String(e)); }
+    }
+    section = null;
+    if (added.length === 1 && !bad.length) go(added[0].id);
+    else { if (current) go(""); else setSection(main.id); }
+    if (bad.length) cnxToast(`⚠ Couldn't add ${bad.length} file${bad.length > 1 ? "s" : ""}<small>${esc(bad[0])}</small>`, 6000);
+    else if (dups && dups === added.length) cnxToast(dups > 1 ? "Already in My tracks" : "Already in My tracks: opened it", 3000);
+    else if (added.length > 1) cnxToast(`✓ ${added.length - dups} track${added.length - dups > 1 ? "s" : ""} added<small>Only on this phone</small>`, 3500);
+    else if (added.length) cnxToast("✓ Added<small>Only on this phone</small>", 2500);
+  }
+  // The Android app (later) can hand a shared .gpx to the page: window.cnxImportGpx(fileName, gpxText)
+  window.cnxImportGpx = (name, text) => importGpx([new File([text], name || "shared.gpx", { type: "application/gpx+xml" })]);
+  // Turn alerts for tracks added with no signal: worked out once the signal is back
+  const fillTurns = () => CNXMy.fillTurns((id, turns) => { const t = tracks.find(x => x.id === id); if (t) t.turns = turns; }).catch(() => {});
+  setTimeout(fillTurns, 3000); window.addEventListener("online", fillTurns);
 
   // ---------- rider updates → emailed to Pavel by the Google Apps Script in apps-script/ ----------
 
@@ -1562,6 +1669,7 @@
     pauseNav();
     const id = location.hash.slice(1);
     const t = tracks.find(t => t.id === id);
+    if (!t && isMine(id)) cnxToast("🔒 This is a private track<small>It's only on the phone that added it. Ask for the GPX file, then add it under the track list.</small>", 7000);
     if (t) showTrack(t);
     // an unknown or empty section (old #adventure links) falls back to the main page
     else showOverview(tracks.some(t => t.category === id) ? id : main.id);

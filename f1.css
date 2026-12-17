@@ -1147,3 +1147,12 @@ html.f1lay:root.paper body.walking:not(.walkguide):not(.navmode) .findbike:not(.
 html.f1lay:root.paper body.walking:not(.walkguide):not(.navmode) .findbike:not(.on) > svg { display: none !important; }
 html.f1lay:root.paper body.walking:not(.walkguide):not(.navmode) .findbike:not(.on)::before { content: ""; flex: none; width: 74px; height: 45px; background: url("img/f1/walk/fbbike.webp") center / contain no-repeat; }
 html.f1lay:root.paper body.walking:not(.walkguide):not(.navmode) .findbike:not(.on) span { color: #fbf3d6 !important; }
+/* F2 My tracks card (Chu 12/18): same card as a public track; a violet lock the size of the track number in the number slot,
+   the map thumb, stats in the public order (an empty time slot keeps the pin/clock icons on km/time), a thin violet edge */
+html:root.paper #list .card.mine { box-shadow: inset 4px 0 0 #8e24aa, 0 3px 0 #cdbf8e, 0 6px 14px rgba(19,61,36,.1); }
+html:root.paper #list .card.mine .num.mylock { display: block; top: 4px; width: 60px; height: 44px; font-size: 0; filter: none !important; color: #8e24aa !important; }
+html:root.paper #list .card.mine .num.mylock svg { display: block; width: 42px; height: 49px; margin: -2px 0 0 3px; }
+html:root.paper #list .card.mine .stats > .nohours { display: none !important; }
+html:root.paper #list .card.mine .stats .onlyhere { font-style: normal; font-weight: 800; color: #8e24aa; }
+/* F2 (Chu 12/18): tighter letter-spacing on the three small headings under the track list (was .3em); "+" over ▶ unchanged */
+html:root.paper :is(#list .myhead .section, .addmine.section, .updates > summary.section) { letter-spacing: .1em; }

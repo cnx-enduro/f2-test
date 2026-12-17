@@ -140,7 +140,7 @@ function baseMap(el, opts = {}) {
   L.control.scale({ imperial: false }).addTo(map);
   if (opts.locate !== false) addLocate(map, opts.whereText, turns ? opts.routeBearing : null);
   if (opts.locate !== false) addRainLock(map);
-  if (opts.offlineTrack) addOffline(map, { bases, layersCtl, track: opts.offlineTrack });  // sits above the lock
+  if (opts.offlineTrack) addOffline(map, { bases, layersCtl, track: opts.offlineTrack, lookup: opts.offlineLookup });  // sits above the lock
   if (opts.record && opts.locate !== false && CNX_BETA) addRecord(map);  // above the saved-map button
   if (opts.record && opts.locate !== false && typeof addWalk === "function") addWalk(map);  // 🚶 above ⏺
   return map;
@@ -762,7 +762,7 @@ function addOffline(map, o) {
   map.on("whererefresh", refresh);  // a track opened, or back to the list
   const shellUrls = t => {
     const u = ["./", "data/tracks.json", "offline/tracks.json", "areas/doi-suthep-pui.geojson", "areas/water.geojson", "vendor/protomaps-leaflet.js",
-      "vendor/images/layers.png", "vendor/images/layers-2x.png", `gpx/${t.file}`, ...(t.side ? [`offline/side/${t.id}.json`] : []),
+      "vendor/images/layers.png", "vendor/images/layers-2x.png", ...(t.mine ? [] : [`gpx/${t.file}`]), ...(t.side ? [`offline/side/${t.id}.json`] : []),
       ...CNX_VOICE_KEYS.map(k => `audio/voice/${k}.mp3`), "audio/awake.mp4",  // 🗣 voice works with no signal
       "f1map.js", ...[1, 2, 3, 4, 5].map(i => `img/f1/map/tex${i}.webp`)];  // 🗺 the paper-hills map
     document.querySelectorAll("script[src], link[rel=stylesheet][href]").forEach(e => u.push(e.getAttribute("src") || e.getAttribute("href")));
@@ -775,11 +775,16 @@ function addOffline(map, o) {
     busy = true; show("busy", "Saving…");
     try {
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-      const idx = await getIndex(), list = (idx.tracks[t.id] || {}).tiles || [];
-      if (!list.length) throw new Error("no map for this track");
+      const idx = await getIndex();
+      // 🔒 a private track (My tracks): the pieces it needs that this site has (they're cut around the public tracks)
+      const have = t.mine ? new Set(Object.values(idx.tracks).flatMap(x => x.tiles)) : null;
+      const list = t.mine ? t.tiles.filter(k => have.has(k)) : (idx.tracks[t.id] || {}).tiles || [];
+      const near = t.mine ? t.tiles.filter(k => k.startsWith("15/")) : [];
+      const cover = t.mine && near.length ? Math.round(near.filter(k => have.has(k)).length / near.length * 100) : 100;
+      if (!list.length) { if (t.mine) { busy = false; await refresh(); say("No saved map here yet: this site's offline map only covers the area of its own tracks", 7000); return "failed"; } throw new Error("no map for this track"); }
       const shell = await caches.open(OFFLINE_SHELL), tiles = await caches.open(OFFLINE_TILES);
       const jobs = [...shellUrls(t).map(u => [shell, u]), ...list.map(k => [tiles, `offline/tiles/${k}.mvt`]),
-        ...(idx.tracks[t.id].elev || []).map(k => [tiles, `offline/elev/${k}.webp`])];  // hill heights for the paper-hills map
+        ...((idx.tracks[t.id] || {}).elev || []).map(k => [tiles, `offline/elev/${k}.webp`])];  // hill heights for the paper-hills map
       let done = 0, next = 0;
       const worker = async () => {
         while (next < jobs.length) {
@@ -792,9 +797,9 @@ function addOffline(map, o) {
         }
       };
       await Promise.all(Array.from({ length: 6 }, worker));
-      await tiles.put(marker(t.id), new Response(JSON.stringify({ made: idx.made, tiles: list.length, bytes: idx.tracks[t.id].bytes })));
+      await tiles.put(marker(t.id), new Response(JSON.stringify({ made: idx.made, tiles: list.length, ...(t.mine ? { list } : { bytes: idx.tracks[t.id].bytes }) })));
       busy = false; await refresh();
-      say(`Saved ✓ ${t.name} works with no signal`, 5000);
+      say(cover < 95 ? `Saved ✓ The offline map covers about ${cover}% of ${t.name}` : `Saved ✓ ${t.name} works with no signal`, cover < 95 ? 7000 : 5000);
       return "done";
     } catch (e) {
       busy = false; await refresh();
@@ -804,12 +809,15 @@ function addOffline(map, o) {
   };
   const remove = async t => {
     const tiles = await caches.open(OFFLINE_TILES), idx = await getIndex().catch(() => null);
+    const mineRec = t.mine ? await savedRec(t.id).catch(() => null) : null;
     await tiles.delete(marker(t.id));
     if (idx) {
-      // keep pieces another saved track still uses
+      // keep pieces another saved track still uses (public ones from the index, private ones from their own record)
       const keep = new Set();
       for (const id of Object.keys(idx.tracks)) if (id !== t.id && (await tiles.match(marker(id)))) idx.tracks[id].tiles.forEach(k => keep.add(k));
-      await Promise.all((idx.tracks[t.id] || { tiles: [] }).tiles.filter(k => !keep.has(k)).map(k => tiles.delete(`offline/tiles/${k}.mvt`)));
+      for (const req of await tiles.keys()) if (/\/offline\/saved\/my-/.test(req.url)) { const r = await (await tiles.match(req)).json().catch(() => ({})); (r.list || []).forEach(k => keep.add(k)); }
+      const mineList = (mineRec && mineRec.list) || [];
+      await Promise.all((t.mine ? mineList : (idx.tracks[t.id] || { tiles: [] }).tiles).filter(k => !keep.has(k)).map(k => tiles.delete(`offline/tiles/${k}.mvt`)));
       const keepE = new Set();
       for (const id of Object.keys(idx.tracks)) if (id !== t.id && (await tiles.match(marker(id)))) (idx.tracks[id].elev || []).forEach(k => keepE.add(k));
       await Promise.all(((idx.tracks[t.id] || {}).elev || []).filter(k => !keepE.has(k)).map(k => tiles.delete(`offline/elev/${k}.webp`)));
@@ -820,6 +828,7 @@ function addOffline(map, o) {
   // "saved" (it already was), "done" (just saved), "nosignal" or "failed".
   map.cnxOffline = {
     ensure: async t => {
+      if (o.lookup) t = o.lookup(t.id) || t;  // 🔒 a private track: its own list of map pieces
       if (await savedRec(t.id).catch(() => null)) return "saved";
       if (navigator.onLine === false) return "nosignal";
       return save(t);

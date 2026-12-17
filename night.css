@@ -338,6 +338,9 @@ html.paper.night:not(.f1lay) .ag-btns button { font-family: "Iowan Old Style", "
 html.paper.night:not(.f1lay) .ag-btns button.ok { background: #ece4d4; color: #1b1916}
 html.paper.night:not(.f1lay) .ver { color: var(--muted)}
 html.paper.night:not(.f1lay) .card-news.closed > span { color: #b42318}
+html.paper.night:not(.f1lay) .addmine.section { color: #a99f8c}
+html.paper.night:not(.f1lay) #list .card.mine { grid-template-columns: 3px 1fr}
+html.paper.night:not(.f1lay) #list .card.mine .swatch { background: #8e24aa !important}
 
 /* ---- Night only (not from Paper) ---- */
 /* the dark map itself: for every look, F2 included (Chu 16 Dec: "F2 look, keep dark map") */

@@ -26,9 +26,9 @@
   if (localStorage.getItem("cnx-layout") !== "old") document.documentElement.classList.add("f1lay");
   } catch (e) {} })();
 </script>
-<link rel="stylesheet" href="style.css?v=4ac2e3d2">
-<link rel="stylesheet" href="night.css?v=62a6ad45">
-<link rel="stylesheet" href="f1.css?v=7c3c3c9a">
+<link rel="stylesheet" href="style.css?v=033ff658">
+<link rel="stylesheet" href="night.css?v=db8b26f2">
+<link rel="stylesheet" href="f1.css?v=0a68f9c8">
 <link rel="stylesheet" href="f1-sos.css?v=929ba3b2">
 <link rel="stylesheet" href="f1-nav.css?v=c4c7f670">
 <link rel="stylesheet" href="f1-ride.css?v=aba27758">
@@ -83,6 +83,8 @@
       <div id="levelsBox" hidden></div>  <!-- difficulty levels, right above the tracks (Chu 11/19) -->
       <h2 class="section" id="listHead">Tracks</h2>
       <ol id="list" class="list"></ol>
+      <!-- 🔒 My tracks (Chu 12/18): deliberately quiet, same look as "Recent updates" below; private GPX stays on this phone -->
+      <button type="button" class="section addmine" id="addMine" hidden>Add my own GPX</button>
       <details class="updates" id="changesHead"><summary class="section">Recent updates</summary>
         <ul id="changes" class="changes"></ul>
       </details>
@@ -107,11 +109,12 @@
 
 <script src="vendor/leaflet.min.js"></script>
 <script src="vendor/leaflet-rotate.js"></script>
-<script src="common.js?v=6823e12f"></script>
+<script src="common.js?v=93fdbca3"></script>
+<script src="mytracks.js?v=9ae9c2a7"></script>
 <script src="nav.js?v=3c39a11d"></script>
 <script src="firebase-config.js?v=6fb37bcf"></script>
 <script src="ride.js?v=a1b9d073"></script>
 <script src="sos.js?v=2ef6325b"></script>
-<script src="app.js?v=92f59d55"></script>
+<script src="app.js?v=a30514f3"></script>
 <div style="position:fixed;left:6px;bottom:6px;z-index:99999;background:#d0342c;color:#fff;font:700 11px system-ui;padding:3px 7px;border-radius:6px;pointer-events:none">TEST SITE</div></body>
 </html>
