@@ -227,7 +227,24 @@ html.f1lay body.navmode .navmini .np-lbl b { font: inherit !important; color: in
 html.f1lay body.navmode .navmini .np-alt { display: none; }
 html.f1lay body.navmode .navmini .np-box { display: block; height: 34px; border-radius: 7px; overflow: hidden; background: #fdf7dc; box-shadow: inset 0 1px 2px rgba(0,0,0,.15); }
 html.f1lay body.navmode .navmini .np-box svg { display: block; width: 100%; height: 100%; }
-.navui .np-all { fill: #c9dca0; } .navui .np-done { fill: #2f8a3e; } .navui .np-line { fill: none; stroke: #103819; stroke-width: 1.3; }
-.navui .np-you { stroke: #e8742a; stroke-width: 3; }
+/* Chu 17 Dec (GPT "Pin" picture, no pin): ridden part solid dark green, the way ahead hatched, no position line */
+.navui .np-bg { fill: none; } .navui .np-all { stroke: none; } .navui .np-hbg { fill: #f6efd2; } .navui .np-hl { fill: #98b27f; } .navui .np-done { fill: #1f5a2c; } .navui .np-line { fill: none; stroke: #1f5a2c; stroke-width: 2; }
+.navui .np-you { display: none; }
 html.f1lay:root.paper body.navmode .nm-row .np-box svg { display: block !important; }
 html.f1lay:root.paper body.navmode .leaflet-container:has(.navui.hasprof) .leaflet-bottom.leaflet-right > .leaflet-control-attribution { bottom: 44px !important; }
+/* ■ End pill (Chu 17 Dec): End is a small dark-green pill under the clock chip, not the big bar at the bottom.
+   Same button (.navstop), same End menu after the tap. The bottom card and the map buttons move down 68 px into the freed space. */
+html.f1lay body.navmode .navui .navstop { position: absolute !important; z-index: 950; left: 8px !important; right: auto !important; bottom: auto !important; top: 154px !important; width: auto !important; max-width: none !important;
+  height: 40px !important; min-height: 0 !important; padding: 0 14px 0 12px !important; border-radius: 20px !important; display: flex !important; align-items: center; gap: 9px;
+  background: #1f5a2c !important; box-shadow: 0 3px 0 rgba(20,40,15,.35), 0 4px 8px rgba(0,0,0,.2) !important; }
+html.f1lay body.navmode .navui .navstop i { display: block !important; width: 17px !important; height: 17px !important; border-radius: 4px !important; background: #f6e7b8 !important; }
+html.f1lay body.navmode .navui .navstop span { font: 900 19px/1 var(--f1-disp) !important; letter-spacing: 0 !important; color: #fff6dd !important; }
+html.f1lay body.navmode .navui .navstop span::after { content: "›"; font-weight: 400; font-size: 22px; margin-left: 7px; }
+html.f1lay body.navmode .navui:has(.navoff:not([hidden]) .no-lbl) .navstop { top: 214px !important; }
+html.f1lay body.navmode .navui:has(.navahead .na.turn) .navstop { top: 167px !important; }
+html.f1lay body.navmode .navui:has(.navahead:empty):has(.navoff[hidden]) .navstop { top: 46px !important; }
+html.f1lay body.navmode .navmini { bottom: 12px !important; }
+html.f1lay:root.paper body.navmode:not(.walkguide) .leaflet-control-zoom.navzoom { bottom: 175px !important; }
+html.f1lay:root.paper body.navmode:not(.walkguide) .navmenu { bottom: 137px !important; }
+html.f1lay:root.paper body.navmode:not(.walkguide) .leaflet-bar.walkbtn { bottom: 137px !important; }
+html.f1lay:root.paper body.navmode:not(.walkguide) .leaflet-bar.rainlock { bottom: 203px !important; }
