@@ -811,7 +811,10 @@
   const mapLayers = () => ((map.cnxLayersCtl && map.cnxLayersCtl._layers) || []).filter(l => !l.overlay);
   const mapTypeNow = () => { const on = mapLayers().find(l => map.hasLayer(l.layer)); return on ? on.name : ""; };
   function mapTypes() {
-    const rows = mapLayers().map((l, k) => `<button class="rs-b s mchoice" data-k="${k}" type="button"><i>${map.hasLayer(l.layer) ? "✓" : ""}</i><span>${esc(l.name)}</span></button>`).join("");
+    // F2 (Chu 17 Dec): only Paper hills, Streets, Satellite here. Topo and the saved offline map stay on the map
+    // (no signal still switches to the saved map by itself); one of them shows here only while it's the one in use.
+    const keep = l => !document.documentElement.classList.contains("f1lay") || !/^(Topo|Saved map)/.test(l.name) || map.hasLayer(l.layer);
+    const rows = mapLayers().map((l, k) => keep(l) ? `<button class="rs-b s mchoice" data-k="${k}" type="button"><i>${map.hasLayer(l.layer) ? "✓" : ""}</i><span>${esc(l.name)}</span></button>` : "").join("");
     mbox.innerHTML = `<button class="rs-x" type="button" aria-label="Close">✕</button><h2>🗂 Map type</h2>${rows}`;
     mbox.querySelector(".rs-x").onclick = closeMenu;
     mbox.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
