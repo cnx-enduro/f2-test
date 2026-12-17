@@ -227,8 +227,8 @@ html.f1lay body.navmode .navmini .np-lbl b { font: inherit !important; color: in
 html.f1lay body.navmode .navmini .np-alt { display: none; }
 html.f1lay body.navmode .navmini .np-box { display: block; height: 34px; border-radius: 7px; overflow: hidden; background: #fdf7dc; box-shadow: inset 0 1px 2px rgba(0,0,0,.15); }
 html.f1lay body.navmode .navmini .np-box svg { display: block; width: 100%; height: 100%; }
-/* Chu 17 Dec (GPT "Pin" picture, no pin): ridden part solid dark green, the way ahead hatched, no position line */
-.navui .np-bg { fill: none; } .navui .np-all { stroke: none; } .navui .np-hbg { fill: #f6efd2; } .navui .np-hl { fill: #98b27f; } .navui .np-done { fill: #1f5a2c; } .navui .np-line { fill: none; stroke: #1f5a2c; stroke-width: 2; }
+/* Chu 17 Dec (GPT "Pin" picture, no pin): ridden part solid dark green, no position line; way ahead = layered greens (paper hills) */
+.navui .np-bg { fill: none; } .navui .np-all { fill: #9dcb6b; stroke: none; } .navui .np-mid { fill: #7fb555; } .navui .np-low { fill: #66a043; } .navui .np-done { fill: #1f5a2c; } .navui .np-line { fill: none; stroke: #2f6b2a; stroke-width: 2; }
 .navui .np-you { display: none; }
 html.f1lay:root.paper body.navmode .nm-row .np-box svg { display: block !important; }
 html.f1lay:root.paper body.navmode .leaflet-container:has(.navui.hasprof) .leaflet-bottom.leaflet-right > .leaflet-control-attribution { bottom: 44px !important; }
