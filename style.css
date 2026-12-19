@@ -221,6 +221,7 @@ select, input[type=file] { font: inherit; color: var(--text); background: var(--
   background: #f5a524; color: #111; border: 2px solid #000; font: 700 12px/1 system-ui, sans-serif; box-sizing: border-box; }
 .poi.parking { background: #2f7cf6; color: #fff; border-radius: 5px; }
 .poi.water { background: #1e9bd7; color: #fff; font-size: 17px; }
+.poi.dust { background: #a8763e; font-size: 14px; }  /* 💨 dusty stretch (track 06) */
 .pois { list-style: none; padding: 0; margin: 0 0 8px; }
 .poirow { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: 0; color: inherit; font: inherit;
   padding: 5px 0; cursor: pointer; text-align: left; }
@@ -443,6 +444,7 @@ body.navmode #profile { display: none; }
 .na { display: flex; align-items: center; gap: 7px; padding: 5px 10px 5px 6px; border-radius: 12px; background: rgba(12,14,18,.92); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.5); width: max-content; }
 .na > i { width: 30px; height: 30px; border-radius: 50%; background: #f5a524; color: #111; font: 700 18px/30px system-ui; text-align: center; font-style: normal; flex: none; }
 .na.water > i { background: #1e9bd7; color: #fff; font-size: 20px; }
+.na.dust > i { background: #a8763e; font-size: 18px; }
 .na > span { display: flex; flex-direction: column; line-height: 1.1; } .na b { font-size: 18px; } .na small { font-size: 11px; color: #8a93a0; max-width: 200px; }
 .na.laterite { border: 2px solid #d32f2f; } .na.laterite svg { flex: none; }
 .navpin { width: 26px; height: 26px; border-radius: 50%; background: #f5a524; color: #111; font: 700 16px/26px system-ui; text-align: center; border: 2px solid #fff; animation: navpp 1.4s infinite; }
@@ -1261,3 +1263,16 @@ html.paper #list .card.mine .swatch { background: #8e24aa !important; }
 .addmine::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: -16px; }
 /* "Delete from this phone": 2nd tap confirms, shown in red (Chu 18 Dec) */
 #myDelete.armed { background: #b3261e; border-color: #b3261e; color: #fff; }
+/* End of ride (Chu 12/19): Share GPX (app), the home link shown with Copy, 🧭 Go home, 💾 Last ride, 🏠 on the way home */
+.recbox .btn.ef-share { width: 100%; margin-top: 8px; height: 46px; font-size: 16px; }
+.ef-linkrow { display: flex; gap: 6px; margin-top: 8px; } .ef-linkrow[hidden] { display: none; }
+.ef-link { flex: 1; min-width: 0; height: 40px; padding: 0 10px; border: 2px solid #d9cfbb; border-radius: 10px; font: 14px ui-monospace, Menlo, monospace; background: #fff; color: #16140f; }
+.ef-copy { height: 40px; padding: 0 14px; border: 2px solid #16140f; border-radius: 10px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.recbox a.btn.ef-gohome { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 50px; margin-top: 8px; font-size: 17px; font-weight: 700; text-decoration: none; box-sizing: border-box; }
+.ef-gohome small { font-weight: 400; opacity: .7; }
+.leaflet-bar.reclast a { width: auto !important; padding: 0 12px; height: 36px !important; line-height: 36px !important; white-space: nowrap; font-weight: 700; font-size: 14px; border-radius: 18px !important; }
+.leaflet-bar.reclast { border-radius: 18px; }
+.homegoing { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 8px); transform: translateX(-50%); z-index: 1200; display: flex; align-items: center; gap: 10px;
+  padding: 6px 6px 6px 14px; border-radius: 999px; background: #1e9e4a; color: #fff; font-weight: 700; font-size: 15px; box-shadow: 0 3px 12px rgba(0,0,0,.35); white-space: nowrap; }
+.homegoing .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #fff; margin-right: 6px; animation: recblink 1s infinite; }
+.homegoing button { height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; color: #0f5a2a; font: inherit; font-weight: 800; cursor: pointer; }

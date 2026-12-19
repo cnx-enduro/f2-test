@@ -631,7 +631,7 @@
   let surfaceLayer = null;
   // Points of interest saved in the GPX (parking, viewpoints, temples): pins on the track page only.
   let poiLayer = null;
-  const POI_GLYPH = { parking: "P", water: "≈" };
+  const POI_GLYPH = { parking: "P", water: "≈", dust: "💨" };
   const poiIcon = p => L.divIcon({ className: `poi ${p.kind}`, html: POI_GLYPH[p.kind] || "★", iconSize: [22, 22] });
   const clearSurface = () => {
     if (poiLayer) { poiLayer.remove(); poiLayer = null; }
@@ -773,7 +773,7 @@
       onExit: () => {
         const nk = nav && nav.info ? nav.info().km : null;  // where the rider stopped (km on the track, its own direction)
         endTrack = navTrack && !navTrack.mine ? { id: navTrack.id, name: navTrack.name, km: nk == null ? null : navBack ? Math.max(0, navTrack.km - nk) : nk, at: Date.now() } : null;
-        if (homeStore.get()) homeLiveEnd(map.cnxRecord && map.cnxRecord.line ? map.cnxRecord.line() : []);
+        if (homeStore.get()) { if (window.CNXApp) homeGoing(homeStore.get()); else homeLiveEnd(map.cnxRecord && map.cnxRecord.line ? map.cnxRecord.line() : []); }
         nav = null; navTrack = null; navBack = false; wrap.style.height = ""; nightNav(); showTrack(t); backBar(); navSound(false); cnxAwake.off("nav");
         if (map.cnxRecord) map.cnxRecord.endAuto(); } };  // ■ Stop Navigate also stops the recording → save box
     if (navigator.getBattery) navigator.getBattery().then(b => { o.battery = b; }).catch(() => {});
@@ -788,7 +788,8 @@
     if (map.cnxRecord && map.cnxRecord.startAuto() === "waiting") cnxToast("Your last ride isn't saved yet: tap ⏺ to save it", 4500);  // Navigate records by itself
     setTimeout(() => map.invalidateSize(), 260);
     { const h = homeStore.get();  // 🏠 home was following this track: carry on
-      if (h && h.track === t.id && Date.now() - h.start < 12 * 3600e3) { homeWasLive = true; clearInterval(homeT); homeT = setInterval(homeTick, HOME_MS); setTimeout(() => homeChipShow(true), 50); homeTick(); }
+      if (h && h.going) imHome();
+      else if (h && h.track === t.id && Date.now() - h.start < 12 * 3600e3) { homeWasLive = true; clearInterval(homeT); homeT = setInterval(homeTick, HOME_MS); setTimeout(() => homeChipShow(true), 50); homeTick(); }
       else if (h) homeLiveEnd([], true); }
     if (/[?&]cnxtest\b/.test(location.search)) window.__cnx.nav = nav;
     backBar(); armBack();
@@ -855,9 +856,11 @@
     mbox.querySelector(".rs-x").onclick = closeMenu;
     mbox.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
       const pick = mapLayers()[+b.dataset.k];
-      mapLayers().forEach(l => { if (l !== pick && map.hasLayer(l.layer)) map.removeLayer(l.layer); });
-      if (!map.hasLayer(pick.layer)) map.addLayer(pick.layer);
-      map.fire("baselayerchange", { layer: pick.layer, name: pick.name });  // the rider picked: the offline auto-switch leaves it alone
+      map.cnxPicked(() => {  // the rider's pick: remembered on the phone (common.js), the offline auto-switch leaves it alone
+        mapLayers().forEach(l => { if (l !== pick && map.hasLayer(l.layer)) map.removeLayer(l.layer); });
+        if (!map.hasLayer(pick.layer)) map.addLayer(pick.layer);
+        map.fire("baselayerchange", { layer: pick.layer, name: pick.name });
+      });
       closeMenu();
     });
   }
@@ -964,7 +967,9 @@
   const HOME_MS = 60000;
   // Chu 11/29: live link HIDDEN for now — a web page only gets GPS while it's on screen, so switching to Google Maps
   // (or the drive home) stops it. Built and tested; open the site with ?homelive to try it. Step 3 (finished ride) stays.
-  const HOME_LIVE = /[?&]homelive\b/.test(location.search);
+  // Chu 12/19: in the Android app it's ON: the app's own GPS keeps going with Google Maps in front or the screen off.
+  const HOME_LIVE = /[?&]homelive\b/.test(location.search) || !!window.CNXApp;
+  const HOME_GOING_MS = 6 * 3600e3;  // 🏠 on the way home: stops by itself after 6 h if "I'm home" is never tapped
   const homeStore = { get: () => { try { return JSON.parse(localStorage.getItem("cnx-home") || "null"); } catch (e) { return null; } },
     set: v => { try { v ? localStorage.setItem("cnx-home", JSON.stringify(v)) : localStorage.removeItem("cnx-home"); } catch (e) {} } };
   let homeT = null, homeChip = null, homeWasLive = false;
@@ -981,10 +986,36 @@
   let homeBat = null; if (navigator.getBattery) navigator.getBattery().then(b => { homeBat = b; }).catch(() => {});
   const homeNow = () => {
     const ll = here(), info = nav && nav.info ? nav.info() : {};
-    return { ...(ll ? { lat: +ll.lat.toFixed(5), lng: +ll.lng.toFixed(5) } : {}), done: info.km != null ? +info.km.toFixed(2) : null,
-      arr: info.arrive || null, on: !!info.onTrack, ...(homeBat && homeBat.level != null ? { bat: Math.round(homeBat.level * 100) } : {}) };
+    return { ...(ll ? { lat: +ll.lat.toFixed(5), lng: +ll.lng.toFixed(5) } : {}), ...(nav ? { done: info.km != null ? +info.km.toFixed(2) : null,
+      arr: info.arrive || null, on: !!info.onTrack } : {}), ...(homeBat && homeBat.level != null ? { bat: Math.round(homeBat.level * 100) } : {}) };
   };
-  const homeTick = () => { const h = homeStore.get(); if (!h || !nav) return; homeWrite(h.id, homeNow()).catch(() => {}); };
+  const homeTick = () => { const h = homeStore.get(); if (!h || (!nav && !h.going)) return;
+    if (h.going && Date.now() - h.going > HOME_GOING_MS) return imHome();
+    homeWrite(h.id, homeNow()).catch(() => {}); };
+  // 🏠 On the way home (Chu 12/19, app only): ■ Stop NAV ends the ride but home keeps following until "I'm home ✓".
+  // Location stays on, so the app's GPS (and its "using GPS" notification) keeps going with Google Maps in front.
+  let goingBar = null;
+  const goingShow = on => {
+    if (!on) { if (goingBar) { goingBar.remove(); goingBar = null; } return; }
+    if (goingBar && goingBar.isConnected) return;
+    goingBar = document.createElement("div"); goingBar.className = "homegoing";
+    goingBar.innerHTML = `<span><i class="dot"></i>🏠 Home is following you</span><button type="button">I'm home ✓</button>`;
+    goingBar.querySelector("button").onclick = imHome; document.body.appendChild(goingBar);
+  };
+  const homeGoing = h => {
+    if (!h.going) { h.going = Date.now(); h.done = homeNow().done ?? null; }  // km ridden on the track, kept for their page
+    homeStore.set(h); homeWasLive = "going";
+    clearInterval(homeT); homeT = setInterval(homeTick, HOME_MS); goingShow(true);
+    map.cnxLocate && map.cnxLocate.on();
+    homeWrite(h.id, { ...homeNow(), going: "home", done: h.done ?? null, arr: null, on: null }).catch(() => {});
+  };
+  const imHome = () => {
+    const h = homeStore.get(); clearInterval(homeT); homeT = null; goingShow(false); homeWasLive = false;
+    if (!h) return; homeStore.set(null);
+    homeWrite(h.id, { ...homeNow(), ended: Date.now(), home: true, ...(h.done != null ? { done: h.done } : {}) }).catch(() => {});
+    cnxToast("🏠 Home ✓<small>Sharing stopped</small>", 3000);
+  };
+  { const h = homeStore.get(); if (h && h.going) setTimeout(() => homeGoing(h), 300); }  // the app was closed on the way home: carry on
   const homeChipShow = on => {
     if (!on) { if (homeChip) { homeChip.remove(); homeChip = null; } return; }
     const ui = document.querySelector(".navui"); if (!ui || (homeChip && homeChip.isConnected)) return;
@@ -1023,7 +1054,7 @@
   const homeSheet = () => {
     const h = homeStore.get(); if (!h) return;
     mbox.innerHTML = `<button class="rs-x" type="button" aria-label="Close">✕</button><h2>🏠 Home is following</h2>
-      <p class="rs-small" style="text-align:left">Your spot goes to their page about once a minute while you have signal. It stops by itself when you stop NAV.</p>
+      <p class="rs-small" style="text-align:left">Your spot goes to their page about once a minute while you have signal. ${window.CNXApp ? "After ■ Stop NAV it keeps going until you tap I'm home ✓." : "It stops by itself when you stop NAV."}</p>
       <button class="rs-b homeagain" type="button">Send the link again</button><button class="rs-b s homestop" type="button">Stop sharing now</button>`;
     menu.hidden = false; mbox.querySelector(".rs-x").onclick = closeMenu;
     mbox.querySelector(".homeagain").onclick = () => { closeMenu(); cnxShareLink(`🏠 ${cnxName.get()} is riding: see where I am`, homeUrl(h.id)); };
@@ -1035,6 +1066,7 @@
     track: () => { const e = endTrack; endTrack = null; return e && Date.now() - e.at < 15000 ? e : null; },  // only the ride that just stopped
     post: tnPost,
     liveOn: () => { const w = homeWasLive; homeWasLive = false; return w; },
+    imHome: () => imHome(),
     home: async done => {
       const id = newId();
       await homeWrite(id, { n: cnxName.get(), ...(done.track ? { track: done.track.id, tn: done.track.name } : {}), km: +done.km.toFixed(1),
@@ -1048,7 +1080,7 @@
     mbox.innerHTML = `<button class="rs-x" type="button" aria-label="Close">✕</button><h2>☰ Menu</h2>
       <button class="mrow" data-m="page" type="button"><i>⬅</i><span>Back to track page<small>Navigate keeps running</small></span></button>
       ${nav && !(t && t.mine) ? `<button class="mrow" data-m="rep" type="button"><i>📝</i><span>Report a change<small>sign, closed trail, paved… Navigate keeps running</small></span></button>` : ""}
-      ${nav && HOME_LIVE ? `<button class="mrow" data-m="home" type="button"><i>🏠</i><span>${homeStore.get() ? "Home is following" : "Send home a live link"}<small>${homeStore.get() ? "send the link again, or stop sharing" : "family see where you are until you stop NAV"}</small></span></button>` : ""}
+      ${nav && HOME_LIVE ? `<button class="mrow" data-m="home" type="button"><i>🏠</i><span>${homeStore.get() ? "Home is following" : "Send home a live link"}<small>${homeStore.get() ? "send the link again, or stop sharing" : (window.CNXApp ? "family see where you are until you're home" : "family see where you are until you stop NAV")}</small></span></button>` : ""}
       <button class="mrow" data-m="map" type="button"><i>🗂</i><span>Map type<small>${esc(mapTypeNow())}</small></span></button>
       <button class="mrow" data-m="gpx" type="button"><i>📤</i><span>Share GPX</span></button>
       <button class="mrow" data-m="loc" type="button"><i>📍</i><span>Send my location</span></button>

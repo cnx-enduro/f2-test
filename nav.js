@@ -53,7 +53,7 @@ function startNavigate(o) {
   // ---- what's ahead on this track: stops and laterite as km ranges ----
   const kmAt = ll => kmOf(nearestOnLine(line, ll));
   const ahead = [
-    ...t.pois.filter(p => p.kind !== "parking").map(p => ({ kind: p.kind === "water" ? "water" : "stop", name: p.name, from: p.km, to: p.kmTo ?? p.km, at: [p.lat, p.lon] })),
+    ...t.pois.filter(p => p.kind !== "parking").map(p => ({ kind: ["water", "dust"].includes(p.kind) ? p.kind : "stop", name: p.name, from: p.km, to: p.kmTo ?? p.km, at: [p.lat, p.lon] })),
     // 📝 a rider reported it closed (Chu 11/28): warns from 2 km before, like a stop
     ...(t.news || []).filter(x => x.k === "closed" && x.km != null).map(x => ({ kind: "closed", name: x.n, from: x.km, to: x.km, t: x.t })),
     ...((t.surface && t.surface.laterite) || []).map(l => {
@@ -147,11 +147,13 @@ function startNavigate(o) {
   q(".navsos").onclick = () => window.cnxSOS && window.cnxSOS.open(() => lastLL);
   // F2 #4 (Chu): a long sign ("Turn left, then left") wraps to two lines; push the clock and SOS below it so nothing covers them
   const pushBelow = () => {
-    const els = [q(".navclock"), q(".navsos")]; els.forEach(e => { e.style.top = ""; });
+    const els = [q(".navclock"), q(".navsos")], end = q(".navstop"); els.forEach(e => { e.style.top = ""; }); end && end.style.removeProperty("top");
     if (!document.documentElement.classList.contains("f1lay")) return;
     const top = ui.getBoundingClientRect().top;
     const b = Math.max(...[aheadBox, offBox].map(e => e && !e.hidden && e.offsetHeight ? e.getBoundingClientRect().bottom : 0));
     if (b) els.forEach(e => { if (e.getBoundingClientRect().top < b + 6) e.style.top = (b - top + 9) + "px"; });
+    // the End pill sits 8 px under the clock: when the clock moves down (two rows: a turn + 💨 dust or laterite), it follows
+    if (b && end && els[0].style.top) end.style.setProperty("top", (els[0].getBoundingClientRect().bottom - top + 8) + "px", "important");
     document.body.style.setProperty("--nav-below", Math.round(b + 9 + 38) + "px");  // the "Tap the map once" toast goes under the clock
   };
   if (window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(pushBelow)); [aheadBox, offBox].forEach(e => e && ro.observe(e)); }
@@ -404,9 +406,9 @@ function startNavigate(o) {
     } else { delete mini.dataset.bat; mini.classList.remove("batlow"); }
     if (now - saveT > 5000) { saveT = now; saveState(); }
     // stops and laterite ahead (nearest one of each kind), from 2 km, in 100 m steps
-    const next = kind => ahead.filter(a => (kind === "stop" ? !["laterite", "closed"].includes(a.kind) : a.kind === kind) && a.to >= nav.km && a.from - nav.km <= NAV.AHEAD_KM)
+    const next = kind => ahead.filter(a => (kind === "stop" ? !["laterite", "closed", "dust"].includes(a.kind) : a.kind === kind) && a.to >= nav.km && a.from - nav.km <= NAV.AHEAD_KM)
       .sort((a, b) => a.from - b.from)[0];
-    const s = next("stop"), l = next("laterite"), cl = next("closed");
+    const s = next("stop"), l = next("laterite"), cl = next("closed"), du = next("dust");
     if (cl && !latTold["c" + cl.from]) { latTold["c" + cl.from] = 1; try { navigator.vibrate && navigator.vibrate([300, 200, 300]); } catch (e) {} }  // 📝 closed ahead: a buzz once
     if (l && l.from > nav.km && (l.from - nav.km) * 1000 <= NAV.TURN_BEEP_M && !latTold[l.from]) { latTold[l.from] = 1; speak(["lat200"]); }  // 🗣 laterite ahead
     if (s && s.kind === "water" && s.from > nav.km && (s.from - nav.km) * 1000 <= NAV.TURN_BEEP_M && !latTold["w" + s.from]) { latTold["w" + s.from] = 1; speak(["water200"]); }  // 🗣 water crossing
@@ -418,6 +420,9 @@ function startNavigate(o) {
     // laterite: slippery sign + "Laterite 200 m", counting down every 50 m; on it: "Laterite now", how much is left
     const lat = a => `<div class="na laterite">${SLIP}<span><b>Laterite ${a.from <= nav.km ? "now" : step50(a.from - nav.km)}</b>` +
       `<small>${a.from <= nav.km ? step50(a.to - nav.km) + " of it · slippery when wet" : "slippery when wet"}</small></span></div>`;
+    // 💨 a long dusty stretch (Chu 12/19, track 06): its own row, so it never hides the stops inside it
+    const dust = a => `<div class="na dust"><i>💨</i><span><b>Dust ${a.from <= nav.km ? "now" : step100(a.from - nav.km)}</b>` +
+      `<small>${a.from <= nav.km ? step100(a.to - nav.km) + " of it · in dry season" : "dusty in dry season"}</small></span></div>`;
     // the next turn: from 500 m, counting down in 50 m steps; "now" in the last 30 m; gone 25 m after it
     let turnRow = "";
     const tn = nav.joined && !nav.off && !map.cnxWalking ? turns.find(x => (x.km - nav.km) * 1000 > -NAV.TURN_PAST_M) : null;
@@ -439,7 +444,7 @@ function startNavigate(o) {
     // 🚧 a rider's report: "Closed in 1.2 km · reported by Chu · 2 days ago" (red, on top)
     const closedRow = cl ? `<div class="na tnwarn"><i>🚧</i><span><b>Closed ${cl.from <= nav.km + 0.03 ? "here" : "in " + step100(cl.from - nav.km)}</b>` +
       `<small>reported by ${esc(cl.name)} · ${(d => d < 1 ? "today" : d === 1 ? "yesterday" : d + " days ago")(Math.floor((Date.now() - cl.t) / 864e5))}</small></span></div>` : "";
-    aheadBox.innerHTML = closedRow + backRow + turnRow + (s ? row(s, s.kind === "water" ? "≈" : "★", s.kind) : "") + (l ? lat(l) : "");
+    aheadBox.innerHTML = closedRow + backRow + turnRow + (s ? row(s, s.kind === "water" ? "≈" : "★", s.kind) : "") + (l ? lat(l) : "") + (du ? dust(du) : "");
     if (s && s.at && (!pin || pin._for !== s)) {
       if (pin) pin.remove();
       pin = L.marker(s.at, { interactive: false, zIndexOffset: 900, icon: L.divIcon({ className: "", iconSize: [26, 26], html: `<div class="navpin ${s.kind}">${s.kind === "water" ? "≈" : "★"}</div>` }) }).addTo(map);

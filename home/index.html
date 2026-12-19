@@ -96,13 +96,14 @@ header { padding: 12px 16px 10px; background: var(--card); border-bottom: 1px so
     if (!d) { if (!map) empty("Nothing here yet. If the rider has no signal, it shows up when they do."); return; }
     const name = d.n || "Rider", ended = !!d.ended, t = d.track ? (await getTracks()).find(x => x.id === d.track) : null;
     const lastAt = d.t || 0, lost = !ended && Date.now() - lastAt > LOST_MS, km = t ? t.km : d.km;
-    document.title = `${name} ${ended ? "· ride ended" : "is riding"} · CNX Enduro`;
+    const going = !ended && d.going === "home";  // 🏠 the ride is over, the rider is on the way home (Android app, Chu 12/19)
+    document.title = `${name} ${ended ? (d.home ? "· home ✓" : "· ride ended") : going ? "is on the way home" : "is riding"} · CNX Enduro`;
     $("ava").textContent = name.slice(0, 1).toUpperCase();
-    $("h1").textContent = ended ? `${name}'s ride` : `${name} is riding`;
+    $("h1").textContent = ended ? `${name}'s ride` : going ? `${name} is on the way home` : `${name} is riding`;
     $("sub").textContent = [d.track ? `Track ${d.track}` : "", d.tn || "", km ? `${(+km).toFixed(1)} km` : ""].filter(Boolean).join(" · ");
     const live = $("live"); live.hidden = false;
     live.className = "live " + (ended ? "ended" : lost ? "lost" : "on");
-    live.innerHTML = ended ? "Ride ended" : lost ? "No signal" : "<i></i>Live";
+    live.innerHTML = ended ? (d.home ? "Home ✓" : "Ride ended") : lost ? "No signal" : "<i></i>Live";
     // map
     if (!map) {
       map = L.map("map", { zoomControl: false, attributionControl: true });
@@ -132,17 +133,17 @@ header { padding: 12px 16px 10px; background: var(--card); border-bottom: 1px so
     const ago = Math.max(1, Math.round((Date.now() - lastAt) / 60000));
     if (ended) {
       const mins = d.start ? Math.round((d.ended - d.start) / 60000) : null;
-      $("card").innerHTML = `<div class="big"><b>Finished ✓ ${hhmm(d.ended)}</b></div>
+      $("card").innerHTML = `<div class="big"><b>${d.home ? "Home ✓" : "Finished ✓"} ${hhmm(d.ended)}</b></div>
         <div class="foot" style="margin-top:8px"><span><b>${(+(d.done ?? d.km ?? 0)).toFixed(1)} km</b>${mins ? ` · ${Math.floor(mins / 60)} h ${mins % 60} min` : ""}</span><span>${esc(name)}</span></div>
         <p class="note">This ride is over. Nothing more is shared.</p>`;
     } else if (lost) {
       $("card").innerHTML = `<div class="lostbox">No signal since ${hhmm(lastAt)}. Normal in the hills: the dot moves again when ${esc(name)} has signal.</div>
         ${back}${barRow}${gm ? `<a class="btn" style="margin-top:12px" href="${gm}" target="_blank" rel="noopener">${pin} Last spot in Google Maps</a>` : ""}`;
     } else {
-      $("card").innerHTML = `${back}${barRow}
+      $("card").innerHTML = `${going ? `<div class="big"><b>Ride finished ✓</b><span>on the way home</span></div>` : back + barRow}
         <div class="chips">${d.bat != null ? `<span class="chip">🔋 ${d.bat}%</span>` : ""}<span class="chip">Updated ${ago} min ago</span></div>
         ${gm ? `<a class="btn" href="${gm}" target="_blank" rel="noopener">${pin} Open in Google Maps</a>` : ""}
-        <p class="note">Updates about once a minute while ${esc(name)} has signal. It stops when the ride ends.</p>`;
+        <p class="note">Updates about once a minute while ${esc(name)} has signal. ${going ? `It stops when ${esc(name)} is home.` : "It stops when the ride ends."}</p>`;
     }
     if (ended) clearInterval(timer);
   }
